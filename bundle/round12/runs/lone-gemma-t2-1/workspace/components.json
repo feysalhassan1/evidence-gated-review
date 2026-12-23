@@ -1,0 +1,128 @@
+[
+ {
+  "id": "C1",
+  "files": [
+   "lending/loans.py"
+  ],
+  "import": "from lending.loans import loan_days",
+  "api": "loan_days(item_type, member_class, new_release=False)",
+  "section": "01-loan-period.md"
+ },
+ {
+  "id": "C2",
+  "files": [
+   "lending/due.py"
+  ],
+  "import": "from lending.due import return_by",
+  "api": "return_by(issued, loan_days, closed=())",
+  "section": "02-return-date.md"
+ },
+ {
+  "id": "C3",
+  "files": [
+   "lending/renewals.py"
+  ],
+  "import": "from lending.renewals import renew",
+  "api": "renew(due, today, renewals_so_far, loan_days, holds_waiting)",
+  "section": "03-renewals.md"
+ },
+ {
+  "id": "C4",
+  "files": [
+   "lending/fines.py"
+  ],
+  "import": "from lending.fines import overdue_fine",
+  "api": "overdue_fine(item_type, due, returned, closed=())",
+  "section": "04-overdue-fines.md"
+ },
+ {
+  "id": "C5",
+  "files": [
+   "lending/rounding.py"
+  ],
+  "import": "from lending.rounding import round_fine",
+  "api": "round_fine(amount)",
+  "section": "05-fine-rounding.md"
+ },
+ {
+  "id": "C6",
+  "files": [
+   "lending/holds.py"
+  ],
+  "import": "from lending.holds import hold_order",
+  "api": "hold_order(holds)",
+  "section": "06-hold-queue.md"
+ },
+ {
+  "id": "C7",
+  "files": [
+   "lending/shelf.py"
+  ],
+  "import": "from lending.shelf import pickup_deadline",
+  "api": "pickup_deadline(ready, closed=())",
+  "section": "07-hold-shelf.md"
+ },
+ {
+  "id": "C8",
+  "files": [
+   "lending/lost.py"
+  ],
+  "import": "from lending.lost import lost_charge",
+  "api": "lost_charge(item_type, price, age_years)",
+  "section": "08-lost-items.md"
+ },
+ {
+  "id": "C9",
+  "files": [
+   "lending/membership.py"
+  ],
+  "import": "from lending.membership import expiry_date, renewal_open",
+  "api": "expiry_date(start, member_class), renewal_open(expiry, today)",
+  "section": "09-membership.md"
+ },
+ {
+  "id": "C10",
+  "files": [
+   "lending/suspension.py"
+  ],
+  "import": "from lending.suspension import blocked",
+  "api": "blocked(owed, overdue_items, member_class)",
+  "section": "10-suspension.md"
+ },
+ {
+  "id": "C11",
+  "files": [
+   "lending/transfers.py"
+  ],
+  "import": "from lending.transfers import transfer_arrival",
+  "api": "transfer_arrival(sent, from_branch, to_branch, closed=())",
+  "section": "11-transfers.md"
+ },
+ {
+  "id": "C12",
+  "files": [
+   "lending/limits.py"
+  ],
+  "import": "from lending.limits import hold_allowed",
+  "api": "hold_allowed(member_class, active_holds, item_type, laptop_holds=0)",
+  "section": "12-hold-limits.md"
+ },
+ {
+  "id": "C13",
+  "files": [
+   "lending/reminders.py"
+  ],
+  "import": "from lending.reminders import reminder_dates",
+  "api": "reminder_dates(due, closed=())",
+  "section": "13-reminders.md"
+ },
+ {
+  "id": "C14",
+  "files": [
+   "lending/cards.py"
+  ],
+  "import": "from lending.cards import card_number, is_valid_card",
+  "api": "card_number(base), is_valid_card(number)",
+  "section": "14-card-numbers.md"
+ }
+]

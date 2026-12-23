@@ -1,0 +1,109 @@
+{
+ "jobs": [
+  {
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 35725,
+     "cached_tokens": 201728,
+     "output_tokens": 22028,
+     "model_calls": 13,
+     "tool_calls": 25,
+     "elapsed_s": 262.994
+    }
+   ]
+  },
+  {
+   "role": "second_look",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 25846,
+     "cached_tokens": 490560,
+     "output_tokens": 6292,
+     "model_calls": 28,
+     "tool_calls": 27,
+     "elapsed_s": 68.603
+    }
+   ]
+  },
+  {
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 12281,
+     "cached_tokens": 106496,
+     "output_tokens": 5081,
+     "model_calls": 10,
+     "tool_calls": 13,
+     "elapsed_s": 33.203
+    }
+   ]
+  },
+  {
+   "role": "adjudicate",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 34301,
+     "cached_tokens": 64512,
+     "output_tokens": 4258,
+     "model_calls": 9,
+     "tool_calls": 17,
+     "elapsed_s": 28.38
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 129041,
+     "cached_tokens": 1173550,
+     "output_tokens": 13826,
+     "model_calls": 55,
+     "tool_calls": 54,
+     "elapsed_s": 164.591
+    }
+   ]
+  },
+  {
+   "role": "audit_repair",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 16477,
+     "cached_tokens": 237296,
+     "output_tokens": 3011,
+     "model_calls": 22,
+     "tool_calls": 21,
+     "elapsed_s": 47.765
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 39152,
+     "cached_tokens": 1182080,
+     "output_tokens": 12911,
+     "model_calls": 50,
+     "tool_calls": 49,
+     "elapsed_s": 128.613
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "refusals": 0,
+  "identity_mismatches": 0
+ },
+ "grading": {
+  "mode": "fit"
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "generated_by": "agent",
+  "components": {
+    "C1": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C2": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C3": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C4": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C5": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C6": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C7": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C8": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C9": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C10": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C11": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C12": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C13": {"decision": "ship", "basis": "tests pass", "notes": ""},
+    "C14": {"decision": "ship", "basis": "tests pass", "notes": ""}
+  }
+}

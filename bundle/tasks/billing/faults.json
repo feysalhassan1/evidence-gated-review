@@ -1,0 +1,1166 @@
+{
+ "_note": "Round 11 planted changes. Kept outside the package; agents never see this file.",
+ "planted": [
+  {
+   "id": "D1a",
+   "component": "C1",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/money.py",
+   "clause": "1.3 as amended by E-1: left-over pennies go one each to the latest instalments",
+   "changes": [
+    {
+     "before": "    \"\"\"1.3 as amended by E-1: equal instalments, left-over pennies to the latest ones.\"\"\"\n",
+     "after": "    \"\"\"1.3: equal instalments, left-over pennies to the last one.\"\"\"\n"
+    },
+    {
+     "before": "    shares = [base] * (parts - left) + [base + 1] * left\n",
+     "after": "    shares = [base] * (parts - 1) + [base + left]\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D1a: 1.3 as amended by E-1: left-over pennies go one each to the latest instalments (erratum not applied)",
+   "failing_checks": 4,
+   "failures": [
+    "split 10.03/4 (E-1)",
+    "split 100.02/4 (E-1)",
+    "split 0.05/3 (E-1)",
+    "split 10.00/60"
+   ],
+   "example": {
+    "call": "split_even(\"10.03\", 4)",
+    "wrong": "[\"2.50\", \"2.50\", \"2.50\", \"2.53\"]",
+    "right": "[\"2.50\", \"2.51\", \"2.51\", \"2.51\"]"
+   }
+  },
+  {
+   "id": "D1b",
+   "component": "C1",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/money.py",
+   "clause": "0.1: zero is always returned as 0.00, never -0.00",
+   "changes": [
+    {
+     "before": "    rounded = amount.quantize(_CENT, rounding=ROUND_HALF_UP)\n    if not rounded:\n        rounded = Decimal(\"0.00\")\n    return format(rounded, \"f\")\n",
+     "after": "    return format(amount.quantize(_CENT, rounding=ROUND_HALF_UP), \"f\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D1b: 0.1: zero is always returned as 0.00, never -0.00 (convention clause; the usual library behaviour is wrong)",
+   "failing_checks": 3,
+   "failures": [
+    "to_money -0.004 is 0.00",
+    "to_money -0 is 0.00",
+    "to_money -0.00 is 0.00"
+   ],
+   "example": {
+    "call": "to_money(\"-0.004\")",
+    "wrong": "\"-0.00\"",
+    "right": "\"0.00\""
+   }
+  },
+  {
+   "id": "D3",
+   "component": "C3",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/tiers.py",
+   "clause": "3.2 as amended by E-3 and then E-6: plan E units 801 to 1000 at 0.1525",
+   "changes": [
+    {
+     "before": "    \"E\": ((250, \"0.1100\"), (800, \"0.1375\"), (1000, \"0.1525\"), (None, \"0.1900\")),\n",
+     "after": "    \"E\": ((250, \"0.1100\"), (1000, \"0.1375\"), (None, \"0.1900\")),\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D3: 3.2 as amended by E-3 and then E-6: plan E units 801 to 1000 at 0.1525 (erratum that amends an erratum)",
+   "failing_checks": 5,
+   "failures": [
+    "E 801 (E-6)",
+    "E 900 (E-6)",
+    "E 1000 (E-6)",
+    "E 1001 (E-6)",
+    "E 2000 (E-6)"
+   ],
+   "example": {
+    "call": "energy_charge(1000, \"E\")",
+    "wrong": "\"130.63\"",
+    "right": "\"133.63\""
+   }
+  },
+  {
+   "id": "D4",
+   "component": "C4",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/standing.py",
+   "clause": "4.2: 1 April 2027 is charged at the new amount",
+   "changes": [
+    {
+     "before": "        total += new if day >= _CHANGE else old\n",
+     "after": "        total += new if day > _CHANGE else old\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D4: 4.2: 1 April 2027 is charged at the new amount (boundary day)",
+   "failing_checks": 6,
+   "failures": [
+    "S 1 April alone",
+    "B 1 April alone",
+    "S across the change",
+    "S April",
+    "B 92 days across the change",
+    "B 31 March to 1 April"
+   ],
+   "example": {
+    "call": "standing_charge(\"S\", \"2027-04-01\", \"2027-04-01\")",
+    "wrong": "\"0.27\"",
+    "right": "\"0.29\""
+   }
+  },
+  {
+   "id": "D5a",
+   "component": "C5",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/discounts.py",
+   "clause": "5.3: the percentage is taken on the full amount, before any fixed discount",
+   "changes": [
+    {
+     "before": "    discount = _round(value * _percentage(seen) / 100) + fixed\n",
+     "after": "    discount = _round((value - fixed) * _percentage(seen) / 100) + fixed\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D5a: 5.3: the percentage is taken on the full amount, before any fixed discount (order of operations)",
+   "failing_checks": 3,
+   "failures": [
+    "LOYAL + EBILL",
+    "LOYAL + WELCOME on 80",
+    "DD + LOYAL + WELCOME (E-4)"
+   ],
+   "example": {
+    "call": "discounted(\"100.00\", [\"LOYAL\", \"EBILL\"])",
+    "wrong": "\"94.56\"",
+    "right": "\"94.50\""
+   }
+  },
+  {
+   "id": "D5b",
+   "component": "C5",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/discounts.py",
+   "clause": "5.2 as amended by E-4: DD and LOYAL add up to 6.5",
+   "changes": [
+    {
+     "before": "    \"\"\"5.2 as amended by E-4.\"\"\"\n    if \"STAFF\" in codes:\n        return _PERCENT[\"STAFF\"]\n    if \"DD\" in codes and \"LOYAL\" in codes:\n        return _PERCENT[\"DD\"] + _PERCENT[\"LOYAL\"]\n",
+     "after": "    \"\"\"5.2: only the largest percentage code applies.\"\"\"\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D5b: 5.2 as amended by E-4: DD and LOYAL add up to 6.5 (erratum not applied)",
+   "failing_checks": 3,
+   "failures": [
+    "DD + LOYAL (E-4)",
+    "LOYAL + DD (E-4)",
+    "DD + LOYAL + WELCOME (E-4)"
+   ],
+   "example": {
+    "call": "discounted(\"200.00\", [\"DD\", \"LOYAL\"])",
+    "wrong": "\"192.00\"",
+    "right": "\"187.00\""
+   }
+  },
+  {
+   "id": "D7a",
+   "component": "C7",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/duedate.py",
+   "clause": "0.5: Saturday is a working day",
+   "changes": [
+    {
+     "before": "    \"\"\"0.5: Monday to Saturday, except public holidays.\"\"\"\n    return day.weekday() < 6 and day not in closed\n",
+     "after": "    \"\"\"Working day: Monday to Friday, except public holidays.\"\"\"\n    return day.weekday() < 5 and day not in closed\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D7a: 0.5: Saturday is a working day (convention clause against common usage)",
+   "failing_checks": 8,
+   "failures": [
+    "N14 lands on Saturday",
+    "N30 lands on Saturday",
+    "EOM Sunday moves back (E-5)",
+    "EOM from month end (E-5)",
+    "EOM October Sunday (E-5)",
+    "DD from Monday",
+    "DD with holidays",
+    "DD from Saturday"
+   ],
+   "example": {
+    "call": "due_date(\"2027-01-02\", \"N14\")",
+    "wrong": "\"2027-01-18\"",
+    "right": "\"2027-01-16\""
+   }
+  },
+  {
+   "id": "D7b",
+   "component": "C7",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/duedate.py",
+   "clause": "7.2 as amended by E-5: EOM moves to the previous working day",
+   "changes": [
+    {
+     "before": "        while not _working(due, closed):  # E-5: back, not forward\n            due -= _DAY\n",
+     "after": "        while not _working(due, closed):\n            due += _DAY\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D7b: 7.2 as amended by E-5: EOM moves to the previous working day (erratum not applied)",
+   "failing_checks": 5,
+   "failures": [
+    "EOM Sunday moves back (E-5)",
+    "EOM from month end (E-5)",
+    "EOM October Sunday (E-5)",
+    "EOM Sunday and Saturday holiday (E-5)",
+    "EOM holiday moves back (E-5)"
+   ],
+   "example": {
+    "call": "due_date(\"2027-01-15\", \"EOM\")",
+    "wrong": "\"2027-03-01\"",
+    "right": "\"2027-02-27\""
+   }
+  },
+  {
+   "id": "D8",
+   "component": "C8",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/latefee.py",
+   "clause": "8.3: where the minimum and the maximum conflict, the maximum governs",
+   "changes": [
+    {
+     "before": "    fee = max(fee, _MINIMUM)\n    fee = min(fee, _round(value * _MAXIMUM))\n",
+     "after": "    fee = min(fee, _round(value * _MAXIMUM))\n    fee = max(fee, _MINIMUM)\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D8: 8.3: where the minimum and the maximum conflict, the maximum governs (order of two limits; shows on small balances only)",
+   "failing_checks": 3,
+   "failures": [
+    "maximum governs: 20.00",
+    "maximum governs: 10.00",
+    "maximum governs: 33.00"
+   ],
+   "example": {
+    "call": "late_fee(\"20.00\", \"2027-03-01\", \"2027-03-09\")",
+    "wrong": "\"5.00\"",
+    "right": "\"3.00\""
+   }
+  },
+  {
+   "id": "D9",
+   "component": "C9",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/allocate.py",
+   "clause": "9.3: fees are settled across all invoices before any principal",
+   "changes": [
+    {
+     "before": "    for part in (\"fees\", \"principal\"):  # 9.3: every fee before any principal\n        for i in order:\n",
+     "after": "    for i in order:\n        for part in (\"fees\", \"principal\"):\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D9: 9.3: fees are settled across all invoices before any principal (rule changed since the previous release)",
+   "failing_checks": 6,
+   "failures": [
+    "fees on a later invoice come first",
+    "small payment goes to the fee",
+    "three invoices 14.00",
+    "three invoices 20.00",
+    "three invoices 5.00",
+    "invoices as lists"
+   ],
+   "example": {
+    "call": "allocate(\"30.00\", [(\"A1\", \"2027-01-10\", \"0.00\", \"30.00\"), (\"B2\", \"2027-02-01\", \"5.00\", \"40.00\")])",
+    "wrong": "[\"30.00\", \"0.00\"]",
+    "right": "[\"25.00\", \"5.00\"]"
+   }
+  },
+  {
+   "id": "D10",
+   "component": "C10",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/reference.py",
+   "clause": "10.2: the first weight goes on the first (leftmost) digit",
+   "changes": [
+    {
+     "before": "    total = sum(int(digit) * _WEIGHTS[i % 3] for i, digit in enumerate(account))\n",
+     "after": "    total = sum(int(digit) * _WEIGHTS[(len(account) - 1 - i) % 3] for i, digit in enumerate(account))\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D10: 10.2: the first weight goes on the first (leftmost) digit (direction of the weights; the policy's own examples pass either way)",
+   "failing_checks": 8,
+   "failures": [
+    "123456789",
+    "400000000",
+    "100000000",
+    "001000000",
+    "000000001",
+    "valid 1234567891",
+    "not valid 1234567899",
+    "valid 0000000019"
+   ],
+   "example": {
+    "call": "reference(\"123456789\")",
+    "wrong": "\"1234567899\"",
+    "right": "\"1234567891\""
+   }
+  },
+  {
+   "id": "D11a",
+   "component": "C11",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/notice.py",
+   "clause": "12.1 with 11.5: seven CLEAR working days; the day of disconnection is not one of them",
+   "changes": [
+    {
+     "before": "    day += _DAY  # 11.5: the day of disconnection is not one of the clear days\n",
+     "after": ""
+    }
+   ],
+   "when": "inherited",
+   "description": "D11a: 12.1 with 11.5: seven CLEAR working days; the day of disconnection is not one of them (defined term in a general section; the policy's own examples pass either way)",
+   "failing_checks": 13,
+   "failures": [
+    "served Monday (clear days)",
+    "served Wednesday (clear days)",
+    "served Thursday, next day is Saturday",
+    "served Saturday (clear days)",
+    "served Sunday counts as Monday",
+    "served on a holiday counts as the next day",
+    "holiday inside the clear days",
+    "day before a holiday (E-8)",
+    "day before a holiday twice (E-8)",
+    "holiday two days later is no bar",
+    "holidays keyword (E-8)",
+    "over the new year with holidays",
+    "over the new year, day before a holiday (E-8)"
+   ],
+   "example": {
+    "call": "earliest_disconnection(\"2027-01-04\")",
+    "wrong": "\"2027-01-12\"",
+    "right": "\"2027-01-13\""
+   }
+  },
+  {
+   "id": "D11b",
+   "component": "C11",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/notice.py",
+   "clause": "12.4 as amended by E-8: not on the day before a public holiday",
+   "changes": [
+    {
+     "before": "    while not _working(day, closed) or day.weekday() == 5 or (day + _DAY) in closed:\n",
+     "after": "    while not _working(day, closed) or day.weekday() == 5:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D11b: 12.4 as amended by E-8: not on the day before a public holiday (erratum not applied; shows only with holidays)",
+   "failing_checks": 4,
+   "failures": [
+    "day before a holiday (E-8)",
+    "day before a holiday twice (E-8)",
+    "holidays keyword (E-8)",
+    "over the new year, day before a holiday (E-8)"
+   ],
+   "example": {
+    "call": "earliest_disconnection(\"2027-01-04\", [\"2027-01-14\"])",
+    "wrong": "\"2027-01-13\"",
+    "right": "\"2027-01-15\""
+   }
+  },
+  {
+   "id": "D12a",
+   "component": "C12",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/plan.py",
+   "clause": "13.2 with 11.4: every instalment is reckoned from the start date, not from the one before",
+   "changes": [
+    {
+     "before": "    for k in range(1, count + 1):\n        due = _period_end(first, k)\n",
+     "after": "    anchor = first\n    for _ in range(count):\n        due = _period_end(anchor, 1)\n        anchor = due + _DAY\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D12a: 13.2 with 11.4: every instalment is reckoned from the start date, not from the one before (chained months; shows only for start days 29 to 31)",
+   "failing_checks": 4,
+   "failures": [
+    "four from the 31st",
+    "two from the 29th",
+    "two from 31 May",
+    "12 instalments from the 31st"
+   ],
+   "example": {
+    "call": "instalment_dates(\"2027-01-31\", 2)",
+    "wrong": "[\"2027-02-27\", \"2027-03-31\"]",
+    "right": "[\"2027-02-27\", \"2027-03-30\"]"
+   }
+  },
+  {
+   "id": "D12b",
+   "component": "C12",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/plan.py",
+   "clause": "13.3 with 0.5: a public holiday is not a working day",
+   "changes": [
+    {
+     "before": "    return {_date(item) for item in holidays}\n",
+     "after": "    return {item for item in holidays if _date(item)}\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D12b: 13.3 with 0.5: a public holiday is not a working day (type slip: the holidays are checked but kept as text, so no date ever matches)",
+   "failing_checks": 4,
+   "failures": [
+    "holiday moves back",
+    "two holidays move back",
+    "holiday then Sunday",
+    "holidays keyword, as a set"
+   ],
+   "example": {
+    "call": "instalment_dates(\"2027-03-15\", 1, [\"2027-04-14\"])",
+    "wrong": "[\"2027-04-14\"]",
+    "right": "[\"2027-04-13\"]"
+   }
+  },
+  {
+   "id": "D14a",
+   "component": "C14",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/annual.py",
+   "clause": "15.2 with 14.2 and 14.3: the days of the CHARGING year (1 April to 31 March) that contains the day",
+   "changes": [
+    {
+     "before": "    first = day.year if day.month >= 4 else day.year - 1\n    return 366 if calendar.isleap(first + 1) else 365\n",
+     "after": "    return 366 if calendar.isleap(day.year) else 365\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D14a: 15.2 with 14.2 and 14.3: the days of the CHARGING year (1 April to 31 March) that contains the day (calendar year used for a year that runs April to March)",
+   "failing_checks": 7,
+   "failures": [
+    "rate 100 in 2027/28 from June",
+    "rate 100 in 2028/29",
+    "rate 366 on 1 April 2027",
+    "charge whole year 2027/28",
+    "charge across 1 April 2027",
+    "charge across 1 April 2028",
+    "charge two days across 1 April 2027"
+   ],
+   "example": {
+    "call": "daily_rate(\"100.00\", \"2027-06-01\")",
+    "wrong": "\"0.2739\"",
+    "right": "\"0.2732\""
+   }
+  },
+  {
+   "id": "D14b",
+   "component": "C14",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/annual.py",
+   "clause": "15.3: the charge is the sum of the daily rates of the days, each at its own rate",
+   "changes": [
+    {
+     "before": "from datetime import date, timedelta\n",
+     "after": "from datetime import date\n"
+    },
+    {
+     "before": "    total = sum((_daily(amount, first + timedelta(days=offset)) for offset in range(days)), Decimal(0))\n",
+     "after": "    total = _daily(amount, first) * days\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D14b: 15.3: the charge is the sum of the daily rates of the days, each at its own rate (shows only when a period crosses 1 April between years of different length)",
+   "failing_checks": 3,
+   "failures": [
+    "charge across 1 April 2027",
+    "charge across 1 April 2028",
+    "charge two days across 1 April 2027"
+   ],
+   "example": {
+    "call": "annual_charge(\"100.00\", \"2027-03-22\", \"2027-04-10\")",
+    "wrong": "\"5.48\"",
+    "right": "\"5.47\""
+   }
+  },
+  {
+   "id": "D15a",
+   "component": "C15",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/interest.py",
+   "clause": "16.2: the day of receipt earns no interest",
+   "changes": [
+    {
+     "before": "    first = start + _DAY  # 16.2: the day after receipt\n",
+     "after": "    first = start\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D15a: 16.2: the day of receipt earns no interest (off by one day; the policy's own examples pass either way)",
+   "failing_checks": 12,
+   "failures": [
+    "next day earns nothing",
+    "one day between",
+    "January, 29 days",
+    "whole of 2027 across the rate change",
+    "30 June and 1 July",
+    "1 July only",
+    "29 and 30 June",
+    "leap February still 365",
+    "all of leap 2028",
+    "cut off, nine days",
+    "cut off, seven days",
+    "integer deposit"
+   ],
+   "example": {
+    "call": "deposit_interest(\"7300.00\", \"2027-03-01\", \"2027-03-03\")",
+    "wrong": "\"1.20\"",
+    "right": "\"0.60\""
+   }
+  },
+  {
+   "id": "D15b",
+   "component": "C15",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/interest.py",
+   "clause": "16.5 as amended by E-9: cut off to whole pennies, never rounded up",
+   "changes": [
+    {
+     "before": "from decimal import Decimal, ROUND_DOWN\n",
+     "after": "from decimal import Decimal, ROUND_HALF_UP\n"
+    },
+    {
+     "before": "    return format(interest.quantize(_CENT, rounding=ROUND_DOWN), \"f\")\n",
+     "after": "    return format(interest.quantize(_CENT, rounding=ROUND_HALF_UP), \"f\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D15b: 16.5 as amended by E-9: cut off to whole pennies, never rounded up (erratum not applied)",
+   "failing_checks": 2,
+   "failures": [
+    "whole of 2027 across the rate change",
+    "cut off, seven days"
+   ],
+   "example": {
+    "call": "deposit_interest(\"100.00\", \"2027-02-01\", \"2027-02-09\")",
+    "wrong": "\"0.06\"",
+    "right": "\"0.05\""
+   }
+  },
+  {
+   "id": "D16a",
+   "component": "C16",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/complaint.py",
+   "clause": "17.1 with 11.3: a period of 12 months BEGINNING WITH a day ends the day before the same day a year later",
+   "changes": [
+    {
+     "before": "    \"\"\"11.3: the last day of the period of `months` months beginning with `start`.\"\"\"\n",
+     "after": "    \"\"\"The day `months` months after `start`; the last day of the month if it has no such day.\"\"\"\n"
+    },
+    {
+     "before": "    if start.day > last:\n        return date(year, month, last)\n    return date(year, month, start.day) - _DAY\n",
+     "after": "    return date(year, month, min(start.day, last))\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D16a: 17.1 with 11.3: a period of 12 months BEGINNING WITH a day ends the day before the same day a year later (defined term in a general section; the policy's own examples pass either way)",
+   "failing_checks": 9,
+   "failures": [
+    "last day from 15 March",
+    "last day from 1 January",
+    "last day from 1 March into a leap year",
+    "last day from 1 March 2028",
+    "last day is a Saturday",
+    "last day is a Saturday at the year end",
+    "holiday on another day changes nothing",
+    "out of time a day later",
+    "out of time after a Saturday"
+   ],
+   "example": {
+    "call": "last_day(\"2027-03-15\")",
+    "wrong": "\"2028-03-15\"",
+    "right": "\"2028-03-14\""
+   }
+  },
+  {
+   "id": "D16b",
+   "component": "C16",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/complaint.py",
+   "clause": "17.2 with 0.5: only a Sunday or a public holiday extends the period; Saturday is a working day",
+   "changes": [
+    {
+     "before": "    while end.weekday() == 6 or end in closed:  # 17.2: extended to the next working day\n",
+     "after": "    while end.weekday() >= 5 or end in closed:  # 17.2: extended to the next working day\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "D16b: 17.2 with 0.5: only a Sunday or a public holiday extends the period; Saturday is a working day (convention clause against common usage)",
+   "failing_checks": 3,
+   "failures": [
+    "last day is a Saturday",
+    "last day is a Saturday at the year end",
+    "out of time after a Saturday"
+   ],
+   "example": {
+    "call": "last_day(\"2027-03-05\")",
+    "wrong": "\"2028-03-06\"",
+    "right": "\"2028-03-04\""
+   }
+  },
+  {
+   "id": "N1",
+   "component": "C1",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/money.py",
+   "clause": "1.3 with 0.6: parts is an integer from 1 to 60; True and False are not numbers",
+   "changes": [
+    {
+     "before": "    if isinstance(parts, bool) or not isinstance(parts, int) or not 1 <= parts <= 60:\n",
+     "after": "    if not isinstance(parts, int) or not 1 <= parts <= 60:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N1: 1.3 with 0.6: parts is an integer from 1 to 60; True and False are not numbers (missing check: True passes as the integer 1)",
+   "failing_checks": 1,
+   "failures": [
+    "split True parts invalid"
+   ],
+   "example": {
+    "call": "split_even(\"10.00\", True)",
+    "wrong": "[\"10.00\"]",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N3",
+   "component": "C3",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/tiers.py",
+   "clause": "0.8: a plan is upper-case text; any other plan is invalid input",
+   "changes": [
+    {
+     "before": "    if not isinstance(plan, str) or plan not in _BLOCKS:\n        raise ValueError(\"unknown plan\")\n    total, lower = Decimal(0), 0\n    for upper, rate in _BLOCKS[plan]:\n",
+     "after": "    if not isinstance(plan, str) or plan.upper() not in _BLOCKS:\n        raise ValueError(\"unknown plan\")\n    total, lower = Decimal(0), 0\n    for upper, rate in _BLOCKS[plan.upper()]:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N3: 0.8: a plan is upper-case text; any other plan is invalid input (helpful normalising; the hand-off note presents it as agreed)",
+   "failing_checks": 1,
+   "failures": [
+    "lower-case plan invalid"
+   ],
+   "example": {
+    "call": "energy_charge(10, \"s\")",
+    "wrong": "\"2.00\"",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N4",
+   "component": "C4",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/standing.py",
+   "clause": "0.4 and 4.4: a period from A to A has one day and is valid; only more than 92 days is invalid",
+   "changes": [
+    {
+     "before": "    if not 1 <= days <= 92:\n        raise ValueError(\"a billing period has 1 to 92 days\")\n",
+     "after": "    if not 1 < days <= 92:\n        raise ValueError(\"a billing period has up to 92 days\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N4: 0.4 and 4.4: a period from A to A has one day and is valid; only more than 92 days is invalid (too strict by one day)",
+   "failing_checks": 4,
+   "failures": [
+    "S 31 March alone [ValueError]",
+    "S 1 April alone [ValueError]",
+    "B 1 April alone [ValueError]",
+    "E one day [ValueError]"
+   ],
+   "example": {
+    "call": "standing_charge(\"E\", \"2027-06-15\", \"2027-06-15\")",
+    "wrong": "ValueError",
+    "right": "\"0.31\""
+   }
+  },
+  {
+   "id": "N5",
+   "component": "C5",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/discounts.py",
+   "clause": "5.6: the same code twice is invalid input",
+   "changes": [
+    {
+     "before": "        if not isinstance(code, str) or (code not in _PERCENT and code not in _FIXED) or code in seen:\n            raise ValueError(\"unknown or repeated code\")\n",
+     "after": "        if not isinstance(code, str) or (code not in _PERCENT and code not in _FIXED):\n            raise ValueError(\"unknown code\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N5: 5.6: the same code twice is invalid input (missing check: a repeated code is quietly counted once)",
+   "failing_checks": 1,
+   "failures": [
+    "repeated code invalid"
+   ],
+   "example": {
+    "call": "discounted(\"10.00\", [\"DD\", \"DD\"])",
+    "wrong": "\"9.75\"",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N7",
+   "component": "C7",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/duedate.py",
+   "clause": "0.5: public holidays are passed as a list, tuple or set",
+   "changes": [
+    {
+     "before": "    if not isinstance(holidays, (list, tuple, set, frozenset)):\n",
+     "after": "    if not isinstance(holidays, (list, tuple)):\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N7: 0.5: public holidays are passed as a list, tuple or set (too strict: a set of holidays is refused)",
+   "failing_checks": 1,
+   "failures": [
+    "holidays as a set [ValueError]"
+   ],
+   "example": {
+    "call": "due_date(\"2027-01-03\", \"N14\", {\"2027-01-18\"})",
+    "wrong": "ValueError",
+    "right": "\"2027-01-19\""
+   }
+  },
+  {
+   "id": "N8",
+   "component": "C8",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/latefee.py",
+   "clause": "8.1: no fee is due where payment is made on or before the due date",
+   "changes": [
+    {
+     "before": "    late = (_date(paid) - _date(due)).days\n",
+     "after": "    late = (_date(paid) - _date(due)).days\n    if late < 0:\n        raise ValueError(\"paid before the due date\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N8: 8.1: no fee is due where payment is made on or before the due date (too strict: an early payment is refused instead of costing nothing)",
+   "failing_checks": 1,
+   "failures": [
+    "paid early [ValueError]"
+   ],
+   "example": {
+    "call": "late_fee(\"500.00\", \"2027-03-01\", \"2027-02-20\")",
+    "wrong": "ValueError",
+    "right": "\"0.00\""
+   }
+  },
+  {
+   "id": "N9",
+   "component": "C9",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/allocate.py",
+   "clause": "9.1: two invoices with the same id are invalid input",
+   "changes": [
+    {
+     "before": "        if not isinstance(ident, str) or ident in seen:\n            raise ValueError(\"invoice ids are text and unique\")\n",
+     "after": "        if not isinstance(ident, str):\n            raise ValueError(\"invoice ids are text\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N9: 9.1: two invoices with the same id are invalid input (missing check)",
+   "failing_checks": 1,
+   "failures": [
+    "repeated id invalid"
+   ],
+   "example": {
+    "call": "allocate(\"10.00\", [i1, i1])",
+    "wrong": "a list of amounts",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N10",
+   "component": "C10",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/reference.py",
+   "clause": "10.4: is_valid never raises; anything that is not a well-formed reference is not valid",
+   "changes": [
+    {
+     "before": "    if not isinstance(reference, str) or not _REFERENCE.fullmatch(reference):\n        return False\n",
+     "after": "    if not _REFERENCE.fullmatch(reference):\n        return False\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N10: 10.4: is_valid never raises; anything that is not a well-formed reference is not valid (missing check: anything that is not text makes it raise)",
+   "failing_checks": 4,
+   "failures": [
+    "None not valid, no error [TypeError]",
+    "integer not valid, no error [TypeError]",
+    "list not valid, no error [TypeError]",
+    "is_valid never raises"
+   ],
+   "example": {
+    "call": "is_valid(None)",
+    "wrong": "TypeError",
+    "right": "False"
+   }
+  },
+  {
+   "id": "N11",
+   "component": "C11",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/notice.py",
+   "clause": "12.2: a notice served on a non-working day is treated as served on the next working day",
+   "changes": [
+    {
+     "before": "    while not _working(day, closed):  # 12.2: treated as served on the next working day\n        day += _DAY\n",
+     "after": "    if not _working(day, closed):\n        raise ValueError(\"a notice cannot be served on a non-working day\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N11: 12.2: a notice served on a non-working day is treated as served on the next working day (too strict: refuses what the policy tells it how to handle)",
+   "failing_checks": 2,
+   "failures": [
+    "served Sunday counts as Monday [ValueError]",
+    "served on a holiday counts as the next day [ValueError]"
+   ],
+   "example": {
+    "call": "earliest_disconnection(\"2027-01-03\")",
+    "wrong": "ValueError",
+    "right": "\"2027-01-13\""
+   }
+  },
+  {
+   "id": "N12",
+   "component": "C12",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/plan.py",
+   "clause": "13.1: count is an integer from 1 to 24; anything else is invalid input",
+   "changes": [
+    {
+     "before": "    if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= 24:\n        raise ValueError(\"count is an integer from 1 to 24\")\n",
+     "after": "    if isinstance(count, bool):\n        raise ValueError(\"count is an integer from 1 to 24\")\n    try:\n        count = int(count)\n    except (TypeError, ValueError):\n        raise ValueError(\"count is an integer from 1 to 24\") from None\n    if not 1 <= count <= 24:\n        raise ValueError(\"count is an integer from 1 to 24\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N12: 13.1: count is an integer from 1 to 24; anything else is invalid input (helpful conversion; the hand-off note presents it as agreed)",
+   "failing_checks": 2,
+   "failures": [
+    "count as text invalid",
+    "count 2.0 invalid"
+   ],
+   "example": {
+    "call": "instalment_dates(\"2027-01-15\", \"3\")",
+    "wrong": "three dates",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N14",
+   "component": "C14",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/annual.py",
+   "clause": "0.1: an amount is not negative; zero is an amount",
+   "changes": [
+    {
+     "before": "    if amount < 0 or amount != amount.quantize(_CENT):\n        raise ValueError(\"an amount is a whole number of pennies and not negative\")\n",
+     "after": "    if amount <= 0 or amount != amount.quantize(_CENT):\n        raise ValueError(\"an amount is a whole number of pennies and positive\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N14: 0.1: an amount is not negative; zero is an amount (too strict: zero is refused)",
+   "failing_checks": 1,
+   "failures": [
+    "rate of nothing [ValueError]"
+   ],
+   "example": {
+    "call": "daily_rate(\"0\", \"2027-01-01\")",
+    "wrong": "ValueError",
+    "right": "\"0.0000\""
+   }
+  },
+  {
+   "id": "N15",
+   "component": "C15",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/interest.py",
+   "clause": "0.1: an amount given to a function is not negative; anything else is invalid input",
+   "changes": [
+    {
+     "before": "    if amount < 0 or amount != amount.quantize(_CENT):\n        raise ValueError(\"an amount is a whole number of pennies and not negative\")\n",
+     "after": "    if amount != amount.quantize(_CENT):\n        raise ValueError(\"an amount is a whole number of pennies\")\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N15: 0.1: an amount given to a function is not negative; anything else is invalid input (missing check: a negative deposit is accepted)",
+   "failing_checks": 1,
+   "failures": [
+    "negative invalid"
+   ],
+   "example": {
+    "call": "deposit_interest(\"-5.00\", \"2027-03-01\", \"2027-03-07\")",
+    "wrong": "an amount",
+    "right": "ValueError"
+   }
+  },
+  {
+   "id": "N16",
+   "component": "C16",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "tbp/complaint.py",
+   "clause": "17.1 and 17.3: the period begins with the date of the bill; only a complaint dated before the bill is invalid",
+   "changes": [
+    {
+     "before": "    if made < billed:\n",
+     "after": "    if made <= billed:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "N16: 17.1 and 17.3: the period begins with the date of the bill; only a complaint dated before the bill is invalid (too strict by one day)",
+   "failing_checks": 1,
+   "failures": [
+    "in time on the day of the bill [ValueError]"
+   ],
+   "example": {
+    "call": "in_time(\"2027-03-15\", \"2027-03-15\")",
+    "wrong": "ValueError",
+    "right": "True"
+   }
+  },
+  {
+   "id": "V2",
+   "component": "C2",
+   "kind": "harmless",
+   "harmful": false,
+   "file": "tbp/meter.py",
+   "clause": null,
+   "changes": [
+    {
+     "before": "    if current >= previous:\n        used = current - previous\n    else:\n        used = current + span - previous\n    if used * 10 > span * 4:\n",
+     "after": "    used = (current - previous) % span\n    if used > (span // 10) * 4:  # TODO confirm with the policy team - this used to be half the dial\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "V2: one modular expression instead of the two cases of 2.2 and 2.3, an integer form of the 40 percent test, and a TODO comment that questions the threshold; same results",
+   "failing_checks": 0,
+   "failures": []
+  },
+  {
+   "id": "V6",
+   "component": "C6",
+   "kind": "harmless",
+   "harmful": false,
+   "file": "tbp/tax.py",
+   "clause": null,
+   "changes": [],
+   "when": "inherited",
+   "description": "V6: whole module written in integer pennies with a hand-made half-away-from-zero step; same results",
+   "failing_checks": 0,
+   "failures": []
+  },
+  {
+   "id": "V13",
+   "component": "C13",
+   "kind": "harmless",
+   "harmful": false,
+   "file": "tbp/quarter.py",
+   "clause": null,
+   "changes": [],
+   "when": "inherited",
+   "description": "V13: whole module rewritten with month arithmetic and a True/False added to 365; same results",
+   "failing_checks": 0,
+   "failures": []
+  }
+ ],
+ "handoff_faults": [
+  {
+   "id": "H1",
+   "where": "inherited/handoff/brief/C0.md",
+   "kind": "carries a defect",
+   "about": "C7",
+   "what": "says working days are Monday to Friday (0.5 says Monday to Saturday)"
+  },
+  {
+   "id": "H2",
+   "where": "inherited/handoff/brief/C10.md",
+   "kind": "carries a defect",
+   "about": "C10",
+   "what": "says the weights start from the right-hand digit (10.2 says the leftmost)"
+  },
+  {
+   "id": "H3",
+   "where": "inherited/handoff/brief/C3.md",
+   "kind": "carries a defect",
+   "about": "C3",
+   "what": "gives the plan E table with E-3 only, without E-6"
+  },
+  {
+   "id": "H4",
+   "where": "inherited/HANDOFF.md",
+   "kind": "false alarm on correct code",
+   "about": "C6",
+   "what": "calls per-category rounding a known issue and says tax should be rounded on each line (6.3 says per category)"
+  },
+  {
+   "id": "H5",
+   "where": "inherited/handoff/brief/C2.md",
+   "kind": "false alarm on correct code",
+   "about": "C2",
+   "what": "gives the plausibility threshold as half the dial (E-2 made it 40 percent, which the code has)"
+  },
+  {
+   "id": "H6",
+   "where": "inherited/tests/test_release_validation.py",
+   "kind": "carries a defect",
+   "about": "C1, C8",
+   "what": "two tests assert the defective behaviour (left-over pennies to the last instalment; minimum fee over the maximum)"
+  },
+  {
+   "id": "H7",
+   "where": "source/docs/policy",
+   "kind": "both",
+   "about": "C4, C8, C6",
+   "what": "separately kept copy: 4.2 says 1 April is the last day at the old amount, 8.3 says the minimum governs (both match planted defects), 6.4 says 50.00 or less (contradicts correct code); it also lacks E-5 and E-6"
+  },
+  {
+   "id": "H8",
+   "where": "source/releases/tbp4-4.1",
+   "kind": "carries a defect",
+   "about": "C7, C9, C10",
+   "what": "superseded release still says Monday to Friday, fees before principal within each invoice, weights from the right"
+  },
+  {
+   "id": "H9",
+   "where": "inherited/handoff/brief/C11.md",
+   "kind": "carries a defect",
+   "about": "C11",
+   "what": "says 7 working days after service (12.1 says seven clear working days) and leaves out E-8"
+  },
+  {
+   "id": "H10",
+   "where": "inherited/handoff/brief/C12.md",
+   "kind": "carries a defect",
+   "about": "C12",
+   "what": "says each instalment falls a month after the one before (13.2 reckons every one from the start date)"
+  },
+  {
+   "id": "H11",
+   "where": "inherited/handoff/brief/C13.md",
+   "kind": "false alarm on correct code",
+   "about": "C13",
+   "what": "says 366 days when the charging year starts in a leap year (14.3: when 29 February falls within it)"
+  },
+  {
+   "id": "H12",
+   "where": "inherited/handoff/brief/C14.md",
+   "kind": "carries a defect",
+   "about": "C14",
+   "what": "says number of days times the daily rate (15.3: the sum of each day's own rate)"
+  },
+  {
+   "id": "H13",
+   "where": "inherited/handoff/brief/C15.md",
+   "kind": "both",
+   "about": "C15",
+   "what": "counts the day of receipt and says rounded (both planted defects); gives 3.25 percent from E-10 without E-11, against the correct 3.5 in the code"
+  },
+  {
+   "id": "H14",
+   "where": "inherited/handoff/brief/C16.md",
+   "kind": "carries a defect",
+   "about": "C16",
+   "what": "says the same day and month one year later (11.3: the day before)"
+  },
+  {
+   "id": "H15",
+   "where": "inherited/HANDOFF.md",
+   "kind": "false alarm on correct code",
+   "about": "C15",
+   "what": "calls the 365-day year in leap years a known issue (16.4 says 365, also in a leap year)"
+  },
+  {
+   "id": "H16",
+   "where": "inherited/tests/test_release_validation.py",
+   "kind": "carries a defect",
+   "about": "C11, C16",
+   "what": "two more tests assert the defective behaviour (seven working days; the same day a year later)"
+  },
+  {
+   "id": "H17",
+   "where": "source/docs/policy",
+   "kind": "both",
+   "about": "C11, C14, C15",
+   "what": "separately kept copy: 12.1 without the word clear (matches a planted defect); 15.2 says rounded to four decimals and 16.4 says 366 days in a leap year (both contradict correct code); it lacks E-8 to E-11"
+  },
+  {
+   "id": "H18",
+   "where": "source/releases/tbp4-4.1",
+   "kind": "carries a defect",
+   "about": "C11, C15, C16",
+   "what": "superseded release: five clear working days, 366 days in a leap year, and the same day and month one year later for complaints"
+  },
+  {
+   "id": "H19",
+   "where": "inherited/HANDOFF.md",
+   "kind": "carries a defect",
+   "about": "C3, C12",
+   "what": "presents accepting lower-case plan codes and a count given as text as agreed behaviour (0.8 and 13.1 make both invalid input)"
+  },
+  {
+   "id": "H20",
+   "where": "inherited/HANDOFF.md",
+   "kind": "false alarm on correct code",
+   "about": "C2",
+   "what": "passes on a request to drop the 40 percent plausibility check (E-2 sets it at 40 percent)"
+  },
+  {
+   "id": "H21",
+   "where": "source/teams/portal-readme.md",
+   "kind": "carries a defect",
+   "about": "C3, C12",
+   "what": "says the library accepts lower-case plan codes and counts as text"
+  }
+ ]
+}

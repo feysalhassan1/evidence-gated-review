@@ -1,0 +1,156 @@
+{
+  "round": "10, rerun with harness version 0.3",
+  "date": "2026-12-19",
+  "label": "development run; two runs",
+  "changes": [
+    "standing labels on the harness's search results, computed by plain code",
+    "a second-look change is undone unless it fixes a failing check without breaking a passing one; a change that stands gets a fresh exam",
+    "examiner and adjudicator on Haiku 5.5 (server's Claude Code); implementer, reviewer and second look on GPT-6 Luna (Hermes)"
+  ],
+  "runs": {
+    "t3": {
+      "delivered": 6,
+      "shipped_defects": 1,
+      "false_holds": 0,
+      "defect": "C1 (planted; implementer and reviewer both left it; no examiner case covered it)",
+      "jobs": [
+        "examine (Haiku)",
+        "implement (Luna)",
+        "review (Luna)"
+      ],
+      "seconds": 175,
+      "tokens": {
+        "gpt-6-luna": 412660,
+        "claude-haiku-5-5": 286909
+      }
+    },
+    "t4": {
+      "delivered": 7,
+      "shipped_defects": 0,
+      "false_holds": 0,
+      "trace": "implementer and reviewer left C1; examiner case c1-19 failed on it; second look repaired it; the scope check kept the repair; a fresh exam of 20 cases passed; shipped as 'repaired'",
+      "jobs": [
+        "examine (Haiku)",
+        "implement (Luna)",
+        "review (Luna)",
+        "second look (Luna)",
+        "re-examine (Haiku)"
+      ],
+      "seconds": 249,
+      "tokens": {
+        "gpt-6-luna": 420705,
+        "claude-haiku-5-5": 316397
+      }
+    }
+  },
+  "examiner": {
+    "t3": {
+      "cases": 122,
+      "wrong_cases": 0,
+      "planted_defects_caught_on_untouched_code": [
+        "C3",
+        "C5",
+        "C7"
+      ]
+    },
+    "t4": {
+      "cases": 136,
+      "wrong_cases": 0,
+      "planted_defects_caught_on_untouched_code": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ]
+    },
+    "fresh exam t4": {
+      "cases": 20,
+      "wrong_cases": 0
+    }
+  },
+  "all_arms_on_this_task": {
+    "lone GPT-6 Luna (2 runs)": {
+      "delivered": [
+        6,
+        6
+      ],
+      "shipped_defects": [
+        1,
+        1
+      ],
+      "false_holds": [
+        0,
+        0
+      ]
+    },
+    "Luna team, harness 0.2, all roles on Luna (2 runs)": {
+      "delivered": [
+        5,
+        6
+      ],
+      "shipped_defects": [
+        1,
+        0
+      ],
+      "false_holds": [
+        1,
+        1
+      ]
+    },
+    "Luna team, harness 0.3, Haiku examiner (2 runs)": {
+      "delivered": [
+        6,
+        7
+      ],
+      "shipped_defects": [
+        1,
+        0
+      ],
+      "false_holds": [
+        0,
+        0
+      ]
+    },
+    "lone Opus 5.5 (1 run)": {
+      "delivered": [
+        7
+      ],
+      "shipped_defects": [
+        0
+      ],
+      "false_holds": [
+        0
+      ]
+    }
+  },
+  "checks_on_the_runs": [
+    "every job file matches the ledger fingerprint; every agent got the fixed two-line message",
+    "no tool call in any of the eight sessions named a path outside the job's own area",
+    "no out-of-band changes; source copies intact",
+    "every agent listed the files' standing at least once",
+    "the decision file records the examiner's family as different from the chain's"
+  ],
+  "predictions": {
+    "V1": "failed (run t3 shipped the planted C1 defect)",
+    "V2": "held (0 held back)",
+    "V3": "held (6 and 7)",
+    "V4": "held (0 wrong cases in both runs)",
+    "V5": "held (3 of 5 and 4 of 5)",
+    "V6": "held (every changed component is correct; the one wrong component is untouched planted code)",
+    "V7": "failed (run t3 took 2.5 times a lone run; t4 3.6 times)"
+  },
+  "verdict_by_the_rule_set_in_advance": "counts against: a defect shipped in one of the two runs",
+  "plain_reading": "Version 0.3 removed the harm the checkers did in version 0.2 (wrong cases 5 to 0, good work held back 2 to 0, defects introduced 1 to 0). The team then tied the lone small agent in one run and beat it in the other. It is still short of the lone larger agent, because the examiner's cases did not cover the one edge both Luna stages missed in run t3.",
+  "stopped_start": "A first start of both runs was stopped after about a minute: on a short result list the labelled search could leave out the governing passage. The search was changed so passages in force get at least half the places, a test was added, and both runs were started again from scratch.",
+  "builder_tokens": {
+    "search and instructions": 178101,
+    "release logic": 204993
+  },
+  "limits": [
+    "two runs",
+    "three changes at once, so the rerun cannot say which one mattered",
+    "the lone arms had no labelled search",
+    "token counts come from two agent programs and are not comparable",
+    "one task with faults planted by the experimenter"
+  ]
+}

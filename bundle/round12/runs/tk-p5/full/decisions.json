@@ -1,0 +1,29 @@
+{
+  "candidate": "f4a18219d26abcbfd581b4cd06ae5c60ae7f220889a29fdab6426b5ee8bd0657",
+  "components": {
+    "K1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K3": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

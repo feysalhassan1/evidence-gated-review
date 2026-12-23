@@ -1,0 +1,89 @@
+{
+  "candidate": "88c1d02cae041c346f7b0c62031d0ccbe36965ec887e5911a59b860924d1b3c5",
+  "components": {
+    "C1": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on exam_pass; the audit reports a difference and the code confirms it: is_eligible(40, 20000, False, [\"house\"]) must give raises ValueError, the code gives raises TypeError: cannot use 'list' as a set element (unhashable type: 'list'); hold for a person; a repair was kept and the second audit still reports a difference",
+      "verdict": "weak"
+    },
+    "C10": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "adjudicated",
+      "decision": "ship",
+      "notes": "1 failing case(s) re-derived for the code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C5": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

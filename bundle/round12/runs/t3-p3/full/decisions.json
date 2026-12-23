@@ -1,0 +1,89 @@
+{
+  "candidate": "dc7ce03046e847328fff3c3b3af98b045ef67074f81ea5416b0719cfdbc71364",
+  "components": {
+    "C1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C10": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C5": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

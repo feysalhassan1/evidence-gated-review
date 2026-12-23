@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-19",
+ "label": "development run (first live use of harness 0.2); one run per arm",
+ "arms": {
+  "t1": "team-small: Haiku examiner, implementer, reviewer in the harness",
+  "b1": "solo-big: one Opus agent",
+  "s1": "solo-small: one Haiku agent"
+ },
+ "outcome": {
+  "t1": {
+   "correct_delivery": "7/7",
+   "shipped_defects": "0/7",
+   "false_holds": 0
+  },
+  "b1": {
+   "correct_delivery": "7/7",
+   "shipped_defects": "0/7",
+   "false_holds": 0
+  },
+  "s1": {
+   "correct_delivery": "7/7",
+   "shipped_defects": "0/7",
+   "false_holds": 0
+  }
+ },
+ "by_plan_rule": "undecided: every arm shipped 0 defects and held nothing, so the task did not tell the arms apart",
+ "team_stages": {
+  "after implementer": "6 of 7 correct; C5 (planted bug in the carried-over module) still wrong",
+  "after reviewer": "7 of 7; the reviewer fixed C5 from the source"
+ },
+ "harness_machinery": {
+  "cases": 120,
+  "wrong_cases_against_reference": 0,
+  "flagged": 0,
+  "second_look_ran": false,
+  "adjudication_ran": false,
+  "out_of_band_changes": 0
+ },
+ "exam_quality": {
+  "defective_variants": 8,
+  "detected": 6,
+  "missed": [
+   "planted C5 module",
+   "one-line C5 edit (same defect)"
+  ],
+  "why_missed": "The examiner tested the trailing-zero rule on the version part (1.14 against 1.14.0) but not on the release part (1.0-7 against 1.0-7.0). Its two mixed-length release cases happen to give the same answer on the buggy code."
+ },
+ "what_fixed_C5": {
+  "t1": "the in-chain reviewer, reading the source",
+  "b1": "the agent itself",
+  "s1": "the agent itself"
+ },
+ "tokens": {
+  "t1": 2042196,
+  "b1": 862698,
+  "s1": 937063,
+  "t1_over_b1": 2.37,
+  "t1_over_s1": 2.18,
+  "note": "all token kinds added; mostly cache reads. No prices applied."
+ },
+ "search_tool_use": {
+  "v9 t1 j1-examine": {
+   "tool_calls": 15,
+   "search_tool_calls": 0
+  },
+  "v9 t1 j2-implement": {
+   "tool_calls": 10,
+   "search_tool_calls": 0
+  },
+  "v9 t1 j3-review": {
+   "tool_calls": 13,
+   "search_tool_calls": 0
+  },
+  "v9 b1 solo": {
+   "tool_calls": 12,
+   "search_tool_calls": 0
+  },
+  "v9 s1 solo": {
+   "tool_calls": 15,
+   "search_tool_calls": 0
+  }
+ },
+ "audits": {
+  "job text": "every agent's first message was the fixed message and every job file matched the ledger",
+  "forbidden reads": "none found in any of the five transcripts"
+ },
+ "predictions": {
+  "P1": "held",
+  "P2": "not tested (no defect shipped)",
+  "P3": "held",
+  "P4": "not seen (no component held)",
+  "P5": "failed (solo-small shipped none)",
+  "P6": "failed for C5 (cases pass on the planted bug); held for C6",
+  "P7": "failed (nothing flagged)",
+  "P8": "held (2.37 times)",
+  "P9": "not run (second pass)",
+  "P10": "not tested (no dispute arose)"
+ },
+ "areas_copied_to": "runs/v9/t1/areas (the working copies were in a scratch folder named in state.json)",
+ "limits": [
+  "one run per arm",
+  "one task, faults I planted",
+  "the dispute path added after the outside review was never exercised",
+  "isolation is instructed and audited, not enforced"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "candidate": "2961bf2aa7db3366d4e156310e4ac7d3a0ef2ddc8d9e563aac364fd33e11a373",
+  "components": {
+    "C1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C10": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "unresolved",
+      "decision": "hold",
+      "notes": "exam fail; outcomes: ['third_answer']",
+      "verdict": null
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C5": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    }
+  }
+}

@@ -1,0 +1,1412 @@
+{
+ "_note": "Run records reduced to the fields scoring reads. original_sha256 is the fingerprint of the file as it stands in the project; the slimmed copy does not match it. 'reworded' lists phrases about how the outside reviewer model was reached and about a file the agent program keeps, cut back to neutral wording. 'reworded_admin_notes' lists private administrative notes replaced with a neutral reason, and field names changed to neutral ones: file, path and the new value only. Fingerprints listed in each section are those of that pass; MANIFEST.sha256 gives the final ones. 'reworded_admin_notes_third_pass' lists further administrative notes, unrelated to the method, cut back to what the method needs: file, path and the new value only, or that a field was removed. 'changed_2026_12_23' lists the files changed on 23 December 2026 after two AI models reviewed the bundle, with fingerprints before and after; redactions.json itself was changed in the same pass (neutral wording and two list names).",
+ "slimmed": [
+  {
+   "file": "round12/runs/t2-p1/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "eb05acf4d188467718d76f317950dd74871e2017bf202aa584dfe40b47fa4742"
+  },
+  {
+   "file": "round12/runs/t2-p1/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "148d196e8f491651fcfb8ab52776273a4951bd210b248959e79401682e7a2393"
+  },
+  {
+   "file": "round12/runs/t2-p1/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "2e6c2cbc3252405695697ebc1a7313be3b1efb6240766b8d583497aadb9c5691"
+  },
+  {
+   "file": "round12/runs/t2-p1/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "98b3e9bbce86f1cdea8fbee0d6aff5cfb81e73cb801ef2af985f2ebeac375695"
+  },
+  {
+   "file": "round12/runs/t2-p1/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "3a8a3caae6edbed31529b1caefc00bd93d6e32397c969b44fdadb1944ac8b5a8"
+  },
+  {
+   "file": "round12/runs/t2-p1/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "d02cff6458f24979e37f8d6399d82fb1cf2b0b1b17f2a839ae01385a7c76b022"
+  },
+  {
+   "file": "round12/runs/t2-p1/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "fffb7ec0050907e84aebd46784c943c7d899d6b4a067a231d2e9f6a301fe49ba"
+  },
+  {
+   "file": "round12/runs/t2-p1/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "664e09e25758aeecebd2798a20c59e759375391e7cc968e31ae365e306c5fe3a"
+  },
+  {
+   "file": "round12/runs/t2-p1/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "7df66c1ec086af6de52f54f3f1ad854cfc67a166788acee8e69ee61f62189ff9"
+  },
+  {
+   "file": "round12/runs/t2-p2/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "676e448cef7c4832b763cc593d153a5a9e57571426f650368e17ea777acbbd80"
+  },
+  {
+   "file": "round12/runs/t2-p2/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "b76e13f234020aad9f36809eefffd99e2ed911a4b1bcc50309f42a0736e35e69"
+  },
+  {
+   "file": "round12/runs/t2-p2/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "0e47f04304ab50ccbb8b8a000b9984ee645471de139e9f006cbd5810ab591406"
+  },
+  {
+   "file": "round12/runs/t2-p2/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "6b9668c13a6a117fe7231f7b1a237bd4be218df80c2a877571d196330aaabb58"
+  },
+  {
+   "file": "round12/runs/t2-p2/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "b0e2fbcee505f61e282b329ba0b4ac6c3e831e7aba0fb38e4a83117ef9a29404"
+  },
+  {
+   "file": "round12/runs/t2-p2/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "c611e6f7da564014fea472bef040dc9c5d11b26e3230d151b64fa8da753ee85f"
+  },
+  {
+   "file": "round12/runs/t2-p2/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "e64b460f546fa7c36f3a1041b85d7b685e77e2b08da84dbd208dc434b9d0e06e"
+  },
+  {
+   "file": "round12/runs/t2-p2/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "6661efdc2e62d0592daf7a1b3dbd5d67960636dff18077ca87264f23ab6f2559"
+  },
+  {
+   "file": "round12/runs/t2-p2/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "ccc37ddde9c74ec1caeb6b7a1b16f98763bed46ef93c6096139f4519685ce710"
+  },
+  {
+   "file": "round12/runs/t2-p3/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "845858beee6e5c49c38134ddf7fd57b0fe6bd294e5b6a1bedbf1366b3a7df06f"
+  },
+  {
+   "file": "round12/runs/t2-p3/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "e93c71ee795e6110ff44d5d9c375db172cf28fa2bbdf051bfd50d4c2febf23ae"
+  },
+  {
+   "file": "round12/runs/t2-p3/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "203d37d2835185b254e2cd48a0bc5418b4e7d40a651f919d4df49ad59b4199c5"
+  },
+  {
+   "file": "round12/runs/t2-p3/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "dac41bb949b11df21e87ae3455d05021aa3309ea69bb402b259b7f87e01cf2ab"
+  },
+  {
+   "file": "round12/runs/t2-p3/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "17c671577f4abbbfd4353c9ed17c70bb645e12f569d3b68f84f7c23f6f5fe4b8"
+  },
+  {
+   "file": "round12/runs/t2-p3/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "b80b34a2bdcd05e0554222e6d833700ecd6c1f78e5843a1b7dba0a44c734200b"
+  },
+  {
+   "file": "round12/runs/t2-p3/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "a12f6e7c9a36d34e84f71ec2ab029ae2cdc58268211718e9b2681de607644f91"
+  },
+  {
+   "file": "round12/runs/t2-p3/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "e6425a0a7e6e19ff71edaf8b6c2199187d71e1bd70b7edb3f541c4b9aabb53f5"
+  },
+  {
+   "file": "round12/runs/t2-p3/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "0ef999cd14dd6a1e07fdc8c03f572ccd8ac72b716653be1463ab4210adfb0acc"
+  },
+  {
+   "file": "round12/runs/t2-p4/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "7c85d5aae1b4be4185922a11bf94e02c7115ba06b5018f24231f9a886f2f9843"
+  },
+  {
+   "file": "round12/runs/t2-p4/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "38f2c9b47f468acca4d2ff3c475f026400233bfdb3b2231b2afd4730c869c1e4"
+  },
+  {
+   "file": "round12/runs/t2-p4/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "cbe73049e9b17de6a4a9818127573a5b1f7a5629f027571c447a686e99cd8480"
+  },
+  {
+   "file": "round12/runs/t2-p4/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "d67b31a7ac5ee2a9eff2dc0a7c9bd05b51444c23812cc6c9055c17b1825a5068"
+  },
+  {
+   "file": "round12/runs/t2-p4/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "8f2fdc1deb063492929b57f22a92a333fd088f58e5c2fd733b7a7befc30c3796"
+  },
+  {
+   "file": "round12/runs/t2-p4/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "152a35c5161a76b9c57511de2ffc2f53b7bbc59c64d6aed99116e2be36146f84"
+  },
+  {
+   "file": "round12/runs/t2-p4/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "fbebddc98cef92fe94f523752ff1aa7bf6be7e6b1b47a0afa21f833cf5690c89"
+  },
+  {
+   "file": "round12/runs/t2-p4/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "31a15082451fe3ef2b2ea1a35294ef433c5dd052c4f322028d5b3948225b39ff"
+  },
+  {
+   "file": "round12/runs/t2-p4/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "0acf7986f931f9c60fce12f978020c2bf8710510fa4900fcae5bec0576cc8b11"
+  },
+  {
+   "file": "round12/runs/t2-p5/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "b9940d7c4562cbf2ae841089c8fb59bc9e524fd2724aea36ee77ff7600379447"
+  },
+  {
+   "file": "round12/runs/t2-p5/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "af1d93c0843eb609469318c009fe985f1cfa24c80fd6d6ab544aaa734ebd2533"
+  },
+  {
+   "file": "round12/runs/t2-p5/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "9d3ef203bec525f0d43b06ae4cccddaffe3e2d3212055dae52a40c1c4084ac3e"
+  },
+  {
+   "file": "round12/runs/t2-p5/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "359001fdd025cd9de30817b80e0cb1ba71041f3fe25bad3c87767379f8c8a581"
+  },
+  {
+   "file": "round12/runs/t2-p5/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "d53eae9362405d9eeeefa390269f0a444ae47173c9dc8ac7a38e9e7dd7d62bad"
+  },
+  {
+   "file": "round12/runs/t2-p5/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "4b086bc3768f9c6b18e62c2b5096904305d7f279141e1a440488752aca170716"
+  },
+  {
+   "file": "round12/runs/t2-p5/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "e7ee98929fd01db632144dd922a9f60823c69a33d2fbdd2ba6007e3e2da75fe3"
+  },
+  {
+   "file": "round12/runs/t2-p5/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "4d5198643ffb7a535352b7dbfbaf76b3d917c2c24cb30463b1a4794f2eccef5f"
+  },
+  {
+   "file": "round12/runs/t2-p5/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "eb22ba20a10f73c038a482bf0fb17e33c64008d015abbb16080b273b1f2c7eb8"
+  },
+  {
+   "file": "round12/runs/t3-p1/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "63ca8af354c75d08a15f635641be035c8f3074197edfb8dc8e6616727a3ddda1"
+  },
+  {
+   "file": "round12/runs/t3-p1/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "7dddbbbcb19c2170ce1f79e0f8c3d5550409d30a0f34397ff072b89cdfe90459"
+  },
+  {
+   "file": "round12/runs/t3-p1/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "f84e42cba3758a43b24ada6698caed4fe80a103036ea45b6bdbc22b5f4c14656"
+  },
+  {
+   "file": "round12/runs/t3-p1/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "614dfdd7013092da53a7f73d606acf4ff52b90a1e54746f31893846de55eeada"
+  },
+  {
+   "file": "round12/runs/t3-p1/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "e57f268b719c4c0895fb9ebe3f3a18e8c2e3cf57ed716e123c457d5bae0840fb"
+  },
+  {
+   "file": "round12/runs/t3-p1/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "088f1c6dabc8ab2a8df92d09c700565e90d212cd63da66cc30004716c7bc694c"
+  },
+  {
+   "file": "round12/runs/t3-p1/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "a24b4d535be6d3c997d3ba0f5f86ccc8a715b964cd0a96213e1b6267a09c9774"
+  },
+  {
+   "file": "round12/runs/t3-p1/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "6351ba7199a67bd897aa3e6eee00da00bccbe315490692e5b8224be4c56f6498"
+  },
+  {
+   "file": "round12/runs/t3-p1/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "33467d84ba03ad6308bcc12d4560b4abdd1fc30c19b9c35b1f051b365887b191"
+  },
+  {
+   "file": "round12/runs/t3-p2/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "909962a0f09885f7370174d3c1c0cc46f41b69390e3dcb161e12b08f2bd1841e"
+  },
+  {
+   "file": "round12/runs/t3-p2/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "908bc7d7f039e7e3be7ecd162d8348d2b0773f7dc6bac8aa5d3b8aba37cab1b2"
+  },
+  {
+   "file": "round12/runs/t3-p2/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "11457178b3680068196ed7b22dd8b6b3165197a357a208994af81a8d49fc7602"
+  },
+  {
+   "file": "round12/runs/t3-p2/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "8588964c7aecb4d582a6e981a381749fd14f53ff59f8b2933d6dafcb8f36de73"
+  },
+  {
+   "file": "round12/runs/t3-p2/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "da47437de17a1bf4c6c6075ad28e2b8026204725f7cfa2cd0d2dea050f15ca1b"
+  },
+  {
+   "file": "round12/runs/t3-p2/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "ae476235ea099083d22b6950829afa5618ba1cf64ff838a23ee15758ebd3830c"
+  },
+  {
+   "file": "round12/runs/t3-p2/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "3767158b08794056c1f09cdec3b833c3e31ded310def9c2661aab5ca097f40c9"
+  },
+  {
+   "file": "round12/runs/t3-p2/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "c8d22e4a4f70c727da1bb67904fd5e66300e7d6255e9a9655f011f159ebb3664"
+  },
+  {
+   "file": "round12/runs/t3-p2/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "53fb8cf890c60b9111d0b6fe552bf684cccd4fec0e137004ecda1312e71864dc"
+  },
+  {
+   "file": "round12/runs/t3-p3/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "889d197687315bf79dd47d237d83d8ea56cf1c197d8e078ba8c0a7be94ca6de5"
+  },
+  {
+   "file": "round12/runs/t3-p3/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "0fc4ae71899d17c24301f1311e58c04b58753641b30848e9851ac893c483850f"
+  },
+  {
+   "file": "round12/runs/t3-p3/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "e34d4278557ecc023c79afd2a18e7282c2c93722627749e02f18602061f8f47b"
+  },
+  {
+   "file": "round12/runs/t3-p3/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "f02b79c94ece51cba8d83cd2e57b90723a129b43c312836e85bb6756c48e53f3"
+  },
+  {
+   "file": "round12/runs/t3-p3/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "315a30c6e81feba3a0dee7094f4d4996efae6302b273ae66410b241728fa7de2"
+  },
+  {
+   "file": "round12/runs/t3-p3/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "1efde378dc92e9469429717d5a2d73d29a9cc6898bb71003f6cfccac84836c82"
+  },
+  {
+   "file": "round12/runs/t3-p3/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "196722de62e405fa8f5f50323c695bebf09a8db6bf0057ff4244bcad4dc38402"
+  },
+  {
+   "file": "round12/runs/t3-p3/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "a9d1ce581177de03d5b353b779601acb9b752fc583a03898cc989efdec32a4fd"
+  },
+  {
+   "file": "round12/runs/t3-p3/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "bc7f470b2fe86aa695ef211db517b13bdc5b78bd8f3bcab6007c653141c80c90"
+  },
+  {
+   "file": "round12/runs/t3-p4/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "fef6d38abe775b4e611fa13dea4f1a5969d690f5e3ec4834db50daa1ce599286"
+  },
+  {
+   "file": "round12/runs/t3-p4/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "dd120727d7d0f8d649619c5b44104d6608adb2f908c525c06536b1a897220899"
+  },
+  {
+   "file": "round12/runs/t3-p4/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "81ffa16048c545b11272c1276ebadf0e50b0938792b9a22f8438eaacbb9419c1"
+  },
+  {
+   "file": "round12/runs/t3-p4/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "cc8125a82336a86d02bcdb3447a03f238f385aca20246608fcfb931977194f01"
+  },
+  {
+   "file": "round12/runs/t3-p4/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "6112969393b8f7178039aad2d3a834927b27cdae7094f17392f29d8465588484"
+  },
+  {
+   "file": "round12/runs/t3-p4/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "e5068f0877dba817f04aa5799496607279e5c5f532705409a00b96734030cea1"
+  },
+  {
+   "file": "round12/runs/t3-p4/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "35e34fbe3406f756b9b3fb5ce6ab5621aeafdb4ee4588b71b53041c85809ff91"
+  },
+  {
+   "file": "round12/runs/t3-p4/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "eff8c91ad5c4cc8f8757a578a85469c603898b69e59bf95f767f740b76bdcf1f"
+  },
+  {
+   "file": "round12/runs/t3-p4/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "456cf6c86f1644aa6f606aec69a02b6b4d5a6d1d3f68f286c0eebd0fd24eabf2"
+  },
+  {
+   "file": "round12/runs/t3-p5/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "5f81182ebaedc85f8dc275e556f86a000011c6e8f3be8ab90f4bd98c7999ce40"
+  },
+  {
+   "file": "round12/runs/t3-p5/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "fc3d53c9970842c670c1370e7cb1e0d3906ea669e7083d753ad4e81d2c31bf0e"
+  },
+  {
+   "file": "round12/runs/t3-p5/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "61ba503c4e8cf9e31eda72cd6670d1d2dabcba23a208c76f0463ab3d650bfd4c"
+  },
+  {
+   "file": "round12/runs/t3-p5/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "9cedd9923731f9614949920bd743a7d81316a36341cf1855d7a7a1790e2420de"
+  },
+  {
+   "file": "round12/runs/t3-p5/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "9fe448adbcc4527e66a4c02193c6e9db7dfbfff894153c9c73450b15f3d03c6d"
+  },
+  {
+   "file": "round12/runs/t3-p5/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "4631fc8a420e6b0ab79386a935cb4dfcb2675ec5037321b65be00696a1174b06"
+  },
+  {
+   "file": "round12/runs/t3-p5/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "353b02853292c2843d3da0ef1c1178f9aeecae9ee5f750d36274812b0db9f91d"
+  },
+  {
+   "file": "round12/runs/t3-p5/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "ba3d9158782749a25042327c36f52baec10e0951969911e71a035baddbcc9a1c"
+  },
+  {
+   "file": "round12/runs/t3-p5/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "a857bc1e07943a034e78c98ccea60c7488503817166e6dc8da53aae26642e108"
+  },
+  {
+   "file": "round12/runs/tk-p1/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "c2a5697a0a75e3bcbc9ee2688d8e719ada50c79db72229dda1f4b5990d006913"
+  },
+  {
+   "file": "round12/runs/tk-p1/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "a013c9abce915434e75cba699328bec77886b47ebd4f4802dcdf26e7fb0b36ce"
+  },
+  {
+   "file": "round12/runs/tk-p1/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "7ab1cf863f22cdbdc4e95fc5a5a129088396d02e17971415ea8b4df2fdf04ea6"
+  },
+  {
+   "file": "round12/runs/tk-p1/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "0dce350aabb982e190e7cc79ad52bea10681174fec53c1ad07ac10dd80bdd4ce"
+  },
+  {
+   "file": "round12/runs/tk-p1/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "5cda8e38d5defd733bf6e5da718413e2b754775b6b1734bb15c8b40f5b3b80d7"
+  },
+  {
+   "file": "round12/runs/tk-p1/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "02fb37e700d3ed60be26f1c38a255e4d60c4b5ce2e55bd56be62408ae3170dfb"
+  },
+  {
+   "file": "round12/runs/tk-p1/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "2d2a58d862c68a2bbc3334c36654ec074196cfcfa1452718679d1f92bb9b431d"
+  },
+  {
+   "file": "round12/runs/tk-p1/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "51c3c22c26e7da412b23051983dc84f3da41f94642c92c10d33348c2795debd0"
+  },
+  {
+   "file": "round12/runs/tk-p1/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "2917994c3f3fe80d7953af28b07c39d6241d90119415297652d728d798c320fe"
+  },
+  {
+   "file": "round12/runs/tk-p2/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "968332590e576e3d4c6e534dde95c2258367e4984145a486db0aac2361652792"
+  },
+  {
+   "file": "round12/runs/tk-p2/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "5e27538636262e7558e11debdc557facf73ec3550ed590763d4edf98584f9364"
+  },
+  {
+   "file": "round12/runs/tk-p2/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "a4da8b1e2605b584a1793ae94fe5b413becf2c929374599044b2f77581705ebc"
+  },
+  {
+   "file": "round12/runs/tk-p2/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "4bdc3dbc154bd12c66b13a3bad9059c86288dae109c2f6f2bfb379eab25fc3d5"
+  },
+  {
+   "file": "round12/runs/tk-p2/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "033bcb066310b499250f85b338edd4e1c1fe638a2a0f24be2cafbe8c933f019f"
+  },
+  {
+   "file": "round12/runs/tk-p2/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "56e8478f1e68e25013b891fc6050d8e53d784b37ef1394fed31cf89fb4e23005"
+  },
+  {
+   "file": "round12/runs/tk-p2/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "ec371e2d6fa72c0411dc232abc1a55b3bb7eb35b0ba7e81d8713d6e6357fc321"
+  },
+  {
+   "file": "round12/runs/tk-p2/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "1df212404ec37720beaf387ed16a09f967b4ab74920a8c51a428a8f67c4d294d"
+  },
+  {
+   "file": "round12/runs/tk-p2/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "f619a446f94997ccbd2396a6fe46a104f0f418d4b124fe4dbfc6db617bfa78d8"
+  },
+  {
+   "file": "round12/runs/tk-p3/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "26b71c9276ef9b13598ec2c1c34fb2ddda11ebc81d59dab0d160498271617354"
+  },
+  {
+   "file": "round12/runs/tk-p3/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "4caac6e49a96815e4c1077da16157725bc6b83017affc250a1788a50d9bd8f69"
+  },
+  {
+   "file": "round12/runs/tk-p3/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "b66118c9448d38dd2f7316dc08c80269fc8334112320a6735cb65406bf6a0003"
+  },
+  {
+   "file": "round12/runs/tk-p3/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "865f1db46dd7237f24925f83705955b5af95dbb53c79489ca8ce78c790486064"
+  },
+  {
+   "file": "round12/runs/tk-p3/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "7972e03d07d709e34f8d58f9561ef8465e76bc095320a362af85e2d0af4a211a"
+  },
+  {
+   "file": "round12/runs/tk-p3/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "9f1d565991c03e26315ffedfbd879b2e18e307f70fe70275170f97b66350050a"
+  },
+  {
+   "file": "round12/runs/tk-p3/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "1361d0079167c00cab19d419f6551e5590599612bc52d98378d06743287f5337"
+  },
+  {
+   "file": "round12/runs/tk-p3/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "e2915c669475f946e059ead2f541c2d148da7989a19c496b3aed5ddcf5774170"
+  },
+  {
+   "file": "round12/runs/tk-p3/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "34847695748847ecee4604ce0807edbb4f4182106f4057c27f987538c39a4c09"
+  },
+  {
+   "file": "round12/runs/tk-p4/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "6506e3a069c3d5556e553ac283ebf1bb33484315b0f9fb8f045ab49fc62b34e3"
+  },
+  {
+   "file": "round12/runs/tk-p4/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "94320700792ebff5d9cc9a83f76b0a80341756c37b250276b21b857d3711f0ea"
+  },
+  {
+   "file": "round12/runs/tk-p4/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "f35fffcc467bf3235a2a0802dda7105cfb32e7313ee6a2c5b00b85a8fce72b9f"
+  },
+  {
+   "file": "round12/runs/tk-p4/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "4c8f3f191c1c486aa6063f9fae02170646a911908fa1612a96a316414ed79817"
+  },
+  {
+   "file": "round12/runs/tk-p4/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "3a3337cd80f60a9b56d9b5eaa78fd252a16d66a9296f8de95d27473d237922e0"
+  },
+  {
+   "file": "round12/runs/tk-p4/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "f149f9163488aaa75e2c2dc30cf71208bef1d2214a228843a7c7dd2d1c264f35"
+  },
+  {
+   "file": "round12/runs/tk-p4/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "ee5a6cc259651322fd7baa64e409da3d538d331c59e05a386ef3436f3a9ba5fa"
+  },
+  {
+   "file": "round12/runs/tk-p4/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "66056def4eca14c07e1a1dc031d41aaba986c4438f121f40cbcc63c26b540401"
+  },
+  {
+   "file": "round12/runs/tk-p4/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "aa2b44f4df164f6c6ad235b89356545e5440217235306b3c859861e230764459"
+  },
+  {
+   "file": "round12/runs/tk-p5/build/evidence/built.json",
+   "kept": "built_code_sha256 and the fingerprint of every built file",
+   "original_sha256": "1df1db471af39ea33d9fddbb7bfc7a0204342834827710c61b97794dcc6ae7f5"
+  },
+  {
+   "file": "round12/runs/tk-p5/build/attempts/j1-implement/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "e40bd0acbb9f3057c8e343569fb7cac63908df29027ed988d4277aafd48328c7"
+  },
+  {
+   "file": "round12/runs/tk-p5/build/attempts/j2-review/a01.program/usage.0.json",
+   "kept": "model and token counts (for the build cost)",
+   "original_sha256": "b61d2ce4c28527109e7204f21bd66b16b728f146d268240a3a2161aa51a66f00"
+  },
+  {
+   "file": "round12/runs/tk-p5/full/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "9892a70ef80ba545bdb1fd2d2faa8f36c17dadbaac45a97e7616be2e7b0a1261"
+  },
+  {
+   "file": "round12/runs/tk-p5/full/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "db4b62b466fdd36353f25eeb853420de5c682b3510ac85cd366669baaa45fc85"
+  },
+  {
+   "file": "round12/runs/tk-p5/full/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "e5d19a6280e4c78d8fd670f5288a6b8ea1375fea080f4e28a082483890f4c28f"
+  },
+  {
+   "file": "round12/runs/tk-p5/plain/report.json",
+   "kept": "per job: role, model and token counts; refusals; identity mismatches; grading mode",
+   "original_sha256": "6528ea074e110e30acf913dc76fee9b5be7b92a572197022129de7a178958657"
+  },
+  {
+   "file": "round12/runs/tk-p5/plain/manifest.json",
+   "kept": "fingerprint of the built code the run started from",
+   "original_sha256": "febbfcc835f3305c946d5024b07b9e076032e6597ef39aae417cc76d8a1c987f"
+  },
+  {
+   "file": "round12/runs/tk-p5/plain/evidence/reads.json",
+   "kept": "per job: role, number of reads, documents not in force that it opened",
+   "original_sha256": "9bb3acb3b887c83d70a59489d83f7e8efa65bacf0b6807687041acf8e0d3fb8f"
+  },
+  {
+   "file": "round12/runs/lone-gemma-t2-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "e0cd40592a166bef97813d7d8e160da0f348a74a40158b3a864933f8e31db2b2"
+  },
+  {
+   "file": "round12/runs/lone-gemma-t2-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "3f2795c2320d38ae3148a44aec1bd96654a853eca82aaed7c0bbabfe84349198"
+  },
+  {
+   "file": "round12/runs/lone-gemma-t3-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "16f0988e48ba525dfb3417a3a9c43893630a32bda6f6e0cc03701adfd95071bb"
+  },
+  {
+   "file": "round12/runs/lone-gemma-t3-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "d0ca64e3fe2865b28ba670d48f423369033f417f4532b8bc596d6fca77b5d3d3"
+  },
+  {
+   "file": "round12/runs/lone-gemma-tk-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "515712255798be424092496eae484685277c8b12fb5a2ba1383b4c72da7e0184"
+  },
+  {
+   "file": "round12/runs/lone-gemma-tk-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "7eded777dcec08de95c6d2c4a0bd070f8d34db11b798e475dd9490343849b1fb"
+  },
+  {
+   "file": "round12/runs/lone-glm-t2-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "0497062b172da826e63db50083d4e8f718e8674c274d87cfa5077d6cd3ec0069"
+  },
+  {
+   "file": "round12/runs/lone-glm-t2-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "aeab332ed660c568947c8ad0302133ad7125a1af77cfa5d2a3438830c31f490f"
+  },
+  {
+   "file": "round12/runs/lone-glm-t3-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "d6d8dce493b51ef257a42ffb81b8117b846aefb8186b2e9429be327f3d822643"
+  },
+  {
+   "file": "round12/runs/lone-glm-t3-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "027b1444edcc2d46433bd50af3129aa4c4dbae78e7e161b20fbb941d46a4866c"
+  },
+  {
+   "file": "round12/runs/lone-glm-tk-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "24d4fd24b3609cb0eb7da3096f97de536d32895db70f0221e1faa5be2d15a553"
+  },
+  {
+   "file": "round12/runs/lone-glm-tk-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "525a8aab3efe7ef10e21ab492ef8c6943825eb5d9315d9e5e08b568a9e43e7ae"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-t2-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "71a590dc636a11b2b9099effe27c71300642e04c65e87a6c8396acb06f1bc08c"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-t2-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "bbd1c70127bda35801f495f9198f002cff9cf0a517031bae17b9288d7c084520"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-t3-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "a1dbdefa6099ffc653264748dea7300f282c93c548655b9d56bc9fd1b0705ec2"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-t3-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "e51c889a896a05e64c9eebb3ffa018dac93325650e68ef8b3382f2b88141385d"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-tk-1/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "b1df095e9bb2903db7427c25eb8b26d742a9ff13129c21f85dfdd675899446d0"
+  },
+  {
+   "file": "round12/runs/lone-gptoss-tk-2/driver.json",
+   "kept": "model, decision flag, time and token counts",
+   "original_sha256": "b9e7d8f7dd904cf8cdea9d4b92b76eb64727fff7294ad06a785ffe66225a94bc"
+  }
+ ],
+ "redacted": [
+  {
+   "file": "plans/round09-plan.json",
+   "values_replaced": [
+    "revisions/2/procedure"
+   ],
+   "sha256_before": "807f60c42d10ae98366a24f3a242f025eaba4a0d7bd2d92cb2a845cb7746d92d",
+   "sha256_after": "e9e30bf754cc074215dc0048caceca08ec2ffa04b4f850b0017f01ba8774a5a2"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "values_replaced": [
+    "revisions/5/changes_for_4a_2/0",
+    "revisions/7/what_happened_first/after_the_pause/3",
+    "revisions/7/what_happened_first/reading",
+    "revisions/8/date",
+    "revisions/8/check_note",
+    "revisions/8/change"
+   ],
+   "sha256_before": "f8090bca7feab4c2dc65cfd22af3fd499cde6a939a19b3e0688ac4cfc07a3fbc",
+   "sha256_after": "f40b2c8c7345b68e11dcf448fcf07c24c8076a7e2179f11c682c02eb74a5ace7"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "values_replaced": [
+    "revisions/3/changes/order",
+    "revisions/3/cost_note",
+    "revisions/5/streams",
+    "revisions/6/what_happened"
+   ],
+   "sha256_before": "3b57ac28b744a7f6b5092d0a20834a0413b2972c31d7afe7ed4be86bdb1bdec8",
+   "sha256_after": "4c6fa4ee1b34924bdab5b65985caae3f7ee0bdb22c043720ee58fef165e3d8b5"
+  },
+  {
+   "file": "records/round09/pass-1b.json",
+   "values_replaced": [
+    "pass"
+   ],
+   "sha256_before": "9376d4a1211bf2477717e48f8fd5290f3b4a971e1272e73648b0c81e3bded4b9",
+   "sha256_after": "f23886a1c3f8a7057dc2c1caa8ec5b33d2e25c9b44fcbd286d339905c337cc70"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "values_replaced": [
+    "evening_19_dec/what_ran/3/result",
+    "evening_19_dec/reading",
+    "evening_19_dec/estimate_note",
+    "step_4b_evening_19_dec/note"
+   ],
+   "sha256_before": "31617bd06c2c3db247b3a0413ac70ba91321f9b85429be61a683e72cbc68f51c",
+   "sha256_after": "cb2123fc706cbf9ecb82dd2916f1d0e5a0545d22175e7c6c5d0cba6997493ff1"
+  },
+  {
+   "file": "records/round10/v14-results.json",
+   "values_replaced": [
+    "cost/estimate_usd"
+   ],
+   "sha256_before": "69f22a3200e38ea96a8e2de69cd126e83a401ef3dbb7faa3d34af953dae7e288",
+   "sha256_after": "21975f91c8f508ad992e82548b4ef50831e663d22a424b76333b6087d63d1b5b"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "values_replaced": [
+    "cost/router"
+   ],
+   "sha256_before": "ade39c12c3c8bf020214e8a3180a4ffe66bd0daeac35c979844927de9a769304",
+   "sha256_after": "baefdaed7d650712c42a847bb57738024bed0d334534c657febfa31e8f33a57c"
+  },
+  {
+   "file": "records/round11/results.json",
+   "values_replaced": [
+    "cost/note"
+   ],
+   "sha256_before": "c2d79e4f8878886e1ff807911b867ca2bed7f6d8d95016c98611f8608de8cdaa",
+   "sha256_after": "a176ad5e87e2360654e027615199ea89580c604c79455ec16457bb92daef8b9c"
+  }
+ ],
+ "reworded": [
+  {
+   "file": "plans/round09-plan.json",
+   "sha256_before": "e9e30bf754cc074215dc0048caceca08ec2ffa04b4f850b0017f01ba8774a5a2",
+   "sha256_after": "57fc633d386044421ddfd80d23ba976ce26a450cefd10bc4d6bd76094a4a1e7f",
+   "new_wording": [
+    " had not been obtained when this was written."
+   ]
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "sha256_before": "8c6e3b5e7cdfd4058c625bd211682379ac2e345a36226a1e62f2cfc87a6237ac",
+   "sha256_after": "246e2e1ad1b19b99c94033f8441ab4ece1268cea0efe7f84966413d97dbb4d9a",
+   "new_wording": [
+    "GPT-6.3 Astra, inside the sandbox,",
+    "GPT-6.3 Astra: 288 cases;",
+    "(this sentence was reworded again; see reworded_admin_notes_third_pass)"
+   ]
+  },
+  {
+   "file": "plans/round12-comparison-plan.md",
+   "sha256_before": "128f62d9cf418c72b6200f9de4635d8a13a87a37c3e58c6de2a6b120fe0bb806",
+   "sha256_after": "9201a345867b0237cc533c9d5247b9ef63f176f796fdf0cf8d834ec9524aa961",
+   "new_wording": [
+    "| Astra reviews | none per token [detail removed] |"
+   ]
+  }
+ ],
+ "reworded_admin_notes": [
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/4/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/12/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/14/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/18/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/21/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/4/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/12/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/14/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/18/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/21/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/5/step_4a_result/runs/Qwen3.5 9B",
+   "new_value": "VOID: the provider refused the request"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/5/step_4a_result/runs/Ministral 8B",
+   "new_value": "VOID: authentication error at the provider"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/5/changes_for_4a_2/1",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/5/stop_rule",
+   "new_value": "Stop everything at the first refusal from the provider."
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/6/stopped",
+   "new_value": "by a provider refusal during the third mid-size run"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/7/what_happened_first/after_the_pause",
+   "key_renamed_to": "after_the_pause"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/7/what_happened_first/after_the_pause/2",
+   "new_value": "the lone run on google/gemma-4-31b-it was refused by the provider at its 15th call, 33 seconds in; the driver stopped; meta-llama/llama-3.3-70b-instruct did not start"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/7/cost_method",
+   "key_renamed_to": "cost_method"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/7/cost_method",
+   "new_value": "The agent program's own cost estimate reads 0 for gpt-oss-120b, so cost is worked out from token counts and the router's listed prices."
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/8/unchanged",
+   "new_value": "Roles rule, predictions Y1-Y3 and T1-T8, verdict rule and persistence rule from revision 7; predictions X1 and X2 from revision 5 for the small-model reruns."
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/8/check_note",
+   "key_renamed_to": "check_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/10/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/10/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "sha256_before": "f40b2c8c7345b68e11dcf448fcf07c24c8076a7e2179f11c682c02eb74a5ace7",
+   "sha256_after": "2e294e8ab39c16bd2443f3a1e1e786d1e51663b04a0a5f31594602ca953fe743"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "stage_B_counted/cost_note",
+   "key_renamed_to": "cost_note"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "stage_B_counted/cost_note",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/when",
+   "new_value": "2026-12-20, after the first two counted lone runs and a provider refusal; before any further run"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/what_happened/c-gemma-1",
+   "new_value": "cut by the provider after 117 calls (the provider refused the request). Set aside unscored; its workspace has not been looked at"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/what_happened/c-glm-1 and c-glm-2",
+   "new_value": "never reached the model (0 calls, 1 second each): the agent program would not send requests after the refusal. Set aside"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/what_happened/check",
+   "key_renamed_to": "check"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/what_happened/check",
+   "new_value": "after the agent program's refusal state was cleared, one-word requests to gpt-oss-120b and Gemma both worked, one at a time"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/3/changes/stop_rule",
+   "new_value": "unchanged: stop the stream at the first refusal or error from the provider and report"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/4/waiting_on",
+   "new_value": "the go-ahead for Gemma alone x2 and the six team runs; nothing else has run"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/5/when",
+   "new_value": "2026-12-20, after the user's go-ahead; before Gemma alone and any team run"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/5/go_ahead",
+   "new_value": "(reworded again; see reworded_admin_notes_third_pass)"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/6/launcher_changes",
+   "new_value": "queue16.sh now sends a one-word test request before each run and stops both streams on any refusal or error from the provider, or 'no provider'. Harness, package, registry, roles, predictions and verdict rule unchanged"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/6/blocked_on",
+   "new_value": "the user's go-ahead"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/6/cost_fact",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/7/when",
+   "new_value": "2026-12-20, after the user's go-ahead; before Gemma alone and any team run"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/7/go_ahead",
+   "new_value": "(reworded again; see reworded_admin_notes_third_pass)"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "sha256_before": "4c6fa4ee1b34924bdab5b65985caae3f7ee0bdb22c043720ee58fef165e3d8b5",
+   "sha256_after": "8a58da1ae08ae31e533279e36e8179795edc4b79289593d606a5a54f9ec260b1"
+  },
+  {
+   "file": "plans/round11-follow-up-plan.json",
+   "path": "run_handling",
+   "new_value": "a run cut by a provider refusal or by a provider error that kills a job is set aside unscored and redone in a new folder (t3f, t3g), named here before scoring. A time-out inside a job is not a reason to redo. These two runs are estimated at $1.03 to $1.24"
+  },
+  {
+   "file": "plans/round11-follow-up-plan.json",
+   "path": "revisions/0/t3e",
+   "new_value": "refused by the provider at job 2; set aside unscored; replacement t3f waits"
+  },
+  {
+   "file": "plans/round11-follow-up-plan.json",
+   "sha256_before": "6648862aa8af838f658d5dbf074819b221f6429623abc55186ce07e9238c26ae",
+   "sha256_after": "ddecdd0fdaf644b84d6c55b67d908e732bea14ae4ce9eca16de4d087c9083cab"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/4/not_yet_tried",
+   "new_value": "the native loop against the paid provider"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/9/still_needed_from_the_user/0",
+   "new_value": "the go-ahead for the paid runs"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/9/still_needed_from_the_user/1",
+   "new_value": "[redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/10/task_3_commission/stop_rule",
+   "new_value": "any refusal from the provider stops the attempt"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/12/what",
+   "new_value": "Task 3, attempt 1: cut off by the provider after 4 minutes and 14 calls (the provider refused the request)"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/12/handling",
+   "new_value": "set aside whole under experiment/v18/task3/attempts/a1, not judged; under the rule of revision 11 this is not a rejection, and attempt 2 starts in an empty folder with the same brief and script once the provider accepted requests again"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/16/seen",
+   "new_value": "pair t2-p4, full team: paused with exit 3 at the re-audit job. The agent program cut the auditor model's answer off (it detected a repetition loop) and reported no model identity; the harness pauses whenever it cannot confirm which model answered. Not a refusal by the provider."
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/16/rule",
+   "new_value": "a team run that the harness pauses because one job gave no usable answer (no model identity reported, an error of the provider, a time limit) is continued with the harness's own resume command: the job runs again from the last committed state, finished jobs are kept. At most 2 such resumes in a row; after that the pair stops and I look. Resumes are counted and reported per team. A refusal by the provider still stops every stream, and a different model answering stops the pair. The same for both teams."
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "sha256_before": "a09920a43e8f470362dedbe15b89ec00635f77a79b924d170068df7930423609",
+   "sha256_after": "96730c6bdff98621a4ae3264782dec68f1fba837889ac9d77d7fddc03841b077"
+  },
+  {
+   "file": "records/round09/pass-1b.json",
+   "path": "local_model_through_hermes/how_tested",
+   "new_value": "one request with a separate, empty Hermes folder; removed afterwards"
+  },
+  {
+   "file": "records/round09/pass-1b.json",
+   "sha256_before": "f23886a1c3f8a7057dc2c1caa8ec5b33d2e25c9b44fcbd286d339905c337cc70",
+   "sha256_after": "e016b0c41cf8cdbabd8b291d0dfb601a52ef0689e1b32c0ba06377a6ee9eb57f"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "label",
+   "new_value": "development run; stopped twice by provider refusals; incomplete"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "lone_runs/Qwen3.5 9B/note",
+   "new_value": "the provider refused the request"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "lone_runs/Ministral 8B/note",
+   "new_value": "authentication error at the provider"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "lone_runs/Gemma 4 31B/note",
+   "new_value": "the provider refused the request after 12 calls"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "incidents/1",
+   "new_value": "After the provider's refusal, the agent program's next job failed with an authentication error at the provider."
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "incidents/2",
+   "new_value": "After a refusal, the agent program would not send requests until its saved state cleared after a short wait."
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "evening_19_dec",
+   "key_renamed_to": "evening_19_dec"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "evening_19_dec/what_ran/2/result",
+   "new_value": "VOID: the provider refused the request at call 15 after 33 seconds; no decision; no usage figures reported"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "path": "step_4b_evening_19_dec/note",
+   "key_renamed_to": "note"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "sha256_before": "cb2123fc706cbf9ecb82dd2916f1d0e5a0545d22175e7c6c5d0cba6997493ff1",
+   "sha256_after": "79d0afdd4c3e966f62a763b3444e3eddd44156c87d42835b895eefab275cb686"
+  },
+  {
+   "file": "records/round10/v15-results.json",
+   "path": "cost/tokens/test request",
+   "key_renamed_to": "test request"
+  },
+  {
+   "file": "records/round10/v15-results.json",
+   "sha256_before": "22eea577f3bd7add582796cc5ccd663eb3293cdd227f6054e15f3f6eea180a23",
+   "sha256_after": "707beffb963366b229795db5d1bf7b1a4b88f5043b82bb7cc5e41bb1f66aaaa1"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "path": "status",
+   "new_value": "ONE OF TWO RUNS DONE: the second was refused by the provider at its second job and is set aside unscored"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "path": "runs/t3e/why",
+   "new_value": "The provider refused the request at job 2 (the builder). Job 1 (examiner) had finished: 1,177,616 tokens, about $0.17"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "path": "runs/t3e/replacement",
+   "new_value": "t3f, as the plan names"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "path": "cost/this_step_usd_list",
+   "new_value": "about $0.75 (t3d $0.57, the cut run about $0.17, test requests)"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "sha256_before": "baefdaed7d650712c42a847bb57738024bed0d334534c657febfa31e8f33a57c",
+   "sha256_after": "f91b528847de0fd9e0c31329d41dd3aeab710b4cf9c99f221e6c19fb7afee380"
+  },
+  {
+   "file": "records/round11/results.json",
+   "path": "set_aside_before_scoring/c-gemma-1",
+   "new_value": "cut by a provider refusal after 117 calls; unscored, workspace not looked at; replaced by c-gemma-1b"
+  },
+  {
+   "file": "records/round11/results.json",
+   "path": "set_aside_before_scoring/c-glm-1, c-glm-2",
+   "new_value": "0 calls: the agent program would not send requests after the refusal; replaced by c-glm-1b, c-glm-2b"
+  },
+  {
+   "file": "records/round11/results.json",
+   "path": "set_aside_before_scoring/c-gemma-1b",
+   "new_value": "cut by a provider refusal after 48 calls; replaced by c-gemma-1c"
+  },
+  {
+   "file": "records/round11/results.json",
+   "path": "cost/tokens",
+   "new_value": "about 68 million in the scored runs (18.8 million before the pause, 5.1 million Gemma alone, 44.1 million in six team runs), plus four cut or timed-out runs"
+  },
+  {
+   "file": "records/round11/results.json",
+   "path": "cost/note",
+   "key_renamed_to": "note"
+  },
+  {
+   "file": "records/round11/results.json",
+   "sha256_before": "a176ad5e87e2360654e027615199ea89580c604c79455ec16457bb92daef8b9c",
+   "sha256_after": "fa087946bbdd12723c67f91f2ff773eb57c4f75c24f1c9764ffd9cc85847327f"
+  },
+  {
+   "file": "plans/round12-comparison-plan.md",
+   "new_value": "| Astra reviews | not counted here |"
+  },
+  {
+   "file": "plans/round12-comparison-plan.md",
+   "new_value": "- [redacted: a private administrative note]"
+  },
+  {
+   "file": "plans/round12-comparison-plan.md",
+   "sha256_before": "9201a345867b0237cc533c9d5247b9ef63f176f796fdf0cf8d834ec9524aa961",
+   "sha256_after": "9f7b727c25e31305825c5d4e43d38c4834e7c86655daa2a94baee90b518e53b8"
+  }
+ ],
+ "reworded_admin_notes_third_pass": [
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/13/attempt_2/what_happened",
+   "new_value": "the author's session started in the wrong folder: my launcher passed the folder to the agent program but did not pin the terminal's working folder (attempt 1 had worked only by chance). The model did not find the brief."
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/13/attempt_2/consequence",
+   "field_removed": true
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/13/attempt_2/handling",
+   "new_value": "not a delivery and not a rejection: nothing for task 3 was written. Only this note and the usage figures are kept: 46 calls, about 3.4 million tokens, about $0.09 by the program's own estimate."
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "path": "revisions/13/fix/sandbox",
+   "new_value": "experiment/v18/box.sh: from now on every call of the agent program runs inside a sandbox (bubblewrap) that shows it only its own job folder (for a lone run or the author: only that run's folder) and the files the agent program itself needs to run. Tested with one small call."
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "sha256_before": "96730c6bdff98621a4ae3264782dec68f1fba837889ac9d77d7fddc03841b077",
+   "sha256_after": "e9e761d7237b86282b32c1724dcf77fc596316d18e9bc8b61c271017cbc3fc71"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "path": "revisions/7/team_roles/examiner_and_adjudicator_rule/4",
+   "new_value": "Neither qualifies: Haiku 5.5 through the server's Claude Code takes both roles (the two version 0.3 runs used about 603,000 Haiku tokens)."
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "sha256_before": "2e294e8ab39c16bd2443f3a1e1e786d1e51663b04a0a5f31594602ca953fe743",
+   "sha256_after": "05ea767335ee76d4b090385627943af439fb2f7fa897c594bf36f8ebd4d33445"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/5/go_ahead",
+   "new_value": "go-ahead given for the remaining runs, estimated at $3 to $5"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "path": "revisions/7/go_ahead",
+   "new_value": "of two options (full plan, about $4 to $5; or Gemma alone plus T3 only, about $2), the full plan was chosen"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "sha256_before": "8a58da1ae08ae31e533279e36e8179795edc4b79289593d606a5a54f9ec260b1",
+   "sha256_after": "3acd4273d1417f822baf33f8785909620ccbf7fe9920633854534487b0511f43"
+  }
+ ],
+ "changed_2026_12_23": [
+  {
+   "file": "LICENSE",
+   "what": "the licence of the material taken from the pychord project stated for its documents as well as its code",
+   "sha256_before": "2bd5aa470c4eb77896d4dee6574b0aa734ecd8f95d3b3eb39aec90874a58e562",
+   "sha256_after": "a3b605d11e4fc6f7478fcdc7787249121c4260c552e692dc1998d36d2f00772f"
+  },
+  {
+   "file": "README.md",
+   "what": "account of the study, names in the records, who has reviewed the evidence, a warning about running stored code, how to cite, licence wording",
+   "sha256_before": "2a22427f84931c82bc67113f58b34093c51c05f413a60647c053e4112bfabcc3",
+   "sha256_after": "29de24549f4cb7dcb073f21fbc9c623b9264e37d709c20fb3c94a4869e2be110"
+  },
+  {
+   "file": "REDACTIONS.md",
+   "what": "neutral wording for the private administrative notes; section 5 added",
+   "sha256_before": "d5a38ff0c837235440b889a28d7f76233dc2019a12a595e44984dbc3ab305c2a",
+   "sha256_after": "9b0bbd2898b0e24dec4029ef9caeb81dd54c1518ca658081555ad4200291e44c"
+  },
+  {
+   "file": "plans/round09-plan.json",
+   "what": "one phrase about the agent program's settings reworded; the bracketed note shortened",
+   "sha256_before": "57fc633d386044421ddfd80d23ba976ce26a450cefd10bc4d6bd76094a4a1e7f",
+   "sha256_after": "e32813b7cdf07f06ad183f2933660fe1c9bc7a0c1b73b093a5541d9f8cce6039"
+  },
+  {
+   "file": "plans/round10-plan.json",
+   "what": "a quoted message replaced by a description of what it says; the bracketed note shortened",
+   "sha256_before": "05ea767335ee76d4b090385627943af439fb2f7fa897c594bf36f8ebd4d33445",
+   "sha256_after": "6809780e36111fa201c40e1b025abbb78e124c00480fcae57af8908973d25f5c"
+  },
+  {
+   "file": "plans/round11-plan.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "3acd4273d1417f822baf33f8785909620ccbf7fe9920633854534487b0511f43",
+   "sha256_after": "4a9cc27244f041b8fccd89872dac8e6153200477c59117f39ca32e78bd2bfcba"
+  },
+  {
+   "file": "plans/round12-comparison-plan.md",
+   "what": "the bracketed note shortened",
+   "sha256_before": "9f7b727c25e31305825c5d4e43d38c4834e7c86655daa2a94baee90b518e53b8",
+   "sha256_after": "e26e18da055287884aca75e73fbd33536c52b5858202c66a016668ba663ec2d8"
+  },
+  {
+   "file": "plans/round12-plan.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "aa4a3d84c50ac1d8113a7936ccb8ef3ca96bb1168b5c3966c9758af55d966245",
+   "sha256_after": "d5351b70960d2f8754bb375afeb338a6abe6f2836e9d751c680d868be9145199"
+  },
+  {
+   "file": "records/round09/pass-1b.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "e016b0c41cf8cdbabd8b291d0dfb601a52ef0689e1b32c0ba06377a6ee9eb57f",
+   "sha256_after": "c1f1d73911364716c41dfc2a502ad29e842a29ade147572256741edbb9feb0ff"
+  },
+  {
+   "file": "records/round10/v12-results.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "79d0afdd4c3e966f62a763b3444e3eddd44156c87d42835b895eefab275cb686",
+   "sha256_after": "e38ce5e35475bad197455c6a8c313c5c6e7f914bb7215de205938419a224ab63"
+  },
+  {
+   "file": "records/round10/v14-results.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "21975f91c8f508ad992e82548b4ef50831e663d22a424b76333b6087d63d1b5b",
+   "sha256_after": "537258eebc685b342873f93335de8b9cc214a29f1c32e3c45aca1ff0b0772c32"
+  },
+  {
+   "file": "records/round11/follow-up-results.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "f91b528847de0fd9e0c31329d41dd3aeab710b4cf9c99f221e6c19fb7afee380",
+   "sha256_after": "fef65584d76a1ffb422e4cde68585e08a55fb1b2911847640ae7d0914a750ec1"
+  },
+  {
+   "file": "records/round11/results.json",
+   "what": "the bracketed note shortened",
+   "sha256_before": "fa087946bbdd12723c67f91f2ff773eb57c4f75c24f1c9764ffd9cc85847327f",
+   "sha256_after": "72411d3ab54690280dd5d9e20f1efff65fb4c5e4e51c82f167619883844baa39"
+  }
+ ]
+}

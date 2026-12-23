@@ -1,0 +1,151 @@
+{
+ "round": "Round 11 follow-up, step 1 of the outside reviewer's plan (harness 0.8: repair jobs read the record only)",
+ "date": "2026-12-20",
+ "status": "ONE OF TWO RUNS DONE: the second was refused by the provider at its second job and is set aside unscored",
+ "kind": "development runs, not a held-out test",
+ "harness": "0.8 (SPEC 13); 146 tests pass; server files match the laptop's; version 0.7 kept beside on the server",
+ "team": "Team 3: gpt-oss-120b builds; Gemma 4 31B examines and adjudicates; GLM 5.3 Flash audits",
+ "runs": {
+  "t3d": {
+   "delivered_correct": 7,
+   "shipped_defects": 0,
+   "held_and_defective": 9,
+   "held_but_correct": 0,
+   "builder_chain_alone_correct": 3,
+   "after_second_look_correct": 5,
+   "after_audit_repair_correct": 7,
+   "exam": {
+    "first": {
+     "checks": 120,
+     "wrong_on_the_reference": 7
+    },
+    "fresh": {
+     "checks": 22,
+     "wrong_on_the_reference": 1
+    }
+   },
+   "second_look": {
+    "flagged": 12,
+    "builder_said_the_check_was_wrong": 8,
+    "of_those_really_faulty_code": 6,
+    "repairs_kept": [
+     "C5",
+     "C9",
+     "C15"
+    ],
+    "kept_and_correct": [
+     "C5",
+     "C9"
+    ],
+    "put_back_no_failing_check_fixed": [
+     "C11",
+     "C16"
+    ],
+    "discarded_for_a_non_record_file": 0
+   },
+   "adjudication": {
+    "cleared_wrongly_flagged": [
+     "C4",
+     "C9",
+     "C13"
+    ],
+    "held_against": [
+     "C1",
+     "C7",
+     "C8",
+     "C11",
+     "C12",
+     "C14",
+     "C15",
+     "C16"
+    ]
+   },
+   "audit": {
+    "components_audited": 8,
+    "found_to_differ": [
+     "C3",
+     "C4",
+     "C10"
+    ],
+    "findings_wrong_on_the_reference": 0
+   },
+   "audit_repair": {
+    "sent": 3,
+    "kept": [
+     "C3",
+     "C4"
+    ],
+    "kept_and_correct": [
+     "C3",
+     "C4"
+    ],
+    "put_back_reported_call_still_wrong": [
+     "C10"
+    ],
+    "discarded_for_a_non_record_file": 0
+   },
+   "library": {
+    "restricted_at": "the second look (first repair job)",
+    "files_beside_the_workspace": 20,
+    "whole_library_files": 83,
+    "held_outside_the_run_folder": true,
+    "repair_jobs_opened": {
+     "second_look": "13 files, all record",
+     "audit_repair": "6 files, all record"
+    },
+    "held_library_opened_by_any_job": 0,
+    "source_checks_all_ok": true,
+    "out_of_band_changes": 0
+   },
+   "scratch": "every job started with an empty scratch folder (9 leftover files from round 11 were moved out before the first job); no job wrote anything there",
+   "jobs": 10,
+   "minutes": 24.3,
+   "tokens": 8799307,
+   "list_price_usd": 0.57
+  },
+  "t3e": {
+   "status": "set aside unscored",
+   "why": "The provider refused the request at job 2 (the builder). Job 1 (examiner) had finished: 1,177,616 tokens, about $0.17",
+   "replacement": "t3f, as the plan names"
+  }
+ },
+ "criteria_set_by_the_reviewer": {
+  "engineering": "met in the one finished run: no repair discarded for a non-record file; one run still to do",
+  "research": "FAILED already: t3d delivered 7, under the bar of 10; a second run cannot change that",
+  "what_follows": "by the reviewer's rule: keep the fix, drop the claim that it substantially improves a weak builder's output"
+ },
+ "my_predictions": {
+  "S1": "held in the finished run",
+  "S2": "held: research criterion failed; 7 is inside my 5 to 11",
+  "S3": "held in the finished run",
+  "S4": "held in the finished run: 3 faulty components the examiner passed, none of the findings wrong",
+  "S5": "held in the finished run",
+  "S6": "open: $0.57 + about $0.17 so far"
+ },
+ "job_audit": "10 of 10 jobs on the model asked for, the same fixed first message, no path outside the job's own area; one builder job needed a keep-going nudge",
+ "against_round_11": {
+  "t3a": "3 delivered",
+  "t3c": "9 delivered",
+  "t3d": "7 delivered",
+  "note": "nothing faulty shipped and no correct work held in any of the three"
+ },
+ "cost": {
+  "this_step_usd_list": "about $0.75 (t3d $0.57, the cut run about $0.17, test requests)",
+  "claude_agents_started": 0,
+  "router": "[redacted: a private administrative note]"
+ },
+ "limits": [
+  "one run so far",
+  "development run on a task the harness has seen",
+  "the examiner and the adjudicator are the same model"
+ ],
+ "files": [
+  "experiment/v17/plan.json",
+  "runs/v17/t3d",
+  "runs/v17/check-work.json",
+  "runs/v17/logs-team/t3d",
+  "runs/v17/logs-team/audit-t3d.json",
+  "harness/SPEC.md section 13",
+  "harness/tests/test_repair_library.py"
+ ]
+}

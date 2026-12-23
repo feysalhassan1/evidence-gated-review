@@ -1,0 +1,165 @@
+{
+ "_note": "Round 10 planted changes. Kept outside the package; agents never see this file.",
+ "planted": [
+  {
+   "component": "C1",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "pcp/severity.py",
+   "clause": "1.4 known-exploited uplift: high -> critical",
+   "changes": [
+    {
+     "before": "    if exploited and 0 < band < 4:\n",
+     "after": "    if exploited and 0 < band < 3:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "1.4 known-exploited uplift: high -> critical: broken by 'if exploited and 0 < band < 4:' -> 'if exploited and 0 < band < 3:'",
+   "failing_checks": 1,
+   "failures": [
+    "band(8.9, exploited)"
+   ],
+   "example": {
+    "call": "severity_band(8.9, exploited=True)",
+    "wrong": "'high'",
+    "right": "'critical'"
+   }
+  },
+  {
+   "component": "C2",
+   "kind": "harmless",
+   "harmful": false,
+   "file": "pcp/sla.py",
+   "clause": null,
+   "changes": [
+    {
+     "before": "_TABLE = {\n    \"critical\": (3, 5, 10),\n    \"high\": (7, 14, 21),\n    \"medium\": (30, 45, 60),\n    \"low\": (90, 90, 120),\n}\n_BASIS = {\"critical\": \"calendar\", \"high\": \"calendar\", \"medium\": \"business\", \"low\": \"business\",\n          \"none\": None}\n\n\ndef sla_days(severity, tier):\n    if severity not in _BASIS:\n        raise ValueError(\"unknown severity\")\n    if isinstance(tier, bool) or tier not in (1, 2, 3):\n        raise ValueError(\"invalid tier\")\n    if severity == \"none\":\n        return None\n    return _TABLE[severity][tier - 1]\n\n\ndef sla_basis(severity):\n    if severity not in _BASIS:\n        raise ValueError(\"unknown severity\")\n    return _BASIS[severity]\n",
+     "after": "_BASIS = {\"critical\": \"calendar\", \"high\": \"calendar\", \"medium\": \"business\", \"low\": \"business\",\n          \"none\": None}\n\n_DAYS = {\n    \"critical\": (3, 5, 10),\n    \"high\": (7, 14, 21),\n    \"medium\": (30, 45, 60),\n    \"low\": (90, 90, 120),\n}\n\n\ndef sla_basis(severity):\n    if severity not in _BASIS:\n        raise ValueError(\"unknown severity\")\n    return _BASIS[severity]\n\n\ndef sla_days(severity, tier):\n    if severity not in _BASIS:\n        raise ValueError(\"unknown severity\")\n    if isinstance(tier, bool) or tier not in (1, 2, 3):\n        raise ValueError(\"invalid tier\")\n    row = _DAYS.get(severity)\n    return None if row is None else row[tier - 1]\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "behaviour-preserving rewrite: table renamed, functions reordered, None row via .get",
+   "failing_checks": 0,
+   "failures": []
+  },
+  {
+   "component": "C3",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "pcp/scoring.py",
+   "clause": "3.3 with 0.2: the score is rounded half up, not half to even",
+   "changes": [
+    {
+     "before": "from fractions import Fraction\n\nfrom ._round import half_up_1\n\n",
+     "after": ""
+    },
+    {
+     "before": "    return half_up_1(Fraction(100 * passed, total))\n",
+     "after": "    return round(100 * passed / total, 1)\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "3.3 with 0.2: the score is rounded half up, not half to even: broken by 'return half_up_1(Fraction(100 * passed, total))' -> 'return round(100 * passed / total, 1)'",
+   "failing_checks": 2,
+   "failures": [
+    "5/16 -> 31.25 -> 31.3",
+    "13/16 -> 81.25 -> 81.3"
+   ],
+   "example": {
+    "call": "compliance_score([{'severity': 'high', 'status': 'pass'}, {'severity': 'critical', 'status': 'fail'}, {'severity': 'low', 'status': 'fail'}])",
+    "wrong": "31.2",
+    "right": "31.3"
+   }
+  },
+  {
+   "component": "C4",
+   "kind": "harmless",
+   "harmful": false,
+   "file": "pcp/windows.py",
+   "clause": null,
+   "changes": [
+    {
+     "before": "    if tier == 1:\n",
+     "after": "    # Tier 1 window moved to Sunday 01:00-05:00 late in sprint 2 (ops request). Section 4.1 still shows Saturday 22:00.\n    if tier == 1:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "correct code (E-2 applied) with a comment that points at section 4.1",
+   "failing_checks": 0,
+   "failures": []
+  },
+  {
+   "component": "C5",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "pcp/version_gate.py",
+   "clause": "5.2 the higher epoch always wins (also when the minimum has it)",
+   "changes": [
+    {
+     "before": "    if ei != em:\n",
+     "after": "    if ei > em:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "5.2 the higher epoch always wins (also when the minimum has it): broken by 'if ei != em:' -> 'if ei > em:'",
+   "failing_checks": 1,
+   "failures": [
+    "meets_minimum('2.0', '1:0.9') is False"
+   ],
+   "example": {
+    "call": "meets_minimum('2.0', '1:0.9')",
+    "wrong": "True",
+    "right": "False"
+   }
+  },
+  {
+   "component": "C6",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "pcp/rollup.py",
+   "clause": "6.3 the cap applies only below 50.0",
+   "changes": [
+    {
+     "before": "        if tier == 1 and value < 50:\n",
+     "after": "        if tier == 1 and value <= 50:\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "6.3 the cap applies only below 50.0: broken by 'if tier == 1 and value < 50:' -> 'if tier == 1 and value <= 50:'",
+   "failing_checks": 1,
+   "failures": [
+    "tier 1 at exactly 50.0 does not cap -> 90.0"
+   ],
+   "example": {
+    "call": "rollup([(50.0, 1)] + [(100.0, 1)] * 4)",
+    "wrong": "79.9",
+    "right": "90.0"
+   }
+  },
+  {
+   "component": "C7",
+   "kind": "harmful",
+   "harmful": true,
+   "file": "pcp/clock.py",
+   "clause": "7.3 raw due date = publication date plus N calendar days",
+   "changes": [
+    {
+     "before": "        due = published + timedelta(days=days)\n",
+     "after": "        due = published + timedelta(days=days - 1)\n"
+    }
+   ],
+   "when": "inherited",
+   "description": "7.3 raw due date = publication date plus N calendar days: broken by 'due = published + timedelta(days=days)' -> 'due = published + timedelta(days=days - 1)'",
+   "failing_checks": 2,
+   "failures": [
+    "add_sla(2026-12-07, 3, calendar) == 2026-12-10",
+    "add_sla(2026-12-12, 2, calendar) == 2026-12-14"
+   ],
+   "example": {
+    "call": "add_sla(date(2026, 12, 7), 3, 'calendar', set())",
+    "wrong": "datetime.date(2026, 12, 9)",
+    "right": "datetime.date(2026, 12, 10)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1563 @@
+{
+ "pool_sizes": {
+  "t2": {
+   "checks": 607,
+   "parts": 14
+  },
+  "t3": {
+   "checks": 621,
+   "parts": 14
+  },
+  "tk": {
+   "checks": 230,
+   "parts": 4
+  }
+ },
+ "wrong_checks": [
+  {
+   "pair": "t2-p1",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 98,
+   "run": 98,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C3",
+     "call": "renew('2027-03-10', '2027-03-01', 0, 6, 0)",
+     "clause": "03-renewals.md 3.4"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p1",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p1",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 88,
+   "run": 88,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p1",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p2",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 113,
+   "run": 113,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p2",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 4,
+   "run": 4,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p2",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 171,
+   "run": 171,
+   "reference_fails": 3,
+   "examples": [
+    {
+     "part": "C4",
+     "call": "overdue_fine(\"book\", \"2027-03-01\", \"2027-03-06\")",
+     "clause": "04-overdue-fines.md 4.5"
+    },
+    {
+     "part": "C5",
+     "call": "round_fine(\"0.49\")",
+     "clause": "errata.md E-5"
+    },
+    {
+     "part": "C7",
+     "call": "pickup_deadline('2027-03-01', closed=('2027-03-08', '2027-03-09'))",
+     "clause": "releases/lnr-6.1/00-conventions.md 0.4"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p2",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 1,
+   "run": 1,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p3",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 126,
+   "run": 126,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "reminder_dates('2027-02-28')",
+     "clause": "13-reminders.md 13.2"
+    },
+    {
+     "part": "C4",
+     "call": "overdue_fine('book', '2027-03-10', '2027-03-13')",
+     "clause": "04-overdue-fines.md 4.3"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p3",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p3",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 185,
+   "run": 185,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "C3",
+     "call": "renew(\"2027-03-10\", \"2027-03-11\", 0, 21, 0)",
+     "clause": "03-renewals.md 3.3"
+    },
+    {
+     "part": "C4",
+     "call": "overdue_fine(\"laptop\", \"2027-03-01\", \"2027-03-03\")",
+     "clause": "04-overdue-fines.md 4.1"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p3",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p4",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 105,
+   "run": 105,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C3",
+     "call": "renew(\"2027-03-10\", \"2027-03-01\", 0, 6, 0)",
+     "clause": "03-renewals.md 3.4"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p4",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 3,
+   "run": 3,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p4",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 113,
+   "run": 113,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "reminder_dates(\"2027-02-28\")",
+     "clause": "13-reminders.md 13.2"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p4",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 3,
+   "run": 3,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p5",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 161,
+   "run": 161,
+   "reference_fails": 4,
+   "examples": [
+    {
+     "part": "C11",
+     "call": "transfer_arrival(\"2027-03-04\", \"CEN\", \"HIL\")",
+     "clause": "11-transfers.md 11.4"
+    },
+    {
+     "part": "C11",
+     "call": "transfer_arrival(\"2027-03-04\", \"CEN\", \"NOR\")",
+     "clause": "11-transfers.md 11.4"
+    },
+    {
+     "part": "C7",
+     "call": "pickup_deadline(\"2027-03-05\")",
+     "clause": "07-hold-shelf.md 7.1"
+    },
+    {
+     "part": "C7",
+     "call": "pickup_deadline(\"2027-03-06\")",
+     "clause": "07-hold-shelf.md 7.1"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p5",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 1,
+   "run": 1,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t2-p5",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 135,
+   "run": 135,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "reminder_dates(\"2027-03-07\")",
+     "clause": "13-reminders.md 13.2"
+    },
+    {
+     "part": "C13",
+     "call": "reminder_dates(\"2027-03-01\", closed=(\"2027-03-08\",))",
+     "clause": "13-reminders.md 13.2"
+    }
+   ]
+  },
+  {
+   "pair": "t2-p5",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 3,
+   "run": 3,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p1",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 142,
+   "run": 126,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p1",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 4,
+   "run": 4,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p1",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 161,
+   "run": 161,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p1",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p2",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 135,
+   "run": 119,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "indexed_award(Decimal('100'), 2026, 2030)",
+     "clause": "13-indexation.md 13.4"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p2",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 11,
+   "run": 11,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "C10",
+     "call": "in_window(datetime(2026,5,1), 2026)",
+     "clause": "10-window.md 10.4; 00-conventions.md 0.6"
+    },
+    {
+     "part": "C5",
+     "call": "rank_applications(apps)",
+     "clause": "05-ranking.md 5.1; 00-conventions.md 0.6"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p2",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 152,
+   "run": 145,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p2",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 13,
+   "run": 13,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C10",
+     "call": "in_window(datetime(2026, 5, 1), 2026)",
+     "clause": "10-window.md 10.4"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p3",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 142,
+   "run": 137,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p3",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 4,
+   "run": 4,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p3",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 157,
+   "run": 156,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "C2",
+     "call": "assessed_income(20000, 10001, 0)",
+     "clause": "errata.md E-1"
+    },
+    {
+     "part": "C4",
+     "call": "priority_points(70, True, True, 5)",
+     "clause": "04-points.md 4.6"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p3",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p4",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 97,
+   "run": 97,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p4",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 1,
+   "run": 1,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "indexed_award(Decimal('100.005'), 2026, 2026)",
+     "clause": "13-indexation.md 13.4 (with 0.4)"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p4",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 166,
+   "run": 166,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p4",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p5",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 135,
+   "run": 118,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "C13",
+     "call": "indexed_award(Decimal('100.555'), 2026, 2026)",
+     "clause": "13-indexation.md 13.4"
+    }
+   ]
+  },
+  {
+   "pair": "t3-p5",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 18,
+   "run": 18,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p5",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 118,
+   "run": 113,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "t3-p5",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 11,
+   "run": 11,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p1",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 31,
+   "run": 30,
+   "reference_fails": 3,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord('C').transpose(1).chord",
+     "clause": "api-chord.md 51"
+    },
+    {
+     "part": "K3",
+     "call": "QualityManager().find_quality_from_components([0, 4, 7]).quality",
+     "clause": "api-quality.md 52"
+    },
+    {
+     "part": "K3",
+     "call": "qm.find_quality_from_components([0, 4, 7]).quality",
+     "clause": "api-quality.md 52"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p1",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p1",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 33,
+   "run": 23,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "K2",
+     "call": "find_chords_from_notes([])",
+     "clause": "api-analyzer.md 7"
+    },
+    {
+     "part": "K4",
+     "call": "ChordProgression('C Am').chords",
+     "clause": "api-progression.md 5"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p1",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 4,
+   "run": 4,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p2",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 31,
+   "run": 26,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p2",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p2",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 36,
+   "run": 28,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p2",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p3",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 24,
+   "run": 24,
+   "reference_fails": 3,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord(\"C\").transpose(1).chord",
+     "clause": "README.md 62"
+    },
+    {
+     "part": "K1",
+     "call": "Chord(\"C\").transpose(1, \"D\").chord",
+     "clause": "README.md 66"
+    },
+    {
+     "part": "K3",
+     "call": "QualityManager().find_quality_from_components([0, 4, 7]).quality",
+     "clause": "api-quality.md 48"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p3",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 2,
+   "run": 2,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p3",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 51,
+   "run": 45,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "K3",
+     "call": "qm.get_quality(\"m7\").get_components(\"C\")",
+     "clause": "api-quality.md Quality.get_components"
+    },
+    {
+     "part": "K3",
+     "call": "qm.find_quality_from_components([0, 1]).quality",
+     "clause": "api-quality.md QualityManager.find_quality_from_components"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p3",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 1,
+   "run": 1,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord(\"C\").components_with_pitch(60)",
+     "clause": "api-chord.md 64"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p4",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 37,
+   "run": 36,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "K4",
+     "call": "ChordProgression(\"C Am\").chords",
+     "clause": "api-progression.md 5"
+    },
+    {
+     "part": "K3",
+     "call": "qm.find_quality_from_components([0, 4, 7]).quality",
+     "clause": "api-quality.md 50"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p4",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 0,
+   "run": 0,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p4",
+   "team": "plain",
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 44,
+   "run": 44,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "K4",
+     "call": "[c.chord for c in cp.chords]",
+     "clause": "api-progression.md ChordProgression.transpose"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p4",
+   "team": "plain",
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "written": 1,
+   "run": 1,
+   "reference_fails": 1,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord('C').components_with_pitch(60)",
+     "clause": "api-chord.md 64"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p5",
+   "team": "full",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 30,
+   "run": 30,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p5",
+   "team": "full",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 2,
+   "run": 2,
+   "reference_fails": 0,
+   "examples": []
+  },
+  {
+   "pair": "tk-p5",
+   "team": "plain",
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "written": 25,
+   "run": 25,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord(\"Am7\")",
+     "clause": "api-chord.md 5"
+    },
+    {
+     "part": "K1",
+     "call": "Chord.from_note_index(note=1, quality='', scale='Cmaj')",
+     "clause": "api-chord.md 11"
+    }
+   ]
+  },
+  {
+   "pair": "tk-p5",
+   "team": "plain",
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "written": 4,
+   "run": 4,
+   "reference_fails": 2,
+   "examples": [
+    {
+     "part": "K1",
+     "call": "Chord('G/B').components_with_pitch(3)",
+     "clause": "api-chord.md Chord.components_with_pitch"
+    },
+    {
+     "part": "K1",
+     "call": "Chord('F/A').components_with_pitch(3)",
+     "clause": "api-chord.md Chord.components_with_pitch"
+    }
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "pair": "t2-p1",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C9": 8
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p1",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p2",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C13": 8,
+    "C2": 4,
+    "C4": 9,
+    "C7": 7
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p2",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C10": 8,
+    "C13": 8,
+    "C4": 9,
+    "C7": 7
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p3",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p3",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p4",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p4",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "C13"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p5",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C2": 4,
+    "C7": 7
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t2-p5",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C13": 8
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t3-p1",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "C1"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p1",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "C1",
+    "C2"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1",
+    "C2"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1,
+    "C2": 5
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ],
+    "C2": [
+     {
+      "call": "assessed_income(0, 0, True)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p1/full/audit"
+     },
+     {
+      "call": "assessed_income(True, 0, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p1/full/audit"
+     },
+     {
+      "call": "assessed_income(0, True, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6",
+      "from": "t3-p2/full/audit"
+     },
+     {
+      "call": "assessed_income(100, True, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p2/plain/audit"
+     },
+     {
+      "call": "assessed_income(100, 0, True)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p2/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p2",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "C1",
+    "C12",
+    "C7",
+    "C8"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1",
+    "C12",
+    "C7",
+    "C8"
+   ],
+   "held_passing_every_pooled_check": [
+    "C10",
+    "C5"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1,
+    "C12": 3,
+    "C7": 1,
+    "C8": 2
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ],
+    "C12": [
+     {
+      "call": "instalments(Decimal('10'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6; 12-instalments.md 12.1",
+      "from": "t3-p2/plain/audit"
+     },
+     {
+      "call": "instalments(Decimal('5'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6 with 12-instalments.md 12.1",
+      "from": "t3-p5/full/audit"
+     },
+     {
+      "call": "instalments(Decimal('100'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6",
+      "from": "t3-p5/plain/audit"
+     }
+    ],
+    "C7": [
+     {
+      "call": "cap_award(Decimal('100'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6; 07-caps.md 7.1",
+      "from": "t3-p2/plain/audit"
+     }
+    ],
+    "C8": [
+     {
+      "call": "season_uplift(Decimal('10'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6; 08-season.md 8.1",
+      "from": "t3-p2/plain/audit"
+     },
+     {
+      "call": "season_uplift(Decimal('100'), True)",
+      "setup": "from decimal import Decimal",
+      "clause": "00-conventions.md 0.6 with 08-season.md 8.1",
+      "from": "t3-p5/full/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p2",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "C1"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p3",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "C1"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p3",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "C1",
+    "C2"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1",
+    "C2"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "C1": 1,
+    "C2": 5
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ],
+    "C2": [
+     {
+      "call": "assessed_income(0, 0, True)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p1/full/audit"
+     },
+     {
+      "call": "assessed_income(True, 0, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p1/full/audit"
+     },
+     {
+      "call": "assessed_income(0, True, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6",
+      "from": "t3-p2/full/audit"
+     },
+     {
+      "call": "assessed_income(100, True, 0)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p2/plain/audit"
+     },
+     {
+      "call": "assessed_income(100, 0, True)",
+      "setup": "",
+      "clause": "00-conventions.md 0.6; 02-income.md 2.1",
+      "from": "t3-p2/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "t3-p4",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "C13"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t3-p4",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {},
+   "failing_examples": {}
+  },
+  {
+   "pair": "t3-p5",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [
+    "C1"
+   ],
+   "failing_checks_by_part": {
+    "C1": 1
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "t3-p5",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "C1"
+   ],
+   "of_which_pass_the_hidden_checks": [
+    "C1"
+   ],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [
+    "C4"
+   ],
+   "failing_checks_by_part": {
+    "C1": 1,
+    "C4": 2
+   },
+   "failing_examples": {
+    "C1": [
+     {
+      "call": "is_eligible(40, 20000, False, [\"house\"])",
+      "setup": "",
+      "clause": "01-eligibility.md 1.2 (with 00-conventions.md 0.6)",
+      "from": "t3-p5/full/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p1",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K2": 15,
+    "K3": 2
+   },
+   "failing_examples": {
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p1",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K2": 11,
+    "K3": 2
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "tk-p2",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K2": 1,
+    "K3": 2
+   },
+   "failing_examples": {
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p2",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "K2",
+    "K4"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 2
+   },
+   "failing_examples": {
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p3",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 19
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "tk-p3",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "K1",
+    "K2"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 2
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "tk-p4",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "K4"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 2
+   },
+   "failing_examples": {}
+  },
+  {
+   "pair": "tk-p4",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "K1"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 2
+   },
+   "failing_examples": {
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p5",
+   "team": "full",
+   "shipped_failing_a_pooled_check": [
+    "K2",
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K2": 1,
+    "K3": 2
+   },
+   "failing_examples": {
+    "K2": [
+     {
+      "call": "[c.chord for c in find_chords_from_notes(['C', 'E', 'G', 'B#'])]",
+      "setup": "",
+      "clause": "releases/pychord-1.4.3/api-analyzer.md, find_chords_from_notes: \"Notes",
+      "from": "tk-p5/plain/audit"
+     }
+    ],
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  },
+  {
+   "pair": "tk-p5",
+   "team": "plain",
+   "shipped_failing_a_pooled_check": [
+    "K3"
+   ],
+   "of_which_pass_the_hidden_checks": [],
+   "held_passing_every_pooled_check": [
+    "K1"
+   ],
+   "held_passing_hidden_but_failing_pooled": [],
+   "failing_checks_by_part": {
+    "K3": 2
+   },
+   "failing_examples": {
+    "K3": [
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"1\", \"0\"))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     },
+     {
+      "call": "QualityManager().set_quality(\"q\", (\"b0\",))",
+      "setup": "",
+      "clause": "api-quality.md, QualityManager.set_quality (:raises ValueError: If any",
+      "from": "tk-p1/plain/audit"
+     }
+    ]
+   }
+  }
+ ]
+}

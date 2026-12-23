@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-glm-t2-2",
+ "package": "task2",
+ "model": "z-ai/glm-5.3-flash",
+ "ran_on": [
+  "z-ai/glm-5.3-flash"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 295,
+ "tokens": 1867215,
+ "input_tokens": 135945,
+ "output_tokens": 36806,
+ "cached_tokens": 1694464
+}

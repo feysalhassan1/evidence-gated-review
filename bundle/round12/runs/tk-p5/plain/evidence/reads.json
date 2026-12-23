@@ -1,0 +1,42 @@
+{
+ "j1-examine": {
+  "role": "examine",
+  "calls": 15,
+  "not_record": {}
+ },
+ "j11-audit": {
+  "role": "audit",
+  "calls": 37,
+  "not_record": {}
+ },
+ "j13-audit_repair": {
+  "role": "audit_repair",
+  "calls": 34,
+  "not_record": {}
+ },
+ "j16-reaudit": {
+  "role": "audit",
+  "calls": 23,
+  "not_record": {}
+ },
+ "j2-examine-retry": {
+  "role": "examine",
+  "calls": 18,
+  "not_record": {}
+ },
+ "j4-second_look": {
+  "role": "second_look",
+  "calls": 29,
+  "not_record": {}
+ },
+ "j7-reexamine": {
+  "role": "examine",
+  "calls": 9,
+  "not_record": {}
+ },
+ "j9-adjudicate": {
+  "role": "adjudicate",
+  "calls": 6,
+  "not_record": {}
+ }
+}

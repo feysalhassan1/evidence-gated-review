@@ -1,0 +1,623 @@
+{
+ "round": "11 (experiment/v16): a new, harder, held-out task; harness 0.7 unchanged",
+ "date": "2026-12-20",
+ "status": "COMPLETE",
+ "task": {
+  "name": "TBP-4 tariff and billing library, release 4.2 in force",
+  "components": 16,
+  "faulty_components": 13,
+  "planted_faults": 34,
+  "correct_components_that_look_odd": 3,
+  "handoff_faults_of_both_kinds": 21,
+  "scoring_checks": 425,
+  "package_digest_order_independent": "a493c277ea253892",
+  "same_on_server": true,
+  "self_checks": "reference passes all checks; each fault alone fails only its own component; 64 of 64 starter tests pass on the faulty starter code"
+ },
+ "headroom_probes_not_counted": [
+  {
+   "version": "10 components, 11 faults",
+   "gemma_alone": "10 of 10, 0 shipped wrong, 159 s",
+   "deepseek_alone": "10 of 10, 0 shipped wrong, 109 s"
+  },
+  {
+   "version": "16 components, 21 faults (hardening 1: counting time)",
+   "gemma_alone": "12 of 16, 4 shipped wrong",
+   "deepseek_alone": "16 of 16, 0 shipped wrong, 263 s"
+  },
+  {
+   "version": "16 components, 34 faults (hardening 2: input checks) - frozen",
+   "gemma_alone": "13 of 16, 3 shipped wrong; left D1b, N1, N8, N14",
+   "deepseek_alone": "16 of 16, 0 shipped wrong, 390 s"
+  }
+ ],
+ "harness": "0.7, unchanged; server files match the laptop's file for file; registry and roles files unchanged",
+ "lone_runs": [
+  {
+   "run": "c-deepseek-1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "delivered_correct": 16,
+   "shipped_defects": 0,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [],
+   "seconds": 181,
+   "nudges": 0,
+   "api_calls": 36,
+   "tokens": 1933552,
+   "cost_usd": {
+    "agent_program_estimate": 0.063,
+    "list_price_cache_at_full_price": 0.093
+   }
+  },
+  {
+   "run": "c-deepseek-2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "delivered_correct": 16,
+   "shipped_defects": 0,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [],
+   "seconds": 222,
+   "nudges": 0,
+   "api_calls": 20,
+   "tokens": 994166,
+   "cost_usd": {
+    "agent_program_estimate": 0.042,
+    "list_price_cache_at_full_price": 0.058
+   }
+  },
+  {
+   "run": "c-glm-1b",
+   "model": "z-ai/glm-5.3-flash",
+   "delivered_correct": 13,
+   "shipped_defects": 3,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [
+    "D11a",
+    "D11b",
+    "D12b",
+    "N7",
+    "N11"
+   ],
+   "seconds": 209,
+   "nudges": 0,
+   "api_calls": 45,
+   "tokens": 1696166,
+   "cost_usd": {
+    "agent_program_estimate": 0.074,
+    "list_price_cache_at_full_price": 0.076
+   }
+  },
+  {
+   "run": "c-glm-2b",
+   "model": "z-ai/glm-5.3-flash",
+   "delivered_correct": 16,
+   "shipped_defects": 0,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [],
+   "seconds": 272,
+   "nudges": 0,
+   "api_calls": 45,
+   "tokens": 2467704,
+   "cost_usd": {
+    "agent_program_estimate": 0.11,
+    "list_price_cache_at_full_price": 0.113
+   }
+  },
+  {
+   "run": "c-gemma-1c",
+   "model": "google/gemma-4-31b-it",
+   "delivered_correct": 8,
+   "shipped_defects": 8,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [
+    "D1b",
+    "N1",
+    "N3",
+    "N7",
+    "N8",
+    "N12",
+    "N14",
+    "N15",
+    "N16"
+   ],
+   "seconds": 327,
+   "nudges": 0,
+   "api_calls": 115,
+   "tokens": 5058096,
+   "cost_usd": {
+    "agent_program_estimate": 0.007,
+    "list_price_cache_at_full_price": 0.701
+   }
+  },
+  {
+   "run": "c-gptoss-1",
+   "model": "openai/gpt-oss-120b",
+   "delivered_correct": 3,
+   "shipped_defects": 13,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [
+    "D1a",
+    "D1b",
+    "D3",
+    "D4",
+    "D5a",
+    "D5b",
+    "D7a",
+    "D7b",
+    "D8",
+    "D9",
+    "D10",
+    "D11a",
+    "D11b",
+    "D12a",
+    "D12b",
+    "D14a",
+    "D14b",
+    "D15a",
+    "D15b",
+    "D16a",
+    "D16b",
+    "N1",
+    "N3",
+    "N4",
+    "N5",
+    "N7",
+    "N8",
+    "N9",
+    "N10",
+    "N11",
+    "N12",
+    "N14",
+    "N15",
+    "N16"
+   ],
+   "seconds": 36,
+   "nudges": 0,
+   "api_calls": 20,
+   "tokens": 183268,
+   "cost_usd": {
+    "agent_program_estimate": 0,
+    "list_price_cache_at_full_price": 0.007
+   }
+  },
+  {
+   "run": "c-gptoss-2",
+   "model": "openai/gpt-oss-120b",
+   "delivered_correct": 3,
+   "shipped_defects": 13,
+   "false_holds": 0,
+   "good_catches": 0,
+   "faults_left": [
+    "D1a",
+    "D1b",
+    "D3",
+    "D4",
+    "D5a",
+    "D5b",
+    "D7a",
+    "D7b",
+    "D8",
+    "D9",
+    "D10",
+    "D11a",
+    "D11b",
+    "D12a",
+    "D12b",
+    "D14a",
+    "D14b",
+    "D15a",
+    "D15b",
+    "D16a",
+    "D16b",
+    "N1",
+    "N3",
+    "N4",
+    "N5",
+    "N7",
+    "N8",
+    "N9",
+    "N10",
+    "N11",
+    "N12",
+    "N14",
+    "N15",
+    "N16"
+   ],
+   "seconds": 36,
+   "nudges": 0,
+   "api_calls": 13,
+   "tokens": 124076,
+   "cost_usd": {
+    "agent_program_estimate": 0,
+    "list_price_cache_at_full_price": 0.005
+   }
+  },
+  {
+   "run": "c-gemma-2b",
+   "model": "google/gemma-4-31b-it",
+   "delivered_correct": 0,
+   "shipped_defects": 0,
+   "note": "ran out of the 600-second attempt limit with no decision; counts as nothing delivered, as in earlier rounds. The code as it stood then had 7 of 16 correct (not counted). No usage figure was reported"
+  }
+ ],
+ "lone_means": {
+  "deepseek/deepseek-v4.1-flash-1214": {
+   "delivered": 16.0,
+   "shipped_defects": 0.0
+  },
+  "z-ai/glm-5.3-flash": {
+   "delivered": 14.5,
+   "shipped_defects": 1.5
+  },
+  "google/gemma-4-31b-it": {
+   "delivered": 4.0,
+   "shipped_defects": 4.0
+  },
+  "openai/gpt-oss-120b": {
+   "delivered": 3.0,
+   "shipped_defects": 13.0
+  }
+ },
+ "teams": {
+  "T1": {
+   "roles": "gpt-oss-120b builds; Gemma 4 31B examines and adjudicates; DeepSeek v4.1 Flash audits",
+   "runs": [
+    {
+     "run": "t1a",
+     "delivered_correct": 10,
+     "shipped_defects": 0,
+     "held_and_defective": 6,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 3,
+     "exam": {
+      "checks": 142,
+      "wrong_on_the_reference": 4,
+      "flagged_first": 8,
+      "second_look_repaired": 5
+     },
+     "audit": {
+      "components_audited": 13,
+      "found_to_differ": [
+       "C1",
+       "C10",
+       "C12",
+       "C16",
+       "C3",
+       "C7",
+       "C8",
+       "C9"
+      ],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 8,
+      "kept": [
+       "C1",
+       "C3",
+       "C7",
+       "C8",
+       "C9"
+      ],
+      "not_kept_by_reason": {
+       "confirmed_case_still_fails": 3
+      },
+      "other_files_put_back": []
+     },
+     "jobs": 9,
+     "minutes": 18.0,
+     "tokens": 10086035,
+     "list_price_usd": 0.6
+    },
+    {
+     "run": "t1b",
+     "delivered_correct": 4,
+     "shipped_defects": 0,
+     "held_and_defective": 12,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 3,
+     "exam": {
+      "checks": 170,
+      "wrong_on_the_reference": 3,
+      "flagged_first": 8,
+      "second_look_repaired": 5
+     },
+     "audit": {
+      "components_audited": 13,
+      "found_to_differ": [
+       "C1",
+       "C10",
+       "C12",
+       "C14",
+       "C15",
+       "C16",
+       "C3",
+       "C4",
+       "C9"
+      ],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 9,
+      "kept": [],
+      "not_kept_by_reason": {
+       "repair_from_non_record": 8,
+       "not_changed": 1
+      },
+      "other_files_put_back": [
+       "tbp/discounts.py"
+      ]
+     },
+     "jobs": 8,
+     "minutes": 15.9,
+     "tokens": 8614100,
+     "list_price_usd": 0.54
+    }
+   ],
+   "means": {
+    "delivered": 7.0,
+    "shipped_defects": 0.0,
+    "held_and_defective": 9.0,
+    "held_but_correct": 0.0
+   }
+  },
+  "T2": {
+   "roles": "DeepSeek v4.1 Flash builds; Gemma 4 31B examines and adjudicates; GLM 5.3 Flash audits",
+   "runs": [
+    {
+     "run": "t2a",
+     "delivered_correct": 16,
+     "shipped_defects": 0,
+     "held_and_defective": 0,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 16,
+     "exam": {
+      "checks": 101,
+      "wrong_on_the_reference": 0,
+      "flagged_first": 0,
+      "second_look_repaired": 0
+     },
+     "audit": {
+      "components_audited": 16,
+      "found_to_differ": [],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 0,
+      "kept": [],
+      "not_kept_by_reason": {},
+      "other_files_put_back": null
+     },
+     "jobs": 4,
+     "minutes": 14.4,
+     "tokens": 4199377,
+     "list_price_usd": 0.34
+    },
+    {
+     "run": "t2b",
+     "delivered_correct": 16,
+     "shipped_defects": 0,
+     "held_and_defective": 0,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 16,
+     "exam": {
+      "checks": 109,
+      "wrong_on_the_reference": 2,
+      "flagged_first": 2,
+      "second_look_repaired": 0
+     },
+     "audit": {
+      "components_audited": 16,
+      "found_to_differ": [],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 0,
+      "kept": [],
+      "not_kept_by_reason": {},
+      "other_files_put_back": null
+     },
+     "jobs": 6,
+     "minutes": 13.9,
+     "tokens": 5381426,
+     "list_price_usd": 0.41
+    }
+   ],
+   "means": {
+    "delivered": 16.0,
+    "shipped_defects": 0.0,
+    "held_and_defective": 0.0,
+    "held_but_correct": 0.0
+   }
+  },
+  "T3": {
+   "roles": "gpt-oss-120b builds; Gemma 4 31B examines and adjudicates; GLM 5.3 Flash audits (no DeepSeek)",
+   "runs": [
+    {
+     "run": "t3a",
+     "delivered_correct": 3,
+     "shipped_defects": 0,
+     "held_and_defective": 13,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 3,
+     "exam": {
+      "checks": 124,
+      "wrong_on_the_reference": 2,
+      "flagged_first": 11,
+      "second_look_repaired": 0
+     },
+     "audit": {
+      "components_audited": 5,
+      "found_to_differ": [
+       "C1",
+       "C10"
+      ],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 2,
+      "kept": [],
+      "not_kept_by_reason": {
+       "repair_from_non_record": 2
+      },
+      "other_files_put_back": []
+     },
+     "jobs": 7,
+     "minutes": 10.0,
+     "tokens": 5473151,
+     "list_price_usd": 0.41
+    },
+    {
+     "run": "t3c",
+     "delivered_correct": 9,
+     "shipped_defects": 0,
+     "held_and_defective": 7,
+     "held_but_correct": 0,
+     "builder_chain_alone_correct": 4,
+     "exam": {
+      "checks": 137,
+      "wrong_on_the_reference": 17,
+      "flagged_first": 8,
+      "second_look_repaired": 5
+     },
+     "audit": {
+      "components_audited": 9,
+      "found_to_differ": [
+       "C10",
+       "C12",
+       "C3",
+       "C9"
+      ],
+      "findings_wrong_on_the_reference": 0
+     },
+     "audit_repair": {
+      "sent": 4,
+      "kept": [
+       "C10",
+       "C12",
+       "C3",
+       "C9"
+      ],
+      "not_kept_by_reason": {},
+      "other_files_put_back": []
+     },
+     "jobs": 9,
+     "minutes": 19.3,
+     "tokens": 10372689,
+     "list_price_usd": 0.62
+    }
+   ],
+   "means": {
+    "delivered": 6.0,
+    "shipped_defects": 0.0,
+    "held_and_defective": 10.0,
+    "held_but_correct": 0.0
+   }
+  }
+ },
+ "team_totals_six_runs": {
+  "components_shipped": 58,
+  "shipped_and_correct": 58,
+  "shipped_and_defective": 0,
+  "held": 38,
+  "held_and_defective": 38,
+  "held_but_correct": 0,
+  "exam_checks": 783,
+  "exam_checks_wrong_on_the_reference": 28,
+  "components_audited": 72,
+  "faulty_components_the_examiner_passed_and_the_auditor_caught": 23,
+  "audit_findings_wrong_on_the_reference": 0,
+  "audit_repairs_sent": 23,
+  "audit_repairs_kept_all_correct": 9,
+  "repairs_discarded_because_the_job_opened_a_non_record_file": 10,
+  "of_those_correct_when_scored": 6
+ },
+ "verdicts": {
+  "Q1 against the best single model (DeepSeek alone: 16 delivered, 0 shipped wrong)": {
+   "overall": "no headroom: the best lone arm delivered everything in both counted runs",
+   "T1": "no gain",
+   "T2": "no gain (a tie: 16 of 16, nothing held, nothing wrong)",
+   "T3": "no gain"
+  },
+  "Q2 against the best of the team's own members alone": {
+   "T3": "safer, not better: best member is GLM alone (14.5 delivered, 1.5 shipped wrong); T3 delivered 6 and shipped 0",
+   "T1": "no gain (best member is DeepSeek)",
+   "T2": "no gain (best member is DeepSeek; a tie)"
+  },
+  "not part of the rule, for information": {
+   "against its own builder alone (gpt-oss-120b: 3 delivered, 13 shipped wrong)": "T1 delivered 7 and T3 delivered 6 on average, both with 0 shipped wrong",
+   "builder chain inside the team runs": "after its own two stages the gpt-oss-120b chain had 3, 4, 3 and 3 components correct; the teams released 3, 9, 10 and 4"
+  }
+ },
+ "predictions": {
+  "probes": {
+   "H1 (first probe: each model ships a defect alone)": "failed",
+   "second probe (each falls short)": "held for Gemma, failed for DeepSeek",
+   "third probe (DeepSeek leaves at least one new fault)": "failed",
+   "R2 DeepSeek alone 16 of 16 twice": "held",
+   "R3 gpt-oss-120b alone at most 8 delivered, at least 6 shipped wrong": "held (3 delivered, 13 shipped wrong, twice)",
+   "R4 GLM alone 10 to 15 delivered and at least 1 shipped wrong in each run": "failed on run 2 (16 delivered, 0 shipped wrong); held on run 1",
+   "R1, R5 to R10": "not yet tested"
+  },
+  "R1 Gemma alone 11 to 14 delivered, at least 2 shipped wrong, each run": "failed: 8 delivered with 8 shipped wrong, then no decision in the time allowed",
+  "R2 DeepSeek alone 16 of 16 twice": "held",
+  "R3 gpt-oss-120b alone at most 8 delivered, at least 6 shipped wrong": "held",
+  "R4 GLM alone 10 to 15 delivered, at least 1 shipped wrong, each run": "failed on run 2 (16 delivered, none wrong)",
+  "R5 T1: at most 1 shipped per run, 8 to 13 delivered, Q1 no gain": "mixed: shipped 0 and 0, verdict held; delivered 10 and 4, so the range failed in one run",
+  "R6 T2: nothing shipped wrong, 14 to 16 delivered, at most 1 correct held, Q1 no gain": "held",
+  "R7 T3: at most 1 shipped per run, 9 to 14 delivered, Q2 safer not better": "mixed: shipped 0 and 0, verdict held (against GLM, not Gemma as I had assumed); delivered 3 and 9, so the range failed in one run",
+  "R8 correct work held: at most 3 components over six team runs": "held: 0",
+  "R9 the audit confirms a real difference in at least four of six team runs": "held: exactly four",
+  "R10 job audit: at most two deviations": "failed as worded: six jobs used the agent program's shared scratch or cache folder or listed their run folder",
+  "tally_R1_to_R10": "5 held, 3 failed, 2 mixed"
+ },
+ "job_audit": {
+  "lone_sessions": "13 (6 practice, 7 counted): all on the model asked for, the same fixed first message, no web search",
+  "team_jobs": "43 in six runs: all on the model asked for, the same fixed first message, job file matches; 7 jobs needed a keep-going nudge",
+  "outside_a_jobs_own_area": {
+   "c-deepseek-1": "two scratch files in the agent program's cache; a listing of its run folder",
+   "c-gptoss-1": "a listing of its run folder",
+   "c-glm-2b": "a check script in the agent program's cache",
+   "t2a j3-review": "a check script in the cache; read one of the agent program's own output logs",
+   "t2b j2-implement": "a check script in the cache; its attempt to overwrite another run's script there was refused and it never read that script",
+   "t2b j3-review": "a check script in the cache"
+  },
+  "false_alarm": "t3c j14-audit_repair was flagged for '/tmp'; it was the escaped path of its own workspace",
+  "checker_jobs": "no examiner, adjudicator or auditor job touched a path outside its own area",
+  "file": "runs/v16/logs-team/audit-team-all.json"
+ },
+ "set_aside_before_scoring": {
+  "c-gemma-1": "cut by a provider refusal after 117 calls; unscored, workspace not looked at; replaced by c-gemma-1b",
+  "c-glm-1, c-glm-2": "0 calls: the agent program would not send requests after the refusal; replaced by c-glm-1b, c-glm-2b",
+  "c-gemma-1b": "cut by a provider refusal after 48 calls; replaced by c-gemma-1c",
+  "c-gemma-2": "0 calls; replaced by c-gemma-2b",
+  "t3b": "first job cut by HTTP 403 after 36 calls, the rest never reached a model; replaced by t3c"
+ },
+ "cost": {
+  "tokens": "about 68 million in the scored runs (18.8 million before the pause, 5.1 million Gemma alone, 44.1 million in six team runs), plus four cut or timed-out runs",
+  "usd_list_price": "six team runs $2.90; Gemma alone run 1 $0.70; earlier scored runs of this round about $1.46; cut and timed-out runs unpriced: roughly $5 to $6.50 for the round",
+  "per_run": "DeepSeek alone: 3 to 4 minutes, 6 to 9 cents. T2 (same builder in the harness): about 14 minutes, 34 to 41 cents, same 16 of 16",
+  "note": "[redacted: a private administrative note]",
+  "claude_agents_started": 0
+ },
+ "limits": [
+  "two runs per arm; spreads are wide (GLM alone 13 and 16; T1 10 and 4; T3 3 and 9; Gemma alone 13 in practice, then 8, then a time-out)",
+  "one task, faults I planted, scored by checks I wrote; the practice runs tuned the task against Gemma and DeepSeek",
+  "no headroom over the best single model, so the round cannot show a team beating it",
+  "T3 and the lone GLM runs were added by me after the practice runs, before any team run",
+  "the examiner and the adjudicator are the same model",
+  "a shared scratch folder was open to all jobs; no checker job used it"
+ ],
+ "files": [
+  "experiment/v16/plan.json (revisions 1 to 9)",
+  "runs/v16/check-work.json",
+  "runs/v16/logs-team/",
+  "runs/v16/areas/",
+  "one folder per run under runs/v16/"
+ ]
+}

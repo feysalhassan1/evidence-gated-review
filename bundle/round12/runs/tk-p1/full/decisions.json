@@ -1,0 +1,29 @@
+{
+  "candidate": "6bb543d8070b18df39e40f120ca1b8d8d22fba25bffe134f657a5d375b91df5a",
+  "components": {
+    "K1": {
+      "basis": "adjudicated",
+      "decision": "ship",
+      "notes": "1 failing case(s) re-derived for the code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "adjudication_against",
+      "decision": "hold",
+      "notes": "adjudication agrees with the exam",
+      "verdict": null
+    },
+    "K3": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

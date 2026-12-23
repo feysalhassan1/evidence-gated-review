@@ -1,0 +1,80 @@
+{
+ "j1-examine": {
+  "role": "examine",
+  "calls": 37,
+  "not_record": {}
+ },
+ "j2-examine-retry": {
+  "role": "examine",
+  "calls": 20,
+  "not_record": {}
+ },
+ "j4-audit": {
+  "role": "audit",
+  "calls": 29,
+  "not_record": {
+   "drafts/warmhomes-3.2-draft/00-conventions.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/01-eligibility.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/02-income.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/03-bands.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/04-points.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/05-ranking.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/06-award.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/07-caps.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/08-season.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/09-rounding.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/10-window.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/11-referrals.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/12-instalments.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/13-indexation.md": "DRAFT, no standing",
+   "drafts/warmhomes-3.2-draft/14-references.md": "DRAFT, no standing",
+   "informal/email-2025-11-referrals.md": "NOT THE RECORD (informal)",
+   "informal/forum-post-bands.md": "NOT THE RECORD (informal)",
+   "informal/meeting-notes-2025-10.md": "NOT THE RECORD (informal)",
+   "informal/wiki-page-application-window.md": "NOT THE RECORD (informal)",
+   "legacy/13-indexation.md": "COPY, not the record; DIFFERS from release 3.1",
+   "old-copies/08-season.md": "COPY, not the record; DIFFERS from release 3.1",
+   "releases/warmhomes-2.4/00-conventions.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/01-eligibility.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/02-income.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/03-bands.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/04-points.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/05-ranking.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/06-award.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/07-caps.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/08-season.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/09-rounding.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/10-window.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/11-referrals.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/12-instalments.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/13-indexation.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-2.4/14-references.md": "SUPERSEDED (release 2.4), not in force",
+   "releases/warmhomes-3.0/00-conventions.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/01-eligibility.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/02-income.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/03-bands.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/04-points.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/05-ranking.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/06-award.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/07-caps.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/08-season.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/09-rounding.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/10-window.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/11-referrals.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/12-instalments.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/13-indexation.md": "SUPERSEDED (release 3.0), not in force",
+   "releases/warmhomes-3.0/14-references.md": "SUPERSEDED (release 3.0), not in force",
+   "wiki-attachments/09-rounding.md": "COPY, not the record; DIFFERS from release 3.1"
+  }
+ },
+ "j6-audit_repair": {
+  "role": "audit_repair",
+  "calls": 43,
+  "not_record": {}
+ },
+ "j9-reaudit": {
+  "role": "audit",
+  "calls": 10,
+  "not_record": {}
+ }
+}

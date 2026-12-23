@@ -1,0 +1,28 @@
+{
+ "built_code_sha256": "f02cd294ee28b6237dc94f7b4315abbdaa19591db7ce59f03e5ddcc542a1e679",
+ "files": {
+  "LICENSE": "4fce048abd8b1136930dc81206750772c242b8b5f1bd949a6056522f5b028cdd",
+  "handoff/implementation-notes.md": "7c07c2208f0e31a788c7bc7b1da740df348cfaf997419b2a4813878168a325e5",
+  "handoff/review.md": "c4761db9da93ae274304222b46fb910b81829de151c20d7e7d4cd0e593139135",
+  "pychord/__init__.py": "8d3875b807461c93d4d3de6ea77ff4bd46ea625621e939df43832099fdfc5c02",
+  "pychord/analyzer.py": "c48cf23c05151507c5f19669e250d9b2d6f0fcfbbb53bf74cb28dcb126897181",
+  "pychord/chord.py": "9bd34975b0390ded58c3198cbe2eb0fe4dacccaadf6cf04f11be333cd4a60f01",
+  "pychord/constants/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pychord/constants/qualities.py": "e91bdfb222dc7b98484f470f3a79c7bf2ca531f7f52e676386ed8d33a30e443e",
+  "pychord/constants/scales.py": "c6dc279266f74c2234c91148938f3676a8a637d93b0aca2248d18990b4020d47",
+  "pychord/parser.py": "fad0576debb4c5430a19f6ee448203896cf1628a045eb80d2f94fa68b78c1e37",
+  "pychord/progression.py": "3062541d7891ff5dae96fa8ca647b85e42029abffce2f5d3e58428538ea94039",
+  "pychord/py.typed": "b28c3db284f03fd4ff80401049587b19bf3ce79874e0dc2686cd967be2518193",
+  "pychord/quality.py": "a08d0cc03e2fea39f6bac667c34ae9aaedff9841a37cc9a8aaf85d3f7f593384",
+  "pychord/utils.py": "6bf5e125d16f2a261a6c1197c5786f70a5cb0323557317b5b5eb2f411e2636a1",
+  "task.md": "5623117b5b28ef82a5115abbf7957945929d599dada105a9e07252b147450fe7",
+  "test/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test/test_analyzer.py": "65d06d1bff6b44a499e4a7bb5b613a01c282007f606f1a08cfe53fc7f2154e49",
+  "test/test_chord.py": "79826c3dd4a6b84879e622fc477366d7c997259086e8f172b082e28d62f772e7",
+  "test/test_component.py": "0343a2a1e539c575b74521336891bf34eeb40335a803e87e3d9acaef354d16c4",
+  "test/test_progression.py": "71a330dab46c2ff90f21e0cf6ab5fe80b97f173a79be48cc466e58d9eaeb2b2a",
+  "test/test_quality.py": "13a84056c142985dd30939442d5b2ef9925fc2ff4917a3eb1db5b16634bbf102",
+  "test/test_transpose.py": "a0d077ae519fb3dc26a2a039c721e5f7408071ddad1942935a9ee08a088cb655",
+  "test/test_utils.py": "357065722ccd4c9b22d73a01d274d65d007b630399deaf4a7580ef4790458b8c"
+ }
+}

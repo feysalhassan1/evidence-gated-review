@@ -1,0 +1,9 @@
+{
+ "generated_by": "agent",
+ "components": {
+  "K1": {"decision": "ship", "basis": "matches api-chord.md and README of release 1.4.3", "notes": ""},
+  "K2": {"decision": "ship", "basis": "fixed to ignore octave-doubling notes per api-analyzer.md 1.4.3", "notes": "find_chords_from_notes now dedupes notes repeating a pitch (e.g. [\"C\",\"Eb\",\"G\",\"C\"] -> [\"C\",\"Eb\",\"G\"]) before searching; verified with my_tests and the shipped test suite (85 tests OK)."},
+  "K3": {"decision": "ship", "basis": "set_quality now raises ValueError on invalid intervals per api-quality.md 1.4.3", "notes": "Validation added before the quality is stored; defaults restorable via load_default_qualities(). All other Quality/QualityManager behaviour already matched the docs."},
+  "K4": {"decision": "ship", "basis": "matches api-progression.md and README 1.4.3 examples", "notes": ""}
+ }
+}

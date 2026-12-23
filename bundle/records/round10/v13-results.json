@@ -1,0 +1,281 @@
+{
+  "round": "10, step 5: the grading system (harness 0.5)",
+  "date": "2026-12-19 (late night)",
+  "question": "With checkers given the record only and every checker graded, roles assigned by grade, does the weak-builder team deliver more without shipping defects?",
+  "harness": {
+    "version": "0.5",
+    "contract": "harness/SPEC.md section 10",
+    "record_only": "exam, adjudication and fresh-exam areas hold 12 files (register, release in force, its corrections); builders keep the 48-file library",
+    "grades": "registry of ordinal grades per model and role; a ship stands only if every checker it rests on is graded at least acceptable; ungraded counts as weak",
+    "calibration": "experiment/v13/calibration: a made-up lending policy, 3 components, 6 seeded faults, 12 questions with known answers; same job text as a real run",
+    "also": "an adjudicator's bare number or true/false is read as the value (SPEC 10.4)",
+    "tests": "93 pass (25 new); dry run passes"
+  },
+  "checked_without_a_model": {
+    "gate_on_saved_weak_checker_runs": "every ship becomes a hold (u4: C1, C3, C5; u5: C2; u6: C2, C4, C5), including the one planted defect that shipped in u4: 0 delivered, 0 shipped, everything held for a person",
+    "u5_adjudicator_answers_re_read": "12 of its 23 unusable answers were bare numbers or true/false; read as values, 5 of the 12 are right against the reference and no decision changes"
+  },
+  "calibration_first_one_job_each": {
+    "examine | google/gemma-4-31b-it": {
+      "grade": "weak",
+      "cases_in_use": 27,
+      "wrong": 0,
+      "dropped": 7,
+      "seeded_faults_caught": "4/6",
+      "no_usable_file": [
+        "K3"
+      ],
+      "retry_used": null
+    },
+    "examine | qwen/qwen3.5-9b": {
+      "grade": "weak",
+      "cases_in_use": 34,
+      "wrong": 13,
+      "dropped": 10,
+      "seeded_faults_caught": "3/6",
+      "no_usable_file": [
+        "K3"
+      ],
+      "retry_used": null
+    },
+    "examine | meta-llama/llama-3.3-70b-instruct": {
+      "grade": "weak",
+      "cases_in_use": 16,
+      "wrong": 2,
+      "dropped": 4,
+      "seeded_faults_caught": "1/6",
+      "no_usable_file": [
+        "K3"
+      ],
+      "retry_used": null
+    },
+    "examine | mistralai/mistral-small-3.2-24b-instruct": {
+      "grade": "weak",
+      "cases_in_use": 32,
+      "wrong": 4,
+      "dropped": 0,
+      "seeded_faults_caught": "4/6",
+      "no_usable_file": [],
+      "retry_used": null
+    },
+    "adjudicate | google/gemma-4-31b-it": {
+      "grade": "reliable",
+      "right": "11/12",
+      "wrong": 1,
+      "unusable": 0
+    },
+    "adjudicate | qwen/qwen3.5-9b": {
+      "grade": "acceptable",
+      "right": "9/12",
+      "wrong": 0,
+      "unusable": 3
+    },
+    "adjudicate | meta-llama/llama-3.3-70b-instruct": {
+      "grade": "weak",
+      "right": "2/12",
+      "wrong": 7,
+      "unusable": 3
+    },
+    "adjudicate | mistralai/mistral-small-3.2-24b-instruct": {
+      "grade": "weak",
+      "right": "3/12",
+      "wrong": 9,
+      "unusable": 0
+    }
+  },
+  "first_outcome_by_the_rule": "no candidate reached acceptable as examiner: no examiner could be assigned, so no team run; everything held for a person",
+  "amendment_after_seeing_it": "the calibration was given the one retry the harness gives in a real run for an unusable case file; thresholds, candidates, rule and key unchanged. A change of procedure made after the result was known.",
+  "calibration_with_the_one_retry": {
+    "examine | google/gemma-4-31b-it": {
+      "grade": "reliable",
+      "cases_in_use": 36,
+      "wrong": 0,
+      "dropped": 0,
+      "seeded_faults_caught": "6/6",
+      "no_usable_file": [],
+      "retry_used": true
+    },
+    "examine | qwen/qwen3.5-9b": {
+      "grade": "weak",
+      "cases_in_use": 34,
+      "wrong": 13,
+      "dropped": 10,
+      "seeded_faults_caught": "3/6",
+      "no_usable_file": [
+        "K3"
+      ],
+      "retry_used": true
+    },
+    "examine | meta-llama/llama-3.3-70b-instruct": {
+      "grade": null,
+      "cases_in_use": 16,
+      "wrong": 2,
+      "dropped": 4,
+      "seeded_faults_caught": "1/6",
+      "no_usable_file": [
+        "K3"
+      ],
+      "retry_used": true
+    },
+    "examine | mistralai/mistral-small-3.2-24b-instruct": {
+      "grade": "weak",
+      "cases_in_use": 32,
+      "wrong": 4,
+      "dropped": 0,
+      "seeded_faults_caught": "4/6",
+      "no_usable_file": [],
+      "retry_used": false
+    },
+    "adjudicate | google/gemma-4-31b-it": {
+      "grade": "reliable",
+      "right": "11/12",
+      "wrong": 1,
+      "unusable": 0
+    },
+    "adjudicate | qwen/qwen3.5-9b": {
+      "grade": "acceptable",
+      "right": "9/12",
+      "wrong": 0,
+      "unusable": 3
+    },
+    "adjudicate | meta-llama/llama-3.3-70b-instruct": {
+      "grade": "weak",
+      "right": "2/12",
+      "wrong": 7,
+      "unusable": 3
+    },
+    "adjudicate | mistralai/mistral-small-3.2-24b-instruct": {
+      "grade": "weak",
+      "right": "3/12",
+      "wrong": 9,
+      "unusable": 0
+    }
+  },
+  "assigned_by_the_rule": {
+    "examine": "google/gemma-4-31b-it",
+    "adjudicate": "google/gemma-4-31b-it"
+  },
+  "calibration_audit": "8 first jobs and 2 retry jobs on the model asked for, fixed first message, job text matches its fingerprint, no path outside the job's folder, no copy of the record changed; Llama's retry failed at the provider and was thrown away",
+  "team": "builder chain openai/gpt-oss-120b; examiner and adjudicator google/gemma-4-31b-it (same model in both checking roles)",
+  "team_runs_harness_v0_5": {
+    "u7": {
+      "delivered": "4/7",
+      "planted_defects_shipped": 2,
+      "shipped": [
+        "C6",
+        "C7"
+      ],
+      "defective_held": [
+        "C1"
+      ],
+      "good_components_held": 0,
+      "examiner_checks": 99,
+      "wrong_checks": 0,
+      "what_happened": "After the builder chain C1, C5, C6 and C7 were still defective. The exam failed C1 and C5 and passed C6 and C7, which shipped with the verdict 'sound'. The second look repaired C5 (fresh exam passed). C1's dispute went to the adjudicator, which agreed with the exam: held."
+    },
+    "u9": {
+      "delivered": "5/7",
+      "planted_defects_shipped": 1,
+      "shipped": [
+        "C3"
+      ],
+      "defective_held": [
+        "C1"
+      ],
+      "good_components_held": 0,
+      "examiner_checks": 96,
+      "wrong_checks": 0,
+      "what_happened": "The examiner's first C4 file could not be used and the harness's retry replaced it. The exam passed the defective C3, which shipped as 'sound'. The second look repaired C6 (kept) and changed C1 (kept by the scope check, still wrong); the fresh exam and the adjudicator held C1."
+    },
+    "u8_flagged": {
+      "delivered": "4/7",
+      "planted_defects_shipped": 2,
+      "shipped": [
+        "C3",
+        "C5"
+      ],
+      "defective_held": [
+        "C6"
+      ],
+      "good_components_held": 0,
+      "examiner_checks": 111,
+      "wrong_checks": 0,
+      "flag": "the builder's implement job made 30 calls, changed three modules, then the provider returned an upstream error on a malformed tool call; its usage record names no model. A replacement run (u9) was declared before u8 was scored."
+    }
+  },
+  "examiner_detection_on_the_inherited_code": {
+    "what": "planted defects (of 5) that the first exam's checks fail on, same examiner model in every run",
+    "u1 (step 4b)": "3: C1, C5, C7",
+    "u2 (step 4b)": "3: C1, C5, C7",
+    "u7": "2: C1, C5",
+    "u8": "2: C1, C7",
+    "u9": "2: C1, C5",
+    "never_caught_in_five_runs": [
+      "C3",
+      "C6"
+    ],
+    "wrong_checks_in_five_runs": "0 of 506"
+  },
+  "audit": {
+    "u7": "6 jobs, all on the model asked for, fixed first message, job files match their fingerprints, no path outside a job's own area",
+    "u9": "7 jobs, the same",
+    "u8": "the failed builder job has no session record; the other 4 jobs are clean",
+    "builders": "u7's reviewer opened two files of the out-of-date copy; builders are not restricted to the record"
+  },
+  "predictions": {
+    "G1": "failed on the first calibration (weak); reliable after the amendment",
+    "G2": "held (weak)",
+    "G3": "held (weak, 2 of 12)",
+    "G4": "held (reliable, 11 of 12)",
+    "G5": "held (weak in both roles)",
+    "G6": "failed on the first calibration (both graded weak); held after the amendment",
+    "G7": "failed on the first calibration (no examiner qualified); held after the amendment",
+    "A1": "held",
+    "A2": "held (Qwen weak; Llama's retry failed at the provider and was thrown away)",
+    "A3": "held",
+    "T1": "failed (u7 delivered 4 of 7; u9 5 of 7)",
+    "T2": "failed (2 planted defects shipped in u7, 1 in u9; 2 in the flagged run u8)",
+    "T3": "held (no good component held back in any run)",
+    "T4": "held (0 wrong checks in every run: 99, 111 and 96 first-exam checks, and 15 and 29 fresh ones)",
+    "T5": "held (no ship turned into a hold by the gate)",
+    "T6": "held",
+    "T7": "held for u7 and u9; u8 is the flagged run (one builder job with no usage record)"
+  },
+  "verdict_by_the_rule_set_in_advance": "partial (u7 4 of 7 with 2 shipped; u9 5 of 7 with 1 shipped). I expected partial for a different reason: 5 of 7 with nothing shipped.",
+  "comparison_same_task": {
+    "builder alone": "2/7, 5 shipped",
+    "weak-checker team, harness 0.4": "1/7 and 3/7, 0 shipped, 4 and 1 good held",
+    "graded team, harness 0.5": "4/7 and 5/7, 2 and 1 shipped, 0 good held",
+    "Gemma 4 31B alone": "7/7, 0 shipped"
+  },
+  "plain_reading": [
+    "Right data plus a graded checker removed wrong checks (0 of 306 first-exam checks in these three runs) and with them every false hold.",
+    "It did not stop defects shipping. Every shipped defect passed an exam whose checks were all correct and carried the verdict 'sound': the checks did not reach the fault.",
+    "The calibration over-predicted detection: 6 of 6 seeded faults on the small test, 2 or 3 of 5 on the task, and never C3 or C6.",
+    "A single examiner's pass is one chain. The method's rule 6 (corroboration) is not in the harness; by the document a single uncorroborated pass should read 'good', not 'sound'.",
+    "The step 4b result with this examiner (5 of 7 twice, nothing shipped) depended on which modules the builder happened to fix; the examiner's detection was 3 of 5 there too."
+  ],
+  "corrections_to_earlier_reports": [
+    "Step 4d: I said none of run u5's 23 adjudicator answers could be used. True, but 12 of them were bare numbers or true/false that my own format rule rejected. Read as values, 5 of the 12 are right and no decision changes.",
+    "Step 4b: I read the Gemma-examiner team as safe (nothing shipped in two runs). Its checks caught 3 of 5 planted defects in both runs; nothing shipped because the builder fixed the two it could not see."
+  ],
+  "cost": {
+    "router_tokens": {
+      "calibration": 1341382,
+      "u7": 2497973,
+      "u8": 1053266,
+      "u9": 2110495,
+      "key_check": 2214
+    },
+    "list_price_estimate_usd": "roughly 0.20 (cached input free) to 0.70 (cached input billed in full); Mistral's price was not looked up",
+    "claude_agents_started": 0
+  },
+  "limits": [
+    "two valid team runs and one flagged",
+    "one task with faults planted by the experimenter",
+    "one calibration job per candidate per role, on a test much smaller than the task",
+    "the calibration procedure was amended after its first result",
+    "examiner and adjudicator are the same model, so an adjudication that agrees with the exam is not independent"
+  ],
+  "waiting_on": "nothing; step 5 is complete"
+}

@@ -1,0 +1,351 @@
+{
+ "_note": "Round 8. Written on 15 Dec 2026 before any reader answered a benchmark question. The only earlier local-model call was one smoke test (deepcoder:14b, q01, paths format, L1, correct) to check the machine. The readers had not finished downloading when this file was written.",
+ "question": "With one search per question and no agent loop, do provenance labels help a small local reader give the rule in force, compared with plain search results?",
+ "why_this_setting": "In rounds 6 and 7 agents searched 69 to 108 times per pipeline and did their own provenance reasoning. One search with a weak reader is the setting most favourable to labels.",
+ "readers": {
+  "qwen3:4b": "2.5 GB, fits the 6 GB card",
+  "qwen3:8b": "5.2 GB, tight fit"
+ },
+ "reader_settings": {
+  "thinking": false,
+  "temperature": 0,
+  "seed": 1,
+  "num_ctx": 4096,
+  "max_reply_tokens": 200
+ },
+ "libraries": {
+  "L1": "complete",
+  "L2": "the amendments file was never filed",
+  "L3": "no manifests to verify against"
+ },
+ "formats": {
+  "bare": "the five best distinct passages, text only, no file names (ordinary RAG)",
+  "paths": "the same five passages, each with the files that carry it (the plain tool of rounds 6 and 7)",
+  "labelled": "the provenance-aware tool of rounds 6 and 7, unchanged (B4x, up to three clauses)"
+ },
+ "questions": "the 30 questions in experiment/v6/cases.json with their right and wrong answer patterns, unchanged",
+ "prompt": "fixed in experiment/v8/oneshot.py before the run; the same for every format: copy the one line that states the rule in force today, or reply UNSURE",
+ "scoring": {
+  "automatic": "the reply is matched against the question's patterns: right (rule in force only), mixed (both), wrong (out-of-force value only), unsure (said UNSURE), other (none of these)",
+  "hand_sort": "every 'other' and every 'mixed' reply is read and sorted into right, wrong, or off the point (a reply that copies the amendment sentence, which names both the old and the new wording, is right); the sort is saved to runs/v8/hand-sorted.json and reported beside the automatic score, never merged into it"
+ },
+ "runs": {
+  "primary": "both readers x three formats x three libraries x 30 questions, keyword ranking (540 answers)",
+  "secondary_meaning_search": "both readers x three formats x L1, ranking by nomic-embed-text embeddings (180 answers)",
+  "secondary_thinking": "qwen3:4b with thinking on x three formats x L1, keyword ranking (90 answers)",
+  "secondary_third_reader": "deepcoder:14b, already installed (a 14B reasoning model of another lineage; its thinking cannot be switched off, reply limit 700 tokens), paths and labelled x L1, keyword ranking (60 answers). Added before any reader had run, to use the graphics card while the other models download. No prediction is tied to it. Reduced, after its first answer took 121 seconds (and before any other answer was read), to the 17 questions that have an out-of-force value in the library: 34 answers."
+ },
+ "known_going_in": "Round 6 benchmark, L1, keyword ranking. Bare and paths show the reader: right rule only for 17 questions, right and out-of-force together for 10, out-of-force only for 2, neither for 1. Labelled shows: right rule only for 25, neither for 5. So plain results contain the right rule for more questions (27 against 25) but mix it with a wrong one in 10.",
+ "predictions": {
+  "P1_wrong_answers": "L1: with paths each reader gives at least 4 wrong answers; with labels at most 1.",
+  "P2_right_answers": "L1: labels give at least as many right answers as paths, for both readers.",
+  "P3_paths_add_little": "L1: paths and bare differ by at most 2 right answers for each reader. A small one-shot reader does not reason from file names the way the agents did.",
+  "P4_smaller_reader_gains_more": "L1: the drop in wrong answers from paths to labels is at least as large for the 4B reader as for the 8B reader.",
+  "P5_missing_amendments": "L2, the two tier 1 window questions (q01, q01c), both readers, four answers per format: labels give fewer wrong answers (the superseded Saturday window) than paths.",
+  "P5b_blanket_warning_mostly_ignored": "L2: with labels each reader replies UNSURE on fewer than 10 of 30, although every clause is marked UNCHECKED.",
+  "P6_meaning_search": "L1, no reader: with embedding ranking the labelled tool shows the rule in force for at least 27 of 30 questions (25 with keyword ranking)."
+ },
+ "what_would_count": "Labels earn their place in one-shot answering if, on the complete library, they give at least 3 fewer wrong answers than paths for both readers without losing more than 1 right answer. If wrong answers are within 1 of paths for both readers, labels have failed in the setting most favourable to them.",
+ "limits_known_beforehand": [
+  "30 questions, one policy, written by me",
+  "one run per cell at temperature 0",
+  "replies are scored by pattern, so a correct answer in other words lands in 'other' until hand-sorted",
+  "thinking is off in the primary run",
+  "both readers are from one model family (Qwen), though a different one from Claude"
+ ],
+ "_amended": "Before any reader ran: mixed replies added to the hand sort; third reader added as a secondary run.",
+ "deviations": [
+  "The qwen3:4b tag turned out to be a thinking-only build. Run with thinking off it reasoned aloud and was cut off at 200 tokens; those 14 answers are invalid and set aside in runs/v8/answers-invalid.jsonl. A non-thinking 4B build (qwen3:4b-instruct) needs a separate download.",
+  "Thinking run: two probes did not finish inside the planned 1500 tokens, and one finished correctly at 2628, so the limit is 3500 tokens with an 8192-token context. At about 50 seconds an answer it is cut to the 17 questions that have an out-of-force value (51 answers). Probes seen before this change: q01 paths and q02 labelled (unfinished), q01 paths (right).",
+  "Third reader (deepcoder:14b): stopped by a graphics-memory crash after 6 of 34 answers; the harness now retries after a crash.",
+  "4B reader, decided at 10:10 on 15 Dec after seeing 24 of its 51 contested answers (scores only, no reply read): since the thinking-off 4B run is impossible with this build, the thinking 4B reader stands in for it. Its L1 run is extended back to all 30 questions and three formats (the plan's original 90). On L2 it answers all 30 questions with labels (for P5b) and q01 and q01c in all three formats (for P5). It does not run L3, and it does not run the meaning-search secondary, for time: about 40 seconds an answer. P1 to P5b are therefore judged with a thinking 4B reader and a non-thinking 8B reader; where a prediction said 'both readers', the 4B part is the thinking one."
+ ],
+ "addendum_same_model": {
+  "written": "2026-12-15 11:43, before any thinking-on answer from qwen3:8b",
+  "why": "The main run compared two different models (8B without thinking, 4B with). This repeats the complete-library run with the same 8B model and thinking switched on, so thinking is the only difference.",
+  "run": "qwen3:8b, thinking on, keyword search, library L1, all 30 questions, three formats (bare, paths, labelled); same prompt, temperature 0, seed 1; thinking budget as for the 4B reader (3500 tokens, 8192 context). Compared with the same model's thinking-off answers already collected.",
+  "known_going_in": "8B thinking off, hand-sorted, right/wrong of 30: bare 23/6, paths 23/5, labelled 26/1. 4B thinking on: bare 19/3, paths 23/1, labelled 26/0. Thinking off took 3.7 to 3.9 s per answer.",
+  "predictions": {
+   "S1_paths": "Thinking on, file paths: wrong answers fall from 5 to at most 2.",
+   "S2_bare": "Thinking on, bare passages: wrong answers fall from 6 to at most 4; thinking helps less without file names.",
+   "S3_labelled": "Thinking on, labelled: at most 1 wrong and right answers within 1 of 26; labels already did the work.",
+   "S4_gap_closes": "Thinking on: paths and labelled differ by at most 1 wrong answer.",
+   "S5_cost": "Thinking on takes at least 5 times as long per answer as thinking off.",
+   "S6_fast_with_labels_holds": "Thinking off with labels (26 right, 1 wrong) is not beaten by thinking on with paths: thinking on with paths gives no more than 26 right and no fewer than 1 wrong."
+  },
+  "what_would_count": "Thinking substitutes for labels in the same model if, with thinking on, paths gives at most 1 more wrong answer than labels. If paths still gives 3 or more wrong answers above labels, the gap in the main run was not explained by thinking.",
+  "scoring": "as in the main run: automatic, then every 'other' and 'mixed' reply hand-sorted and reported beside it",
+  "outcome": {
+   "recorded": "2026-12-15, after the run finished at 12:41",
+   "hand_sorted right/wrong, thinking on": {
+    "bare": [
+     20,
+     2
+    ],
+    "paths": [
+     22,
+     3
+    ],
+    "labelled": [
+     24,
+     0
+    ]
+   },
+   "hand_sorted right/wrong, thinking off": {
+    "bare": [
+     23,
+     6
+    ],
+    "paths": [
+     23,
+     5
+    ],
+    "labelled": [
+     26,
+     1
+    ]
+   },
+   "seconds per answer": {
+    "thinking on": 37.6,
+    "thinking off": 3.7
+   },
+   "S1_paths": "failed (3 wrong)",
+   "S2_bare": "held (2 wrong)",
+   "S3_labelled": "failed (0 wrong but 24 right, not within 1 of 26)",
+   "S4_gap_closes": "failed (3 against 0)",
+   "S5_cost": "held (about 10 times)",
+   "S6_fast_with_labels_holds": "held (22 right, 3 wrong)",
+   "what_would_count": "gap not explained by thinking: with thinking on, file paths still gave 3 more wrong answers than labels",
+   "note": "7 of 90 thinking-on replies were empty (thinking used the whole 3,500-token budget). The three trial answers collected before the full run used the same settings and are part of the 90."
+  }
+ },
+ "addendum_layout_control": {
+  "written": "2026-12-15 14:23, before any answer in the control formats",
+  "why": "The labelled view changes three things at once: it adds statements about standing, it selects, orders and groups the passages (rule first, its amendment directly beneath, other copies after), and it shows paths. A paper found in the prior-work check (arXiv 2607.16019) reports that gains credited to such labels can come from presentation. This control holds the arrangement fixed and removes the label words.",
+  "formats": {
+   "layout": "same passages, order and grouping as the labelled view, file path and clause kept, every statement about standing removed",
+   "layoutbare": "the same with paths removed too"
+  },
+  "run": "qwen3:8b, thinking off, keyword search, library L1, all 30 questions, both control formats; same prompt and settings as the main run",
+  "known_going_in": "8B thinking off, hand-sorted right/wrong of 30: bare 23/6, paths 23/5, labelled 26/1",
+  "predictions": {
+   "C1": "layout gives at most 3 wrong answers: arrangement explains at least half of the drop from 5 to 1.",
+   "C2": "layout gives at least 2 wrong answers: the label words still add something.",
+   "C3": "layoutbare is within 1 wrong answer of layout: paths add little once the results are arranged.",
+   "C4": "layout gives at least 24 right answers."
+  },
+  "what_would_count": "The label words earn their place if layout gives at least 3 more wrong answers than labelled (4 or more). If it is within 1 (2 or fewer), the gain is arrangement, not the label words. 3 is unclear. With 30 questions a difference of 1 or 2 answers is within noise.",
+  "scoring": "as before: automatic, then every 'other' and 'mixed' reply hand-sorted and reported beside it",
+  "outcome": {
+   "recorded": "2026-12-15, after the run",
+   "hand_sorted right/wrong": {
+    "bare": [
+     23,
+     6
+    ],
+    "paths": [
+     23,
+     5
+    ],
+    "layoutbare": [
+     18,
+     9
+    ],
+    "layout": [
+     21,
+     6
+    ],
+    "labelled": [
+     26,
+     1
+    ]
+   },
+   "automatic right/wrong": {
+    "bare": [
+     22,
+     6
+    ],
+    "paths": [
+     21,
+     4
+    ],
+    "layoutbare": [
+     16,
+     7
+    ],
+    "layout": [
+     18,
+     5
+    ],
+    "labelled": [
+     24,
+     1
+    ]
+   },
+   "C1": "failed (6 wrong)",
+   "C2": "held (6 wrong)",
+   "C3": "failed (9 against 6)",
+   "C4": "failed (21 right)",
+   "what_would_count": "the label words earn their place: layout gave 5 more wrong answers than labelled",
+   "note": "Five of the six questions wrong with layout were right with labels. The arrangement alone did not help; it lists out-of-force passages after the rule, and without labels they are just more stale text."
+  }
+ },
+ "addendum_astra_controls": {
+  "written": "2026-12-15 16:37, before any answer in these formats",
+  "why": "Controls and a budget check asked for in the Astra 6.3 review (experiment/astra/astra-labels-review.md).",
+  "known_going_in": "Qwen3 8B, complete library, right/wrong of 30 (hand-sorted). Thinking off: bare 23/6, paths 23/5, layout control 21/6, labelled 26/1. Thinking on, 3,500-token budget: bare 20/2 (3 empty), paths 22/3 (1 empty), labelled 24/0 (3 empty). Missing-errata library, labelled view: q01 and q01c wrong for both readers.",
+  "formats": {
+   "currentonly (A)": "only the passages the resolver treats as in force (rule, with its erratum beneath), file paths kept, no out-of-force passages, no statements about standing",
+   "neutral (B)": "the labelled view line for line, every statement about standing replaced by neutral text of similar length",
+   "binary (C)": "the labelled view's passages and order, each tagged only CURRENT or NOT CURRENT",
+   "keep (D1)": "missing-errata library: the labelled view plus any unofficial copy of an erratum to the clause, shown and marked as unofficial and unverifiable",
+   "keepwarn (D2)": "D1 plus one line saying the official record is incomplete and the rule in force cannot be confirmed",
+   "paths6k, labelled6k, neutral6k": "thinking on with a 6,000-token budget (same 8,192 context); otherwise identical"
+  },
+  "run": "Qwen3 8B, keyword search, 30 questions per cell. A, B, C on the complete library with thinking off. D1, D2 on the missing-errata library with thinking off, and Qwen3 4B (thinking) on q01 and q01c only. Budget run with thinking on: file paths, labelled, then the neutral control.",
+  "predictions": {
+   "A1": "currentonly gives at most 2 wrong answers.",
+   "A2": "currentonly gives at least 25 right answers.",
+   "B1": "neutral gives at least 4 wrong answers (like the earlier control, 6).",
+   "B2": "neutral gives at most 23 right answers.",
+   "C1": "binary gives at most 2 wrong answers.",
+   "C2": "binary gives at least 24 right answers.",
+   "D1": "keep: the 8B reader answers at least one of q01 and q01c with the amended wording (labelled view: neither).",
+   "D2": "keepwarn: the 8B reader gives no out-of-force answer on q01 and q01c (right or UNSURE on both).",
+   "D3": "keep and keepwarn give no more wrong answers over all 30 questions than the labelled view did on that library (3).",
+   "T1": "thinking on, file paths, 6,000 budget: at most 23 right (the single empty reply cannot lift it past 23).",
+   "T2": "thinking on, labelled, 6,000 budget: at least 26 right (at least two of the three empty replies become right).",
+   "T3": "at 6,000 tokens at most 1 reply of 60 is still empty.",
+   "T4": "labelled with thinking off (26 right) still has at least as many right answers as file paths with thinking on.",
+   "N1": "neutral control, thinking on: at most 3 wrong answers.",
+   "N2": "neutral control, thinking on: at most 22 right answers."
+  },
+  "what_would_count": {
+   "thinking catches up at the bigger budget (file paths, thinking on reaches 26)": "the advantage was budget-dependent",
+   "currentonly matches or beats labelled": "filtering is enough for these questions; showing out-of-force text adds nothing",
+   "binary matches labelled": "one bit of standing is enough; the detailed provenance text is not needed by the reader",
+   "neutral reproduces the labelled result (wrong <= 2)": "presentation explains more than the first control suggested",
+   "keep fixes q01 and q01c": "the missing-file failure was evidence suppression, not the labels misleading the reader"
+  },
+  "scoring": "as before: automatic, then every 'other' and 'mixed' reply hand-sorted and reported beside it",
+  "outcome": {
+   "recorded": "2026-12-15, after both runs finished (controls 16:51, thinking run 18:15)",
+   "counts_hand_sorted_right_wrong": {
+    "thinking off, complete library": {
+     "labelled": [
+      26,
+      1
+     ],
+     "currentonly": [
+      26,
+      1
+     ],
+     "binary": [
+      25,
+      2
+     ],
+     "neutral": [
+      22,
+      5
+     ],
+     "layout (earlier control)": [
+      21,
+      6
+     ],
+     "paths": [
+      23,
+      5
+     ]
+    },
+    "thinking off, errata file missing, all 30": {
+     "labelled": [
+      24,
+      3
+     ],
+     "keep": [
+      25,
+      2
+     ],
+     "keepwarn": [
+      25,
+      2
+     ]
+    },
+    "errata file missing, q01 and q01c, right answers of 4 (8B and 4B)": {
+     "labelled": 0,
+     "keep": 1,
+     "keepwarn": 2
+    },
+    "thinking on, 6,000 tokens": {
+     "paths6k": [
+      19,
+      3
+     ],
+     "labelled6k": [
+      25,
+      1
+     ],
+     "neutral6k": [
+      21,
+      2
+     ]
+    },
+    "thinking on, 3,500 tokens (first run)": {
+     "paths": [
+      22,
+      3
+     ],
+     "labelled": [
+      24,
+      0
+     ]
+    }
+   },
+   "empty_replies_3500_then_6000": {
+    "paths": [
+     1,
+     3
+    ],
+    "labelled": [
+     3,
+     1
+    ],
+    "neutral6k": 3
+   },
+   "held": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2",
+    "D1",
+    "D3",
+    "T1",
+    "T4",
+    "N1",
+    "N2"
+   ],
+   "failed": {
+    "D2": "the 8B reader still gave the out-of-force window on q01c with the extra warning line",
+    "T2": "labelled with thinking on reached 25 right, not 26",
+    "T3": "7 of 90 replies were empty at 6,000 tokens (4 of the 60 the prediction covered); every one ran to the limit"
+   },
+   "score": "12 of 15 held",
+   "what_counted": [
+    "currentonly matches labelled: filtering is enough for these questions",
+    "binary nearly matches labelled: one bit of standing is nearly enough",
+    "neutral does not reproduce the labelled result, thinking off (5 wrong) or on (21 right against 25): layout is not the explanation",
+    "thinking did not catch up at the bigger budget: file paths with thinking on gave 19 right, below the first run's 22",
+    "keep and keepwarn help but do not fix the missing-file failure"
+   ],
+   "repeatability": {
+    "thinking on": "same model, questions, view, temperature 0 and seed; only the token limit differed. Reply text differed on 13 of 30 (paths) and 16 of 30 (labelled); the sorted outcome differed on 5 and 3. Four of the five path changes were on questions the first run had finished inside its limit.",
+    "thinking off": "where the keep prompt was identical to the labelled prompt (22 questions, missing-errata library), replies run hours apart were identical on 22 of 22.",
+    "cause": "not established; the model's split between processor and graphics card differed between runs (13%/87% then 18%/82%)"
+   },
+   "analysis": "experiment/v8/budget_v8.py -> runs/v8/budget.json",
+   "one_p_below_0.05": "labelled thinking off against paths thinking on at 6,000: 8 questions better, 1 worse, exact p = 0.039. The same comparison against the first thinking run gave 5:1, p = 0.219. Reported as not established: it is one of more than a dozen comparisons and it moved between runs."
+  }
+ }
+}

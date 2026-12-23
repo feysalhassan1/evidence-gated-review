@@ -1,0 +1,39 @@
+[
+ {
+  "id": "K1",
+  "files": [
+   "pychord/chord.py",
+   "pychord/parser.py"
+  ],
+  "import": "from pychord import Chord",
+  "api": "Chord(chord: str) with from_note_index(note: int, quality: str, scale: str, diatonic: bool=False, chromatic: int=0), chord, root, quality, on, info(), transpose(trans: int, scale: str='C'), components(visible: bool=True), components_with_pitch(root_pitch: int)",
+  "section": "api-chord.md"
+ },
+ {
+  "id": "K2",
+  "files": [
+   "pychord/analyzer.py"
+  ],
+  "import": "from pychord import find_chords_from_notes",
+  "api": "find_chords_from_notes(notes: list[str])",
+  "section": "api-analyzer.md"
+ },
+ {
+  "id": "K3",
+  "files": [
+   "pychord/quality.py"
+  ],
+  "import": "from pychord import Quality, QualityManager",
+  "api": "Quality(name: str, intervals: tuple[str, ...]) with components, intervals, quality, get_components(root: str='C', visible: bool=False); QualityManager() with load_default_qualities(), get_quality(name: str, inversion: int=0), get_qualities(), set_quality(name: str, intervals: tuple[str, ...]), find_quality_from_components(components: list[int])",
+  "section": "api-quality.md"
+ },
+ {
+  "id": "K4",
+  "files": [
+   "pychord/progression.py"
+  ],
+  "import": "from pychord import ChordProgression",
+  "api": "ChordProgression(initial_chords: str | Chord | list[str] | list[Chord] | None=None) with chords, append(chord: str | Chord), insert(index: int, chord: str | Chord), pop(index: int=-1), transpose(trans: int)",
+  "section": "api-progression.md"
+ }
+]

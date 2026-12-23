@@ -1,0 +1,89 @@
+{
+  "candidate": "0dfc5d1f707966d555aaa71ddd63eecd647738687815263dea909970ffb6a807",
+  "components": {
+    "C1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C10": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on exam_pass; the audit reports a difference and the code confirms it: in_window(datetime(2026,5,1), 2026) must give raises ValueError, the code gives raises TypeError: '<=' not supported between instances of 'datetime.date' and 'datetime.datetime'; hold for a person",
+      "verdict": "weak"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "adjudicated",
+      "decision": "ship",
+      "notes": "1 failing case(s) re-derived for the code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C5": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on exam_pass; the audit reports a difference and the code confirms it: rank_applications(apps) must give raises ValueError, the code gives ['a']; hold for a person",
+      "verdict": "weak"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

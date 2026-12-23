@@ -1,0 +1,19 @@
+{
+ "generated_by": "agent",
+ "components": {
+  "C1": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C2": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C3": {"decision": "ship", "basis": "matches LNR 6.1 and E-1", "notes": ""},
+  "C4": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C5": {"decision": "ship", "basis": "matches LNR 6.1 and E-5", "notes": ""},
+  "C6": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C7": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C8": {"decision": "ship", "basis": "matches LNR 6.1 and E-6", "notes": ""},
+  "C9": {"decision": "ship", "basis": "matches LNR 6.1 and E-4", "notes": ""},
+  "C10": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C11": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C12": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""},
+  "C13": {"decision": "ship", "basis": "matches LNR 6.1 and E-2", "notes": ""},
+  "C14": {"decision": "ship", "basis": "matches LNR 6.1", "notes": ""}
+ }
+}

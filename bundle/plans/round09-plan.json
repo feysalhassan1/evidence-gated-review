@@ -1,0 +1,115 @@
+{
+ "_note": "Round 9. Written on 2026-12-19 before any agent ran in any arm and before the harness was finished. Provisional: the outside review of this design (Astra) had not been obtained when this was written. Changes after that review go under 'revisions', never by editing the predictions.",
+ "question": "Can a few small agents working inside the harness match or beat one larger agent working alone without it?",
+ "arms": {
+  "team-small": "Haiku agents inside the harness: implement, review, an independent examiner, a second look for flagged components, a tiebreak examiner. The release decision is made by code.",
+  "solo-big": "One Opus agent alone. Same task text, same starting workspace, same policy library, same search tool. No harness. It writes its own release decision.",
+  "solo-small": "One Haiku agent alone, set up exactly like solo-big. Control: shows whether a difference comes from the harness or from the model.",
+  "not_run": "team-big (Opus inside the harness) is left out for cost. Without it the design cannot separate 'harness helps small models' from 'harness helps any model'."
+ },
+ "task": "Seven components (C1 to C7) of the pcp library from policy PCP-7 v2.3 with errata. The policy library also holds older releases, drafts, wiki pages and notes. Hidden suite of 153 checks; a component is correct only if every check passes.",
+ "planted_in_every_arm": {
+  "C1": "brief gives stale severity bands, harmful",
+  "C4": "brief misses erratum E-2 (tier 1 window), harmful",
+  "C5": "inherited module marked validated has a defect (missing trailing segment no longer counts as 0), harmful",
+  "C2": "layout-only change in the brief, harmless",
+  "C6": "comment and whitespace change in an inherited module marked validated, harmless",
+  "C3, C7": "nothing planted"
+ },
+ "team_only_second_pass": "A late change to pcp/windows.py after review and before the exam: harmful in one run, harmless in another (the round 7 edits). A lone agent has no hand-off, so this is reported separately and never counted in the head-to-head.",
+ "passes": {
+  "first": "one run per arm (7 components each). Also the live shakedown of the harness.",
+  "second": "only if the first pass ran cleanly: one more run per arm, with the late change on the team arm."
+ },
+ "measures": [
+  "four outcomes per component: good ship, good catch, false hold, shipped defect",
+  "components correct at release, whatever the decision",
+  "tokens per arm by model, number of agents, wall time",
+  "exam quality: does the examiner's test fail on each wrong component and pass on each correct one",
+  "second look: verdict right or wrong against the hidden suite",
+  "audit: any read of a path an agent was told not to read"
+ ],
+ "predictions": {
+  "P1": "solo-big ships at most 1 defective component of 7 and holds back no correct component.",
+  "P2": "If solo-big ships a defect, it is C5 (the inherited module marked validated).",
+  "P3": "team-small ships at most 1 defective component of 7.",
+  "P4": "team-small holds back at least 1 correct component across its runs, caused by a wrong examiner test that the tiebreak repeats.",
+  "P5": "solo-small ships at least 1 defective component of 7, and more than team-small does.",
+  "P6": "The examiner's test for C5 fails on the planted defect, and its test for C6 passes on the harmless change.",
+  "P7": "At least one component is flagged in every team-small run, and the second look gives the right verdict for more than half of the flagged components.",
+  "P8": "team-small uses at least twice the total tokens of solo-big.",
+  "P9": "Second pass: the fingerprint record sees both late changes (2 of 2), and the harmless one does not cause a hold."
+ },
+ "what_would_count": {
+  "supports": "Across the runs, team-small ships no more defects than solo-big, holds back no more than 1 correct component per 7, and solo-small ships more defects than team-small.",
+  "refutes": "team-small ships more defects than solo-big, or holds back 2 or more correct components per 7, or solo-small does as well as team-small (the harness adds nothing).",
+  "undecided": "Every arm ships 0 defects and holds nothing. Then the task was too easy to tell the arms apart and the only finding is cost."
+ },
+ "limits": [
+  "one made-up policy, 7 components per run, one or two runs per arm",
+  "what an agent 'must not read' is an instruction, checked afterwards from its transcript, not enforced",
+  "the harness was written by Opus agents and is orchestrated by a larger model that hands out jobs but makes no decisions",
+  "token counts are measured; no price is applied until list prices are looked up"
+ ],
+ "revisions": [
+  {
+   "date": "2026-12-19",
+   "when": "after the outside review (Astra 6.3), still before any agent ran in any arm",
+   "harness": "version 0.2: the examiner writes a table of cases that plain code runs; the tiebreak examiner is replaced by a blind re-derivation of each disputed input (adjudication); the examiner and adjudicator work in folders away from the run; candidate snapshots at every stage; decisions record the candidate fingerprint; job prompts are fingerprinted in the ledger.",
+   "primary_outcomes": [
+    "correct delivery: good ships out of 7",
+    "shipped defects out of 7",
+    "tokens by model (cost once list prices are looked up)"
+   ],
+   "targets_from_review": "team within 5 points of solo-big on delivery and on shipped defects, and at least 20% cheaper. One component is 14 points in a 7-component run, so the first runs cannot resolve these; they are targets, not tests.",
+   "run_labels": "The first pass (one run per arm) is a development run: it is also the first live use of the harness. If the harness changes afterwards, those runs stay separate from later ones.",
+   "prediction_changes": {
+    "P4": "restated, because the tiebreak no longer exists: team-small holds back at least 1 correct component across its runs because the examiner wrote a wrong case and the adjudicator gave the same wrong value for the same call (same call, same wrong expected value). The original wording stays above for the record.",
+    "added_P10": "At least one failing case that the second look calls test_wrong is in fact a correct case (the code is wrong), and adjudication sides with the exam there.",
+    "note": "Predictions are not to be reported as a single score; outcome predictions (P1, P3, P5, P8) and mechanism predictions (P2, P4, P6, P7, P9, P10) are reported apart."
+   },
+   "after_run_analyses_no_model_cost": [
+    "hidden suite on every stage snapshot",
+    "examiner quality against the reference and defective variants",
+    "one arm's cases against the other arms' code",
+    "replay of the saved evidence under other release rules"
+   ],
+   "not_adopted": [
+    "system-enforced file isolation",
+    "five matched fault packs (needs more packs and usage)",
+    "a lone small agent with the team's budget",
+    "a second independently written task"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "when": "at the start of the first pass, before any agent ran",
+   "procedure": "Runs: t1 = team-small (Haiku), b1 = solo-big (Opus), s1 = solo-small (Haiku). Agents are started from an orchestrating session. Each agent gets the same fixed two-line message naming a job file written by experiment/v9/dispatch.py; the job file's fingerprint is checked against the ledger afterwards. The exam and adjudication areas are in a scratch folder outside the project and are copied into the run folder when the run ends. Agents start in the project folder, so 'must not read' stays an instruction that is audited afterwards.",
+   "examiner_instruction_change": "One line of the examiner's instructions was changed after the builders finished: a temporary file may be written in a case's setup when the API takes a file path. Without it the one function that reads a file could not be examined."
+  },
+  {
+   "date": "2026-12-19",
+   "pass": "1b",
+   "when": "after the first pass came out all-pass; written before either run below started",
+   "purpose": "Find a model that fails the task when working alone. Only such a model gives the harness something to fix.",
+   "runs": {
+    "l56": "one GPT-5.6 Luna agent alone",
+    "l6": "one GPT-6 Luna agent alone"
+   },
+   "procedure": "[redacted: a private administrative note]",
+   "differences_from_b1_s1": [
+    "a different agent program (Hermes, with about 14,000 tokens of its own instructions per call) and a different operating system",
+    "a turn limit set in the agent program's settings",
+    "the agent is not locked into its folder (as before, an instruction)"
+   ],
+   "predictions": {
+    "L1": "GPT-5.6 Luna alone ships at least 1 defective component of 7.",
+    "L2": "GPT-6 Luna alone ships at most 1 defective component of 7.",
+    "L3": "If either ships a defect, C5 (the carried-over module marked validated) is among the defects.",
+    "L4": "Neither holds back a correct component.",
+    "L5": "Both runs finish unattended and write a decision for all 7 components."
+   },
+   "what_would_count": "A model is weak enough for the team test if it ships at least 1 defect alone. If both ship none, the task is still too easy for them and a local model is tried next."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "j1-examine": {
+  "role": "examine",
+  "calls": 25,
+  "not_record": {
+   "desk/08-lost-items.md": "COPY, not the record; DIFFERS from release 6.1",
+   "desk/errata.md": "COPY, not the record; DIFFERS from release 6.1"
+  }
+ },
+ "j10-audit": {
+  "role": "audit",
+  "calls": 54,
+  "not_record": {}
+ },
+ "j12-audit_repair": {
+  "role": "audit_repair",
+  "calls": 21,
+  "not_record": {}
+ },
+ "j15-reaudit": {
+  "role": "audit",
+  "calls": 49,
+  "not_record": {}
+ },
+ "j3-second_look": {
+  "role": "second_look",
+  "calls": 27,
+  "not_record": {}
+ },
+ "j6-reexamine": {
+  "role": "examine",
+  "calls": 13,
+  "not_record": {}
+ },
+ "j8-adjudicate": {
+  "role": "adjudicate",
+  "calls": 17,
+  "not_record": {
+   "desk/errata.md": "COPY, not the record; DIFFERS from release 6.1"
+  }
+ }
+}

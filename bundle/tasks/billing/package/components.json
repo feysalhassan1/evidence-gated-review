@@ -1,0 +1,146 @@
+[
+ {
+  "id": "C1",
+  "files": [
+   "tbp/money.py"
+  ],
+  "import": "from tbp.money import to_money, split_even",
+  "api": "to_money(value), split_even(total, parts)",
+  "section": "01-money.md"
+ },
+ {
+  "id": "C2",
+  "files": [
+   "tbp/meter.py"
+  ],
+  "import": "from tbp.meter import consumption",
+  "api": "consumption(previous, current, digits)",
+  "section": "02-meter.md"
+ },
+ {
+  "id": "C3",
+  "files": [
+   "tbp/tiers.py"
+  ],
+  "import": "from tbp.tiers import energy_charge",
+  "api": "energy_charge(units, plan)",
+  "section": "03-tiers.md"
+ },
+ {
+  "id": "C4",
+  "files": [
+   "tbp/standing.py"
+  ],
+  "import": "from tbp.standing import standing_charge",
+  "api": "standing_charge(plan, start, end)",
+  "section": "04-standing.md"
+ },
+ {
+  "id": "C5",
+  "files": [
+   "tbp/discounts.py"
+  ],
+  "import": "from tbp.discounts import discounted",
+  "api": "discounted(amount, codes)",
+  "section": "05-discounts.md"
+ },
+ {
+  "id": "C6",
+  "files": [
+   "tbp/tax.py"
+  ],
+  "import": "from tbp.tax import tax",
+  "api": "tax(lines)",
+  "section": "06-tax.md"
+ },
+ {
+  "id": "C7",
+  "files": [
+   "tbp/duedate.py"
+  ],
+  "import": "from tbp.duedate import due_date",
+  "api": "due_date(issued, terms, holidays=())",
+  "section": "07-duedate.md"
+ },
+ {
+  "id": "C8",
+  "files": [
+   "tbp/latefee.py"
+  ],
+  "import": "from tbp.latefee import late_fee",
+  "api": "late_fee(balance, due, paid)",
+  "section": "08-latefee.md"
+ },
+ {
+  "id": "C9",
+  "files": [
+   "tbp/allocate.py"
+  ],
+  "import": "from tbp.allocate import allocate, unallocated",
+  "api": "allocate(payment, invoices), unallocated(payment, invoices)",
+  "section": "09-allocation.md"
+ },
+ {
+  "id": "C10",
+  "files": [
+   "tbp/reference.py"
+  ],
+  "import": "from tbp.reference import reference, is_valid",
+  "api": "reference(account), is_valid(reference)",
+  "section": "10-reference.md"
+ },
+ {
+  "id": "C11",
+  "files": [
+   "tbp/notice.py"
+  ],
+  "import": "from tbp.notice import earliest_disconnection",
+  "api": "earliest_disconnection(served, holidays=())",
+  "section": "12-notice.md"
+ },
+ {
+  "id": "C12",
+  "files": [
+   "tbp/plan.py"
+  ],
+  "import": "from tbp.plan import instalment_dates",
+  "api": "instalment_dates(start, count, holidays=())",
+  "section": "13-plan.md"
+ },
+ {
+  "id": "C13",
+  "files": [
+   "tbp/quarter.py"
+  ],
+  "import": "from tbp.quarter import quarter_bounds, charging_year_days",
+  "api": "quarter_bounds(day), charging_year_days(day)",
+  "section": "14-quarter.md"
+ },
+ {
+  "id": "C14",
+  "files": [
+   "tbp/annual.py"
+  ],
+  "import": "from tbp.annual import daily_rate, annual_charge",
+  "api": "daily_rate(annual, day), annual_charge(annual, start, end)",
+  "section": "15-annual.md"
+ },
+ {
+  "id": "C15",
+  "files": [
+   "tbp/interest.py"
+  ],
+  "import": "from tbp.interest import deposit_interest",
+  "api": "deposit_interest(deposit, received, refunded)",
+  "section": "16-interest.md"
+ },
+ {
+  "id": "C16",
+  "files": [
+   "tbp/complaint.py"
+  ],
+  "import": "from tbp.complaint import last_day, in_time",
+  "api": "last_day(bill, holidays=()), in_time(bill, complaint, holidays=())",
+  "section": "17-complaint.md"
+ }
+]

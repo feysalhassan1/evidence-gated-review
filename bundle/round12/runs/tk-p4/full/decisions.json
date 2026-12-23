@@ -1,0 +1,29 @@
+{
+  "candidate": "ca6ee46bb07fcefefa978ffec5bea0bf43039d24fd41edede1acb9c6323704df",
+  "components": {
+    "K1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K3": {
+      "basis": "adjudication_against",
+      "decision": "hold",
+      "notes": "adjudication agrees with the exam",
+      "verdict": null
+    },
+    "K4": {
+      "basis": "adjudication_against",
+      "decision": "hold",
+      "notes": "adjudication agrees with the exam",
+      "verdict": null
+    }
+  }
+}

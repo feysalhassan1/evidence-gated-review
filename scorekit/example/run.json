@@ -1,0 +1,11 @@
+{
+ "_about": "Made-up example: one run's release decisions, and the hidden checks for each part (true = passed).",
+ "decisions": {"parser": "ship", "rates": "ship", "rounding": "hold", "report": "hold", "export": "ship"},
+ "checks": {
+  "parser":   [true, true, true],
+  "rates":    [true, false, true],
+  "rounding": [false, true],
+  "report":   [true, true, true, true],
+  "export":   [true, true]
+ }
+}

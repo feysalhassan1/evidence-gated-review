@@ -1,0 +1,29 @@
+{
+  "candidate": "1c940eeb7eb835166e2ec454bebbe715d3051411f90ef3bd2c3021c025185a78",
+  "components": {
+    "K1": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on adjudicated; the audit reports a difference and the code confirms it: Chord('G/B').components_with_pitch(3) must give ['B3', 'D4', 'G4'], the code gives ['B3', 'G4', 'D5']; hold for a person",
+      "verdict": "weak"
+    },
+    "K2": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "K3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "K4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    }
+  }
+}

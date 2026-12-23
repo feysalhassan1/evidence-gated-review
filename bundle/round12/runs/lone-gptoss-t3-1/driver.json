@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-gptoss-t3-1",
+ "package": "task3",
+ "model": "openai/gpt-oss-120b",
+ "ran_on": [
+  "openai/gpt-oss-120b"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 83,
+ "tokens": 979384,
+ "input_tokens": 27801,
+ "output_tokens": 6255,
+ "cached_tokens": 945328
+}

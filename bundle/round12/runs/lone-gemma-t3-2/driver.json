@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-gemma-t3-2",
+ "package": "task3",
+ "model": "google/gemma-4-31b-it",
+ "ran_on": [
+  "google/gemma-4-31b-it"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 217,
+ "tokens": 1203465,
+ "input_tokens": 148981,
+ "output_tokens": 18068,
+ "cached_tokens": 1036416
+}

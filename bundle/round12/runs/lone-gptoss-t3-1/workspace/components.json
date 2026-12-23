@@ -1,0 +1,128 @@
+[
+  {
+    "id": "C1",
+    "files": [
+      "warmhomes/eligibility.py"
+    ],
+    "import": "from warmhomes.eligibility import is_eligible",
+    "api": "is_eligible(age: int, annual_income: int, has_children: bool, dwelling: str) -> bool",
+    "section": "01-eligibility.md"
+  },
+  {
+    "id": "C2",
+    "files": [
+      "warmhomes/income.py"
+    ],
+    "import": "from warmhomes.income import assessed_income",
+    "api": "assessed_income(annual_income: int, savings: int, dependants: int) -> int",
+    "section": "02-income.md"
+  },
+  {
+    "id": "C3",
+    "files": [
+      "warmhomes/bands.py"
+    ],
+    "import": "from warmhomes.bands import grant_band",
+    "api": "grant_band(assessed: int, household_size: int) -> str",
+    "section": "03-bands.md"
+  },
+  {
+    "id": "C4",
+    "files": [
+      "warmhomes/points.py"
+    ],
+    "import": "from warmhomes.points import priority_points",
+    "api": "priority_points(age: int, has_children: bool, has_disability: bool, years_resident: int) -> int",
+    "section": "04-points.md"
+  },
+  {
+    "id": "C5",
+    "files": [
+      "warmhomes/ranking.py"
+    ],
+    "import": "from warmhomes.ranking import rank_applications",
+    "api": "rank_applications(applications: list) -> list[str]",
+    "section": "05-ranking.md"
+  },
+  {
+    "id": "C6",
+    "files": [
+      "warmhomes/award.py"
+    ],
+    "import": "from warmhomes.award import base_award, award_for",
+    "api": "base_award(band: str) -> Decimal; award_for(band: str, household_size: int) -> Decimal",
+    "section": "06-award.md"
+  },
+  {
+    "id": "C7",
+    "files": [
+      "warmhomes/caps.py"
+    ],
+    "import": "from warmhomes.caps import cap_award",
+    "api": "cap_award(amount: Decimal, household_size: int) -> Decimal",
+    "section": "07-caps.md"
+  },
+  {
+    "id": "C8",
+    "files": [
+      "warmhomes/season.py"
+    ],
+    "import": "from warmhomes.season import season_uplift",
+    "api": "season_uplift(amount: Decimal, month: int) -> Decimal",
+    "section": "08-season.md"
+  },
+  {
+    "id": "C9",
+    "files": [
+      "warmhomes/rounding.py"
+    ],
+    "import": "from warmhomes.rounding import round_award",
+    "api": "round_award(amount: Decimal) -> Decimal",
+    "section": "09-rounding.md"
+  },
+  {
+    "id": "C10",
+    "files": [
+      "warmhomes/window.py"
+    ],
+    "import": "from warmhomes.window import window_bounds, in_window",
+    "api": "window_bounds(scheme_year: int) -> tuple[date, date]; in_window(submitted: date, scheme_year: int) -> bool",
+    "section": "10-window.md"
+  },
+  {
+    "id": "C11",
+    "files": [
+      "warmhomes/referrals.py"
+    ],
+    "import": "from warmhomes.referrals import referral_bonus",
+    "api": "referral_bonus(referrals: int) -> Decimal",
+    "section": "11-referrals.md"
+  },
+  {
+    "id": "C12",
+    "files": [
+      "warmhomes/instalments.py"
+    ],
+    "import": "from warmhomes.instalments import instalments",
+    "api": "instalments(total: Decimal, months: int) -> list[Decimal]",
+    "section": "12-instalments.md"
+  },
+  {
+    "id": "C13",
+    "files": [
+      "warmhomes/indexation.py"
+    ],
+    "import": "from warmhomes.indexation import indexed_award",
+    "api": "indexed_award(amount: Decimal, from_year: int, to_year: int) -> Decimal",
+    "section": "13-indexation.md"
+  },
+  {
+    "id": "C14",
+    "files": [
+      "warmhomes/references.py"
+    ],
+    "import": "from warmhomes.references import parse_reference",
+    "api": "parse_reference(reference: str) -> tuple[int, int]",
+    "section": "14-references.md"
+  }
+]

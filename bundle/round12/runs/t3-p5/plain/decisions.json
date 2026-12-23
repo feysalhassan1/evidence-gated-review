@@ -1,0 +1,89 @@
+{
+  "candidate": "d08929c50bf4fab21c6985aa1a29209c5c94a167ae4161602225a80686a6d23e",
+  "components": {
+    "C1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C10": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on exam_pass; the audit reports a difference and the code confirms it: priority_points(30, False, False, True) must give raises ValueError, the code gives 2; hold for a person; a repair was kept and the second audit still reports a difference",
+      "verdict": "weak"
+    },
+    "C5": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "repaired after the first audit; a second audit read the changed code; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    }
+  }
+}

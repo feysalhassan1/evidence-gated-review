@@ -1,0 +1,6 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "input_tokens": 16964,
+ "cache_read_tokens": 329520,
+ "output_tokens": 2431
+}

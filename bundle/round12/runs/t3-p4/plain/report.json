@@ -1,0 +1,53 @@
+{
+ "jobs": [
+  {
+   "role": "examine",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 49466,
+     "cached_tokens": 883200,
+     "output_tokens": 28629,
+     "model_calls": 28,
+     "tool_calls": 29,
+     "elapsed_s": 146.704
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 118868,
+     "cached_tokens": 2108288,
+     "output_tokens": 26662,
+     "model_calls": 70,
+     "tool_calls": 69,
+     "elapsed_s": 288.68
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 175906,
+     "cached_tokens": 1896604,
+     "output_tokens": 14597,
+     "model_calls": 75,
+     "tool_calls": 74,
+     "elapsed_s": 143.36
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "refusals": 0,
+  "identity_mismatches": 0
+ },
+ "grading": {
+  "mode": "fit"
+ }
+}

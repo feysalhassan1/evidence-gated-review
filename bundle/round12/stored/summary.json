@@ -1,0 +1,433 @@
+{
+ "verdict": {
+  "verdict": "As good as each other",
+  "faulty_shipped": {
+   "mean_difference_full_minus_plain": 0.0,
+   "by_task": {
+    "2": 0.0,
+    "3": 0.0
+   },
+   "p_full_ships_fewer": 1.0,
+   "p_plain_ships_fewer": 1.0,
+   "interval_90": [
+    0.0,
+    0.0
+   ],
+   "interval_95": [
+    0.0,
+    0.0
+   ]
+  },
+  "correct_delivered": {
+   "mean_difference_full_minus_plain": -0.4,
+   "by_task": {
+    "2": -0.2,
+    "3": -0.6
+   },
+   "interval_90": [
+    -0.8,
+    0.0
+   ],
+   "interval_95": [
+    -0.9,
+    0.1
+   ]
+  },
+  "pairs_where_they_differ_on_faulty_shipped": 0,
+  "note": "Intervals from five pairs a task are approximate."
+ },
+ "by_task": {
+  "2": {
+   "full": {
+    "faulty_shipped": 0,
+    "correct_delivered": 63,
+    "parts": 70,
+    "correct_held": 0,
+    "faulty_held": 7,
+    "repaired_and_shipped": 12,
+    "broken_by_a_repair": 0,
+    "cost_usd": 1.09,
+    "seconds": 2355,
+    "model_calls": 593,
+    "tokens": 1910405,
+    "pairs_where_a_document_not_in_force_was_opened": 0
+   },
+   "plain": {
+    "faulty_shipped": 0,
+    "correct_delivered": 64,
+    "parts": 70,
+    "correct_held": 1,
+    "faulty_held": 5,
+    "repaired_and_shipped": 15,
+    "broken_by_a_repair": 1,
+    "cost_usd": 1.39,
+    "seconds": 2715,
+    "model_calls": 690,
+    "tokens": 2145793,
+    "pairs_where_a_document_not_in_force_was_opened": 4
+   },
+   "built": {
+    "correct_in_built_code": 51,
+    "parts": 70,
+    "cost_usd": 0.41
+   }
+  },
+  "3": {
+   "full": {
+    "faulty_shipped": 0,
+    "correct_delivered": 66,
+    "parts": 70,
+    "correct_held": 4,
+    "faulty_held": 0,
+    "repaired_and_shipped": 3,
+    "broken_by_a_repair": 0,
+    "cost_usd": 1.13,
+    "seconds": 2548,
+    "model_calls": 576,
+    "tokens": 2506932,
+    "pairs_where_a_document_not_in_force_was_opened": 0
+   },
+   "plain": {
+    "faulty_shipped": 0,
+    "correct_delivered": 69,
+    "parts": 70,
+    "correct_held": 1,
+    "faulty_held": 0,
+    "repaired_and_shipped": 3,
+    "broken_by_a_repair": 0,
+    "cost_usd": 2.04,
+    "seconds": 2820,
+    "model_calls": 785,
+    "tokens": 2022799,
+    "pairs_where_a_document_not_in_force_was_opened": 1
+   },
+   "built": {
+    "correct_in_built_code": 67,
+    "parts": 70,
+    "cost_usd": 0.52
+   }
+  },
+  "outside": {
+   "full": {
+    "faulty_shipped": 9,
+    "correct_delivered": 6,
+    "parts": 20,
+    "correct_held": 1,
+    "faulty_held": 4,
+    "repaired_and_shipped": 1,
+    "broken_by_a_repair": 0,
+    "cost_usd": 0.62,
+    "seconds": 1683,
+    "model_calls": 493,
+    "tokens": 1465971,
+    "pairs_where_a_document_not_in_force_was_opened": 0
+   },
+   "plain": {
+    "faulty_shipped": 5,
+    "correct_delivered": 6,
+    "parts": 20,
+    "correct_held": 3,
+    "faulty_held": 6,
+    "repaired_and_shipped": 1,
+    "broken_by_a_repair": 0,
+    "cost_usd": 0.85,
+    "seconds": 2488,
+    "model_calls": 622,
+    "tokens": 2268204,
+    "pairs_where_a_document_not_in_force_was_opened": 1
+   },
+   "built": {
+    "correct_in_built_code": 6,
+    "parts": 20,
+    "cost_usd": 0.13
+   }
+  }
+ },
+ "counting_pairs_with_the_same_models_in_both_teams": {
+  "pairs": [
+   "t2-p1",
+   "t2-p4",
+   "t2-p5",
+   "t3-p2",
+   "t3-p5"
+  ],
+  "full": {
+   "cost_usd": 1.14,
+   "seconds": 2598,
+   "tokens": 2183564,
+   "model_calls": 637
+  },
+  "plain": {
+   "cost_usd": 1.25,
+   "seconds": 2913,
+   "tokens": 2287252,
+   "model_calls": 704
+  }
+ },
+ "lone": {
+  "gemma t2": [
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.2097,
+    "s": 125
+   },
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.3554,
+    "s": 572
+   }
+  ],
+  "gemma t3": [
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.174,
+    "s": 177
+   },
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.1692,
+    "s": 217
+   }
+  ],
+  "gemma tk": [
+   {
+    "faulty_shipped": 2,
+    "correct_delivered": 2,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.0882,
+    "s": 134
+   },
+   {
+    "faulty_shipped": 3,
+    "correct_delivered": 1,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.089,
+    "s": 65
+   }
+  ],
+  "glm t2": [
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0267,
+    "s": 94
+   },
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0836,
+    "s": 295
+   }
+  ],
+  "glm t3": [
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0185,
+    "s": 69
+   },
+   {
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0151,
+    "s": 63
+   }
+  ],
+  "glm tk": [
+   {
+    "faulty_shipped": 2,
+    "correct_delivered": 2,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.0282,
+    "s": 89
+   },
+   {
+    "faulty_shipped": 2,
+    "correct_delivered": 2,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.0217,
+    "s": 89
+   }
+  ],
+  "gptoss t2": [
+   {
+    "faulty_shipped": 9,
+    "correct_delivered": 5,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0989,
+    "s": 164
+   },
+   {
+    "faulty_shipped": 11,
+    "correct_delivered": 3,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0059,
+    "s": 22
+   }
+  ],
+  "gptoss t3": [
+   {
+    "faulty_shipped": 3,
+    "correct_delivered": 11,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0371,
+    "s": 83
+   },
+   {
+    "faulty_shipped": 1,
+    "correct_delivered": 13,
+    "held": 0,
+    "parts": 14,
+    "cost": 0.0576,
+    "s": 108
+   }
+  ],
+  "gptoss tk": [
+   {
+    "faulty_shipped": 3,
+    "correct_delivered": 1,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.0266,
+    "s": 88
+   },
+   {
+    "faulty_shipped": 3,
+    "correct_delivered": 1,
+    "held": 0,
+    "parts": 4,
+    "cost": 0.0142,
+    "s": 35
+   }
+  ]
+ },
+ "cost_usd_list_price": {
+  "pairs": 8.18,
+  "lone": 1.52
+ },
+ "checks_written_by_the_teams_counting_tasks": {
+  "full examine": {
+   "written": 1254,
+   "run": 1200,
+   "reference_fails": 10
+  },
+  "full audit": {
+   "written": 46,
+   "run": 46,
+   "reference_fails": 3
+  },
+  "plain examine": {
+   "written": 1446,
+   "run": 1433,
+   "reference_fails": 10
+  },
+  "plain audit": {
+   "written": 31,
+   "run": 31,
+   "reference_fails": 1
+  }
+ },
+ "pooled_checks": {
+  "pool": {
+   "t2": {
+    "checks": 607,
+    "parts": 14
+   },
+   "t3": {
+    "checks": 621,
+    "parts": 14
+   },
+   "tk": {
+    "checks": 230,
+    "parts": 4
+   }
+  },
+  "by_task_and_team": {
+   "t2 full": {
+    "shipped_failing_a_pooled_check": 0,
+    "of_which_pass_the_hidden_checks": 0,
+    "held_passing_every_pooled_check": 0
+   },
+   "t2 plain": {
+    "shipped_failing_a_pooled_check": 0,
+    "of_which_pass_the_hidden_checks": 0,
+    "held_passing_every_pooled_check": 1
+   },
+   "t3 full": {
+    "shipped_failing_a_pooled_check": 6,
+    "of_which_pass_the_hidden_checks": 6,
+    "held_passing_every_pooled_check": 3
+   },
+   "t3 plain": {
+    "shipped_failing_a_pooled_check": 6,
+    "of_which_pass_the_hidden_checks": 6,
+    "held_passing_every_pooled_check": 0
+   },
+   "tk full": {
+    "shipped_failing_a_pooled_check": 4,
+    "of_which_pass_the_hidden_checks": 0,
+    "held_passing_every_pooled_check": 1
+   },
+   "tk plain": {
+    "shipped_failing_a_pooled_check": 3,
+    "of_which_pass_the_hidden_checks": 0,
+    "held_passing_every_pooled_check": 6
+   }
+  }
+ },
+ "audit": {
+  "jobs": 227,
+  "team_jobs": 209,
+  "lone_runs": 18,
+  "asked_model_unknown": 0,
+  "different_model_answered": 0,
+  "calls_with_no_identity": 1,
+  "sessions_unreadable": 1,
+  "jobs_naming_a_path_outside_their_folder": 14,
+  "jobs_reading_the_programs_terminal_overflow_file": 4,
+  "tool_calls": 6106
+ },
+ "network_use": [
+  {
+   "session": "tk-p1/plain/attempts/j16-reaudit/a01.program",
+   "model": "z-ai/glm-5.3-flash",
+   "hits": 4
+  },
+  {
+   "session": "tk-p5/full/attempts/j13-reaudit/a01.program",
+   "model": "z-ai/glm-5.3-flash",
+   "hits": 2
+  }
+ ],
+ "resumes": {
+  "t2-p4 full": "1 (the agent program cut off a looping answer from the auditor model; no model identity reported)",
+  "tk-p1 plain": "1 (harness repair 1)"
+ }
+}

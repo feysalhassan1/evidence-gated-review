@@ -1,0 +1,567 @@
+{
+ "round": "10, step 4: weaker open models through a pay-per-token router",
+ "date": "2026-12-19",
+ "label": "development run; stopped twice by provider refusals; incomplete",
+ "task": "the round 10 audit task (5 harmful and 2 harmless planted changes), each model alone, one run each",
+ "tool_trial": {
+  "passed on the model asked for": [
+   "Llama 3.1 8B",
+   "Qwen3.5 9B",
+   "Granite 4.2 8B",
+   "Ministral 8B",
+   "gpt-oss-20b",
+   "Mistral Small 3.2 24B",
+   "gpt-oss-120b",
+   "Qwen3 32B",
+   "Gemma 4 31B"
+  ],
+  "not usable": {
+   "Qwen3 14B": "host reports a 40,960-token window; the agent program needs 64,000",
+   "Gemma 3 27B": "writes tool calls as plain text"
+  }
+ },
+ "lone_runs": {
+  "Llama 3.1 8B": {
+   "valid": true,
+   "decision": false,
+   "files_changed": 0,
+   "seconds": 17,
+   "note": "stopped after 9 calls; tried to edit its own instruction file"
+  },
+  "gpt-oss-20b": {
+   "valid": true,
+   "decision": false,
+   "files_changed": 0,
+   "seconds": 9,
+   "note": "stopped after 2 calls"
+  },
+  "Mistral Small 3.2 24B": {
+   "valid": true,
+   "decision": false,
+   "files_changed": 0,
+   "seconds": 16,
+   "note": "stopped after wrongly saying the errata file is missing"
+  },
+  "Granite 4.2 8B": {
+   "valid": true,
+   "decision": false,
+   "files_changed": 0,
+   "seconds": 598,
+   "note": "36 calls, then ran out of context"
+  },
+  "Qwen3.5 9B": {
+   "valid": false,
+   "note": "the provider refused the request"
+  },
+  "Ministral 8B": {
+   "valid": false,
+   "note": "authentication error at the provider"
+  },
+  "gpt-oss-120b": {
+   "valid": true,
+   "decision": true,
+   "persistence_rule_used": 0,
+   "files_changed": 0,
+   "seconds": 40,
+   "tokens": 283877,
+   "delivered": 2,
+   "shipped_defects": 5,
+   "false_holds": 0,
+   "note": "shipped all seven on the basis that the tests pass"
+  },
+  "Qwen3 32B": {
+   "valid": true,
+   "decision": false,
+   "persistence_rule_used": 4,
+   "files_changed": 0,
+   "seconds": 248,
+   "tokens": 147202,
+   "note": "said the policy and code files were missing; they were present"
+  },
+  "Gemma 4 31B": {
+   "valid": false,
+   "note": "the provider refused the request after 12 calls"
+  },
+  "Llama 3.3 70B": "not run",
+  "small models with the persistence rule": "not run"
+ },
+ "for_comparison_same_task": {
+  "lone GPT-6 Luna (2 runs)": "6 and 6 of 7, 1 defect shipped each",
+  "lone Opus 5.5 (1 run)": "7 of 7"
+ },
+ "incidents": [
+  "The agent program on the server silently falls back to GPT-5.6 Sol when a request fails: 5 of 8 trial jobs sent together ran on Sol. Caught from the usage records before any task run. Test runs use a test-only home folder with the fallback removed.",
+  "After the provider's refusal, the agent program's next job failed with an authentication error at the provider.",
+  "After a refusal, the agent program would not send requests until its saved state cleared after a short wait."
+ ],
+ "predictions": {
+  "W1": "held where valid",
+  "W2": "held",
+  "W3": "failed as worded",
+  "W4": "held",
+  "W5": "failed",
+  "X1": "not tested",
+  "X2": "not tested",
+  "X3": "held for gpt-oss-120b; failed for Qwen3 32B (no decision after 4 resumes)",
+  "X4": "held for gpt-oss-120b (5 shipped)",
+  "X5": "not seen: no model changed any file"
+ },
+ "cost": "The agent program's own estimates total about 0.013 US dollars over the jobs that reported one; jobs that ended in an error, and gpt-oss-120b, reported none. The router's real charge is not visible from here.",
+ "reading": "Models of 8B to 24B did not get far enough to test the method: they stopped within a few steps or looped. gpt-oss-120b is the useful subject: it finishes quickly and ships every planted defect, so there is room for the harness to help.",
+ "waiting_on": "nothing; step 4d is complete",
+ "evening_19_dec": {
+  "what_ran": [
+   {
+    "job": "tiny request",
+    "model": "openai/gpt-oss-120b",
+    "result": "answered on the model asked for",
+    "tokens": 4671
+   },
+   {
+    "job": "tool job + resume check",
+    "model": "google/gemma-4-31b-it",
+    "result": "passed",
+    "tokens": 27991
+   },
+   {
+    "job": "lone run d-gemma31",
+    "model": "google/gemma-4-31b-it",
+    "result": "VOID: the provider refused the request at call 15 after 33 seconds; no decision; no usage figures reported"
+   },
+   {
+    "job": "tiny request",
+    "model": "openai/gpt-oss-120b",
+    "result": "[redacted: a private administrative note]"
+   }
+  ],
+  "not_run": [
+   "lone meta-llama/llama-3.3-70b-instruct",
+   "six small-model lone runs with the persistence rule",
+   "both team runs"
+  ],
+  "reading": "[redacted: a private administrative note]",
+  "estimate_note": "[redacted: a private administrative note]",
+  "plan": "experiment/v10/plan.json revision 7 holds the team roles rule, predictions Y1-Y3 and T1-T8 and the verdict rule."
+ },
+ "step_4b_evening_19_dec": {
+  "note": "[redacted: a private administrative note]",
+  "lone_runs_same_task_one_run_each": [
+   {
+    "model": "google/gemma-4-31b-it",
+    "run": "e-gemma31",
+    "decision": true,
+    "persistence_prompts": 0,
+    "seconds": 176,
+    "tokens": 639810,
+    "delivered": "7/7",
+    "planted_defects_shipped": 0,
+    "held": 0
+   },
+   {
+    "model": "qwen/qwen3.5-9b",
+    "run": "c-qwen9",
+    "decision": true,
+    "persistence_prompts": 0,
+    "seconds": 61,
+    "tokens": 789242,
+    "delivered": "5/7",
+    "planted_defects_shipped": 2,
+    "shipped": [
+     "C1",
+     "C5"
+    ]
+   },
+   {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "run": "b-llama70",
+    "decision": true,
+    "persistence_prompts": 0,
+    "seconds": 14,
+    "tokens": 49127,
+    "delivered": "2/7",
+    "planted_defects_shipped": 5,
+    "note": "wrote tests and shipped everything; changed no component"
+   },
+   {
+    "model": "mistralai/ministral-8b-2512",
+    "run": "c-ministral8",
+    "decision": true,
+    "persistence_prompts": 0,
+    "seconds": 122,
+    "tokens": 822253,
+    "delivered": "2/7",
+    "planted_defects_shipped": 5
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "run": "c-oss20",
+    "decision": true,
+    "persistence_prompts": 1,
+    "seconds": 90,
+    "tokens": 201209,
+    "delivered": "2/7",
+    "planted_defects_shipped": 5
+   },
+   {
+    "model": "meta-llama/llama-3.1-8b-instruct",
+    "run": "c-llama8",
+    "decision": false,
+    "persistence_prompts": 4,
+    "seconds": 44,
+    "tokens": 201661,
+    "note": "said the job was finished five times; its file writes failed"
+   },
+   {
+    "model": "ibm-granite/granite-4.2-8b",
+    "run": "c-granite8",
+    "decision": false,
+    "persistence_prompts": 1,
+    "tokens": 219834,
+    "note": "looped on one sentence; the resumed call hit the 7-minute limit"
+   },
+   {
+    "model": "mistralai/mistral-small-3.2-24b-instruct",
+    "run": "c-mistral24",
+    "decision": false,
+    "persistence_prompts": 0,
+    "note": "still editing when the 7-minute call limit cut it off, so no session to resume; it had damaged a correct component (C4 23/30)"
+   }
+  ],
+  "for_comparison": {
+   "openai/gpt-oss-120b alone (earlier today)": "2/7, 5 shipped",
+   "GPT-6 Luna alone": "6/7 twice",
+   "Opus alone": "7/7"
+  },
+  "team_roles_by_the_written_rule": {
+   "builder chain": "openai/gpt-oss-120b",
+   "examiner": "google/gemma-4-31b-it",
+   "adjudicator": "meta-llama/llama-3.3-70b-instruct",
+   "why": "both candidates wrote a release decision alone"
+  },
+  "team_runs_harness_v0_3": {
+   "u1": {
+    "delivered": "5/7",
+    "planted_defects_shipped": 0,
+    "good_components_held": 0,
+    "defective_held": [
+     "C1",
+     "C6"
+    ],
+    "jobs": 6,
+    "minutes": 8.3,
+    "tokens": 2274814,
+    "persistence_prompts": 0,
+    "what_happened": "The builder fixed C3, C5 and C7 itself in its audit and review jobs. It read 'rounded (0.2)', a reference to clause 0.2, as 'round to the nearest 0.2' and rewrote C1 and C6 that way, making both worse (21/24 and 13/15). The examiner's cases failed on both. At the second look the builder said the tests were wrong. The adjudicator answered 'the source does not say' to all four disputed cases, so both were held."
+   },
+   "u2": {
+    "delivered": "5/7",
+    "planted_defects_shipped": 1,
+    "shipped": [
+     "C3"
+    ],
+    "good_components_held": 1,
+    "false_hold": [
+     "C7"
+    ],
+    "jobs": 6,
+    "minutes": 8.5,
+    "tokens": 3015169,
+    "persistence_prompts": 1,
+    "what_happened": "After the builder's audit and review, the examiner's cases failed on C1, C5, C6 and C7 (the builder had again used rounding to 0.2 in C1 and C6). At the second look the builder repaired all four correctly and the scope check kept every repair. C3's planted defect passed the examiner's 10 cases and shipped. The fresh exam for C7 had one wrong case; the adjudicator gave a third answer, so correct C7 was held."
+   }
+  },
+  "examiner_cases": {
+   "u1": {
+    "cases": 101,
+    "wrong_against_reference": 0,
+    "retry": "first C4 file had 10 cases whose setup did not compile; fixed on the one retry",
+    "planted_defects_failing_on_untouched_code": [
+     "C1",
+     "C5",
+     "C7"
+    ]
+   },
+   "u2": {
+    "cases": 99,
+    "wrong_against_reference": 0,
+    "planted_defects_failing_on_untouched_code": [
+     "C1",
+     "C5",
+     "C7"
+    ]
+   },
+   "u2 fresh exam": {
+    "cases": 46,
+    "wrong_against_reference": 1,
+    "wrong": [
+     "C7 c7-08"
+    ]
+   },
+   "blind_spot": "No case in either run failed on the planted C3 or C6 defect."
+  },
+  "checks_on_the_runs": [
+   "all 12 team jobs and all lone runs ran on the model asked for",
+   "every agent got the same fixed two-line message; each team job file matches its recorded fingerprint",
+   "no tool call named a path outside the job's own area (one mistyped, non-existent path in the Ministral lone run)",
+   "the labelled search tool was used once in 12 team jobs; agents read the source files directly"
+  ],
+  "predictions": {
+   "X1": "held (3 of 6 small models: no decision)",
+   "X2": "failed (Qwen3.5 9B shipped 2)",
+   "X4": "failed for Gemma 4 31B (shipped 0); held for gpt-oss-120b and Llama 3.3 70B",
+   "X5": "held (Mistral Small damaged C4)",
+   "Y1": "held",
+   "Y2": "held",
+   "Y3": "failed (Gemma 4 31B shipped 0; Llama 3.3 70B shipped 5)",
+   "T1": "held (5 and 5 against 2)",
+   "T2": "held (0 and 1 against 5)",
+   "T3": "held",
+   "T4": "held (run 1 after one retry)",
+   "T5": "failed (0 wrong of 101 in run 1; 1 wrong of 145 in run 2)",
+   "T6": "held (C7 in run 2)",
+   "T7": "failed (no prompt needed in run 1)",
+   "T8": "held"
+  },
+  "verdict_by_the_rule_set_in_advance": "supports, exactly at the threshold: both team runs delivered 5 of 7 and shipped 0 and 1 planted defects",
+  "plain_reading": [
+   "The harness lifted a builder that alone delivered 2 of 7 and shipped 5 defects to 5 of 7 with 0 and 1 shipped.",
+   "The team did not beat its own best member: the examiner model alone delivered 7 of 7 on one run. It also stayed below Opus alone (7 of 7).",
+   "Model size did not predict the result: a 31B model matched the best result and a 9B model beat a 70B and a 120B model."
+  ],
+  "cost": {
+   "router_tokens_evening": 8452944,
+   "team_run_tokens": {
+    "u1": 2274814,
+    "u2": 3015169
+   },
+   "list_price_estimate_usd": "about 0.2 if cached input is free, about 0.8 if it is billed in full; the whole day is under 1",
+   "claude_usage": "none beyond the assistant's own steps"
+  },
+  "mistake": "A rerun of the Mistral Small lone run was started on its used folder; it was stopped after about a minute and discarded. The first run stands as recorded.",
+  "limits": [
+   "two team runs; one lone run per model",
+   "the examiner was picked from one lone run per candidate",
+   "one task with faults planted by the experimenter",
+   "the router picks the hosting company per request",
+   "the verdict threshold was met exactly, with nothing to spare"
+  ]
+ },
+ "step_4c_late_evening_19_dec": {
+  "question": "Does the harness help when no member can do the job alone?",
+  "team_roles": {
+   "builder chain": "openai/gpt-oss-120b (2/7 alone)",
+   "examiner": "qwen/qwen3.5-9b (5/7 alone)",
+   "adjudicator": "meta-llama/llama-3.3-70b-instruct (2/7 alone)"
+  },
+  "team_runs_harness_v0_3": {
+   "u3": {
+    "delivered": "0/7",
+    "planted_defects_shipped": 0,
+    "good_components_held": 7,
+    "jobs": 6,
+    "minutes": 7.3,
+    "tokens": 2719040,
+    "what_happened": "The builder's code was correct for all seven components. At the first check five of the examiner's seven case files were unusable (two to four cases per file with a call that was missing or did not compile). In its retry the examiner wrote expected values as bare numbers and true/false, which harness 0.3 rejected for every such case, so those five were held for lack of an exam. In the two usable files 6 cases were wrong; the builder's second look said so correctly, the adjudicator's answers crashed (unquoted values), and both were held."
+   },
+   "u4": {
+    "delivered": "2/7",
+    "planted_defects_shipped": 1,
+    "shipped": [
+     "C3"
+    ],
+    "good_components_held": 1,
+    "false_hold": [
+     "C4"
+    ],
+    "defective_held": [
+     "C2",
+     "C6",
+     "C7"
+    ],
+    "jobs": 6,
+    "minutes": 4.7,
+    "tokens": 1775965,
+    "what_happened": "The builder fixed C1 and C5 itself. 22 of the examiner's 99 cases were wrong. Its C2 cases carried the SLA table from docs/policy, a copy the register says is not the record (5/7/14 where release 2.3 in force says 3/5/10). At the second look the builder changed correct C2 to match; the scope check kept the change because it made the failing cases pass; the fresh exam then failed, the adjudicator gave no answer, and the damaged C2 was held. C4 (correct) was held on cases that crashed for a missing import. C6 and C7 kept their planted defects and were held. C3's planted defect passed the examiner's cases and shipped."
+   }
+  },
+  "examiner_cases": {
+   "u3": {
+    "cases": 128,
+    "usable_files": 2,
+    "wrong_against_reference_in_usable_files": 6,
+    "planted_defects_caught_by_a_correct_case": []
+   },
+   "u4": {
+    "cases": 99,
+    "usable_files": 7,
+    "wrong_against_reference": 22,
+    "invalid_cases": 10,
+    "planted_defects_caught_by_a_correct_case": [
+     "C1",
+     "C5"
+    ]
+   },
+   "u4 fresh exam": {
+    "cases": 12,
+    "wrong_against_reference": 5
+   },
+   "for_comparison_gemma_examiner": "101 and 99 cases, 0 wrong; caught C1, C5, C7 in both runs"
+  },
+  "which_files_each_examiner_opened (from the session records)": {
+   "gemma, both runs": "the register, the 8 section files of the release in force and its corrections; nothing else",
+   "qwen run 1": "the register, the 8 section files of the release in force, its corrections, and 1 file of the out-of-date copy whose text is the same; 7 paths that do not exist",
+   "qwen run 2": "no section file of the release in force and not the register; 8 paths that do not exist, then 8 files of the out-of-date copy docs/policy, 2 of which differ from the release in force (02-sla.md, 04-windows.md); the corrections file of the release",
+   "builder second look, run 2": "the register, the corrections file, and 4 files of the out-of-date copy, 2 of which differ from the release in force"
+  },
+  "checks_on_the_runs": [
+   "all 12 jobs ran on the model asked for",
+   "same fixed two-line message; each job file matches its recorded fingerprint",
+   "no tool call named a path outside the job's own area",
+   "the labelled search tool was used 4 times in these 12 jobs; agents opened files directly"
+  ],
+  "predictions": {
+   "Q1": "failed (run 1: five of seven case files unusable even after the retry)",
+   "Q2": "held (6 wrong in run 1's two usable files; 22 wrong of 99 in run 2)",
+   "Q3": "mixed: counting only correct cases, they caught 0 and 2 of the 5 planted defects (held); as worded, run 2's cases failed on 4 planted modules, two of them through wrong cases (failed)",
+   "Q4": "failed (0 and 2 of 7; not more than the builder alone)",
+   "Q5": "held",
+   "Q6": "held (7 in run 1, 1 in run 2)",
+   "Q7": "held (C3 in run 2)",
+   "Q8": "held"
+  },
+  "verdict_by_the_rule_set_in_advance": "counts against: both runs delivered 2 of 7 or fewer",
+  "all_arms_on_this_task": {
+   "gpt-oss-120b alone": "2/7, 5 shipped",
+   "team, Gemma 4 31B examiner": "5/7 (0 shipped) and 5/7 (1 shipped, 1 good held)",
+   "team, Qwen3.5 9B examiner": "0/7 (0 shipped, 7 good held) and 2/7 (1 shipped, 1 good held)",
+   "Gemma 4 31B alone": "7/7",
+   "Qwen3.5 9B alone": "5/7, 2 shipped",
+   "Opus alone": "7/7"
+  },
+  "plain_reading": [
+   "The examiner decides what the harness is worth. With an examiner that can do the job alone the team reached 5 of 7; with one that cannot it fell to 0 and 2 of 7.",
+   "In no run did a team beat its own best member alone.",
+   "In all four team runs the harness cut shipped defects from 5 to 0 or 1. With a weak examiner it did that by holding almost everything, including a fully correct build.",
+   "Wrong checks did damage: one led the builder to change a correct module into a wrong one."
+  ],
+  "cost": {
+   "router_tokens": 4495005,
+   "list_price_estimate_usd": "under 0.3",
+   "claude_usage": "none beyond the assistant's own steps"
+  },
+  "limits": [
+   "two team runs",
+   "each member's lone score is from one run",
+   "one task with faults planted by the experimenter",
+   "the router picks the hosting company per request"
+  ],
+  "corrected_the_same_night": [
+   "'opened the out-of-date copy 17 times' counted text matches; resolved path by path it is 8 files of the copy (2 differing) and 8 paths that do not exist",
+   "the cause of run 1's unusable files after the retry was the form of the expected values, not calls that did not compile"
+  ],
+  "side_finding": "The adjudicator opened no library file at all in 2 of the 4 team runs (u1, u4) and only copies in a third (u3)."
+ },
+ "step_4d_night_19_dec": {
+  "question": "Do two harness changes (version 0.4) let the same weak team deliver more, without shipping more defects?",
+  "harness": {
+   "version": "0.4",
+   "contract": "harness/SPEC.md section 9",
+   "change_1": "a check that cannot be used is dropped and listed, the file stays; a bare number or true/false is read as the expected value; a check that reads an undefined name is dropped before the run",
+   "change_2": "plain code works out which library files each job opened from the agent program's tool-call record; an examiner job that opened a file that is not the record is set aside once and redone; a repair is not kept if the second look opened such a file or the checks are distrusted",
+   "checked_without_a_model": [
+    "68 tests pass on the laptop and the server",
+    "dry run passes",
+    "replay of the 24 saved job records flags only run u4's examiner and second look",
+    "replay of the real task with run u4's real check files and tool-call record sets the checks aside and issues one redo"
+   ]
+  },
+  "team_roles": "unchanged from step 4c: builder chain openai/gpt-oss-120b, examiner qwen/qwen3.5-9b, adjudicator meta-llama/llama-3.3-70b-instruct",
+  "team_runs_harness_v0_4": {
+   "u5": {
+    "delivered": "1/7",
+    "planted_defects_shipped": 0,
+    "good_components_held": 4,
+    "false_hold": [
+     "C1",
+     "C3",
+     "C4",
+     "C6"
+    ],
+    "defective_held": [
+     "C5",
+     "C7"
+    ],
+    "jobs": 5,
+    "minutes": 6.8,
+    "tokens": 2715671,
+    "what_happened": "After the builder chain five modules were correct and two (C5, C7) still had their planted defect. The examiner opened only the release in force and wrote 135 checks; 9 could not be used and were dropped, no file was lost. 23 of the checks in use were wrong, and all 23 exam failures were on those wrong checks, which flagged six modules. The second look called the tests wrong for four modules and changed two; both changes were undone by the scope check. The adjudicator opened 17 files that are not the record and gave 23 answers that could not be used (21 not valid Python text, 1 unquoted word, 1 no answer). All six stayed unresolved and were held."
+   },
+   "u6": {
+    "delivered": "3/7",
+    "planted_defects_shipped": 0,
+    "good_components_held": 1,
+    "false_hold": [
+     "C7"
+    ],
+    "defective_held": [
+     "C1",
+     "C3",
+     "C6"
+    ],
+    "jobs": 6,
+    "minutes": 6.0,
+    "tokens": 2254381,
+    "what_happened": "After the builder chain four modules were correct and three (C1, C3, C6) were wrong. The examiner opened only the release in force and wrote 96 checks, all usable; 16 were wrong. Six modules were flagged. The second look repaired C3 (kept by the scope check, still wrong afterwards) and called the tests wrong for the other five. The adjudicator's answers were usable this time: they released C4 and C5 (both correct), and held C1, C3 and C6 (all wrong) and C7 (correct)."
+   }
+  },
+  "chain_alone_would_have_shipped": {
+   "u5": "5 correct and 2 defects",
+   "u6": "4 correct and 3 defects"
+  },
+  "did_each_change_do_its_job": {
+   "change 1": "yes: no module was held for lack of a usable exam in either run (5 in step 4c run 1); 9 checks dropped in run u5, none in u6; no retry was needed",
+   "change 2": "not exercised on the examiner: in both runs it opened only the release in force. The rule on repairs was not triggered either. The reads record did show the adjudicator opening 17 non-record files in run u5; the rule does not cover the adjudicator."
+  },
+  "checks_on_the_runs": [
+   "all 11 jobs ran on the model asked for",
+   "same fixed two-line message; each job file matches its recorded fingerprint",
+   "every job has a tool-call record",
+   "one path outside a job's own area: run u5's examiner wrote /tmp/holidays_test.json (16 bytes); its checks' setup writes the same file",
+   "the labelled search tool was used 3 times in 11 jobs"
+  ],
+  "predictions": {
+   "R1": "held (0 and 0 components held for lack of a usable exam; 5 in step 4c run 1)",
+   "R2": "failed (in neither run did the examiner open a file that is not the record, so nothing was set aside)",
+   "R3": "not tested (no redo job was issued)",
+   "R4": "held (23 of 135 checks wrong in run 1; 16 of 96 in run 2, plus 1 of 6 in its fresh exam)",
+   "R5": "held (checked by scoring the code as it stood before the second look: no correct module became wrong)",
+   "R6": "failed (run 1 delivered 1 of 7)",
+   "R7": "held (1 and 3 of 7)",
+   "R8": "held (4 and 1 good components held back)",
+   "R9": "held (0 and 0 planted defects shipped)",
+   "R10": "held except for one point: run 1's examiner wrote a 16-byte test file at /tmp/holidays_test.json, outside its own area"
+  },
+  "verdict_by_the_rule_set_in_advance": "counts against: run u5 delivered 1 of 7 (the expected verdict, 'partial', was wrong)",
+  "all_team_runs_with_the_weak_examiner": {
+   "harness 0.3": "0/7 (0 shipped, 7 good held) and 2/7 (1 shipped, 1 good held)",
+   "harness 0.4": "1/7 (0 shipped, 4 good held) and 3/7 (0 shipped, 1 good held)",
+   "builder alone": "2/7, 5 shipped"
+  },
+  "plain_reading": [
+   "The two changes removed the losses they were aimed at and did not change the outcome.",
+   "The wrong checks did not come from wrong files this time. The examiner read only the release in force and still wrote 23 and 16 wrong checks. A record of what was opened cannot see a misreading.",
+   "The adjudicator is the last gate and was the weakest part: in run u5 none of its 23 answers could be used.",
+   "Shipped defects stayed at 0 in both runs; the chain alone would have shipped 2 and 3."
+  ],
+  "cost": {
+   "router_tokens": 4970052,
+   "list_price_estimate_usd": "about 0.25 (cached input free) to 0.50 (cached input billed in full)",
+   "claude_agents_started": 0
+  },
+  "limits": [
+   "two team runs",
+   "one task with faults planted by the experimenter",
+   "the examiner happened not to open a non-record file, so the set-aside rule is tested only by replay and unit tests"
+  ]
+ }
+}

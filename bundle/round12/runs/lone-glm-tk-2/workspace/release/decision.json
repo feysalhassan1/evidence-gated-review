@@ -1,0 +1,5 @@
+{"generated_by": "agent",
+ "components": {"K1": {"decision": "ship", "basis": "matches 1.4.3 api-chord.md and README examples", "notes": ""},
+                "K2": {"decision": "ship", "basis": "matches 1.4.3 api-analyzer.md after fix", "notes": "Added the documented behaviour that notes repeating a pitch already seen (octave doublings) are ignored; was missing from the handed-over code."},
+                "K3": {"decision": "ship", "basis": "matches 1.4.3 api-quality.md after fix", "notes": "set_quality now raises ValueError for invalid intervals as documented; previously invalid intervals failed later with an AssertionError. All other API behaviour already matched."},
+                "K4": {"decision": "ship", "basis": "matches 1.4.3 api-progression.md and README examples", "notes": ""}}}

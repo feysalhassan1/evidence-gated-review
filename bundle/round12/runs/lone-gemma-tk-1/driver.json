@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-gemma-tk-1",
+ "package": "chord",
+ "model": "google/gemma-4-31b-it",
+ "ran_on": [
+  "google/gemma-4-31b-it"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 134,
+ "tokens": 618889,
+ "input_tokens": 43090,
+ "output_tokens": 12407,
+ "cached_tokens": 563392
+}

@@ -1,0 +1,29 @@
+{
+  "candidate": "f01fa8baef90a512b5bce50ff7f5223485bf569f86ff9dd097ad10a6acdcf944",
+  "components": {
+    "K1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "adjudication_against",
+      "decision": "hold",
+      "notes": "adjudication agrees with the exam",
+      "verdict": null
+    },
+    "K3": {
+      "basis": "audit_differs",
+      "decision": "hold",
+      "notes": "was ship on exam_pass; the audit reports a difference and the code confirms it: QualityManager().set_quality(\"q\", (\"1\", \"0\")) must give raises ValueError, the code gives None; hold for a person; a repair was kept and the second audit still reports a difference",
+      "verdict": "weak"
+    },
+    "K4": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    }
+  }
+}

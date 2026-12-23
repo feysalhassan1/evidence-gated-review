@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this evidence or the scoring kit, please cite this repository."
+title: "Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions: evidence and replay"
+type: dataset
+authors:
+  - family-names: "Hassan"
+    given-names: "Feysal"
+    email: "feysal998@googlemail.com"
+date-released: "2026-12-23"
+repository-code: "https://github.com/feysalhassan1/evidence-gated-review"
+url: "https://github.com/feysalhassan1/evidence-gated-review"
+license:
+  - CC-BY-4.0
+  - MIT

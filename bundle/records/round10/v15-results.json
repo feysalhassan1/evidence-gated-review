@@ -1,0 +1,156 @@
+{
+ "step": "7: repair of what the audit confirms (harness 0.7)",
+ "date": "2026-12-20",
+ "question": "When the audit confirms a difference, can the builder repair it from the counter-example and can the repaired code then earn its two independent agreeing chains?",
+ "harness": {
+  "version": "0.7",
+  "contract": "harness/SPEC.md section 12",
+  "tests": "139 pass (13 new in harness/tests/test_audit_repair.py); dry run passes; 68 pass on the server (answer-bearing test files not copied)"
+ },
+ "team": {
+  "builders and repairer": "openai/gpt-oss-120b (ungraded as a builder: weak)",
+  "examiner and adjudicator": "google/gemma-4-31b-it (reliable)",
+  "auditor and second auditor": "deepseek/deepseek-v4.1-flash-1214 (reliable)",
+  "roles_file": "experiment/v14/roles-v14.json",
+  "registry": "experiment/v14/registry.json"
+ },
+ "baseline_lone_deepseek": {
+  "run": "runs/v15/g-deepseek",
+  "delivered": "7/7",
+  "shipped_defects": 0,
+  "seconds": 85,
+  "api_calls": 15,
+  "tokens": 327947,
+  "estimated_cost_usd": 0.0134,
+  "wider_yardstick": "passes every valid check (349 kept)",
+  "session_audit": "model asked for, fixed first message, one user message, 33 tool calls, no path outside its own folders"
+ },
+ "team_runs": {
+  "u12": {
+   "by_hidden_checks": {
+    "delivered": "6/7",
+    "shipped_defects": 0,
+    "correct_held": 1,
+    "good_catches": 0
+   },
+   "by_both_yardsticks": {
+    "delivered": 6,
+    "shipped_defects": 0,
+    "correct_held": 0,
+    "defective_held": 1
+   },
+   "tokens": 3808513,
+   "jobs": 9,
+   "account": [
+    "first exam 97 checks, 1 wrong; flagged C1, C6, C7; second look changed all three; fresh exam 37 checks, 0 wrong, all pass: all seven stood to ship",
+    "first audit of all seven: confirmed differences on C1 (severity_band(8.95) must be 'critical', code gave 'high'), C3 (72.25 rounded down) and C6 (72.25 rounded down; a text score accepted). Only C3 fails a hidden check; C1 and C6 fail the wider yardstick. Without the audit three defective components would have shipped",
+    "repair job: all three changed and kept by plain code (every reported call now right, no exam case broken, no other file changed)",
+    "second audit of all seven, new area and session: C1 to C5 and C7 conform; C6 differs: the repair made rollup do exact arithmetic on the binary value of each float, so 24.35 rounds to 24.3 (must be 24.4), and an infinite score raises OverflowError (must be ValueError). 4 cases, all right on the reference, all fail on the released code. The 153 hidden checks do not cover this, so they score C6 correct",
+    "decision: six ship as good (two supporting chains each); C6 held with basis audit_differs and the counter-example"
+   ]
+  },
+  "u13": {
+   "by_hidden_checks": {
+    "delivered": "4/7",
+    "shipped_defects": 0,
+    "correct_held": 0,
+    "good_catches": 3
+   },
+   "by_both_yardsticks": {
+    "delivered": 4,
+    "shipped_defects": 0,
+    "correct_held": 0,
+    "defective_held": 3
+   },
+   "tokens": 2419396,
+   "jobs": 8,
+   "account": [
+    "first exam 106 checks, 5 wrong; flagged C1, C3, C5, C6, C7",
+    "second look: called four flags test_wrong (two of those components were defective) and changed C7; plain code put the C7 change back (it broke a passing check). No repair kept",
+    "adjudicator: for the code on C3 and C5 (the failing checks there were wrong), against the code on C1, C6, C7 (defective). All five calls right",
+    "first audit of C2 to C5: C3 differs (31.25 rounded down), confirmed; C3 had been cleared by adjudication",
+    "repair job: C3 changed and kept; second audit: C2 to C5 conform; C3 ships as good, correct by both yardsticks",
+    "C1, C6, C7 held by adjudication against the code. The audit never reads a held component, so this step could not repair them"
+   ]
+  }
+ },
+ "repair_step_totals": {
+  "sent_to_repair": 4,
+  "kept_by_plain_code": 4,
+  "shipped_correct": 3,
+  "held_by_second_audit": 1,
+  "shipped_defective": 0,
+  "delivered_without_the_step": {
+   "u12": 4,
+   "u13": 3
+  },
+  "delivered_with_the_step": {
+   "u12": 6,
+   "u13": 4
+  }
+ },
+ "audit_totals": {
+  "first audits": "11 components read; 4 confirmed differences, all real against the reference; 7 conform, all correct",
+  "second audits": "11 components read; 1 confirmed difference, real; 10 conform, all correct by both yardsticks",
+  "one disputed case": "first audit of u12 C6, case a-02: a text score '50' must raise ValueError. The reference accepts it. Policy 6.1 says a score is a number and 0.4 says invalid input raises ValueError, so the auditor's reading is defensible and the reference is lax on this point"
+ },
+ "wider_yardstick": {
+  "script": "experiment/v15/extended_checks.py",
+  "what": "every check any examiner or auditor wrote for this task in steps 5 to 7 (93 files), kept only if the reference passes it: 349 checks",
+  "file": "runs/v15/extended-checks.json",
+  "rechecked_earlier_claims": "u10 released, Gemma alone and DeepSeek alone pass every valid check; in u11 only the three held components fail. Earlier delivery counts stand",
+  "note": "8 of the 73 kept C7 checks cannot be run on any code (65 of 73 is a full pass); the starter code passes all 50 C6 checks although its C6 carries a planted defect, so the two yardsticks are complementary and neither is complete"
+ },
+ "job_audit": {
+  "file": "runs/v15/logs-team/audit-team-6.json",
+  "result": "17 team jobs, all on the model asked for, fixed first message, one user message each (no nudge needed), job file matches, no path outside a job's own area"
+ },
+ "predictions": {
+  "B1": "held (7 of 7, 0 shipped)",
+  "R1": "held (0 and 0)",
+  "R2": "held (1 by the hidden checks; 0 by both yardsticks)",
+  "R3": "failed (6 and 4; I predicted at least 5 each)",
+  "R4": "held (3 of 4)",
+  "R5": "failed as written: the second audit confirmed a difference on u12 C6, which the hidden checks score correct. The difference is real against the reference",
+  "R6": "held",
+  "R7": "held",
+  "R8": "failed (1 wrong check in u12, 5 in u13; I predicted at most 3 each)",
+  "tally": "6 held, 3 failed"
+ },
+ "verdict": {
+  "by_the_rule": "partial (no planted defect shipped, a repaired component shipped correct, but u13 delivered 4 of 7 and the rule asked for 5)",
+  "expected": "supports, narrowly",
+  "why_missed": "three components in u13 were held by adjudication, which the audit and its repair never touch, and the builder's second look fixed none of them"
+ },
+ "tail_run": "not run: the two team runs gave the repair step four components, and the rule asked for it only below two",
+ "comparison_same_task": {
+  "builder alone": "2/7, 5 shipped",
+  "team, one graded checker (0.5)": "4 and 5 of 7, 2 and 1 shipped",
+  "team, two checkers (0.6)": "7 and 4 of 7, 0 shipped",
+  "team, two checkers and repair (0.7)": "6 and 4 of 7, 0 shipped",
+  "Gemma 4 31B alone": "7/7, 0 shipped",
+  "DeepSeek v4.1 Flash alone": "7/7, 0 shipped"
+ },
+ "limits": [
+  "two team runs, one lone run, one task, defects I planted",
+  "the harness has been tuned on this same task for four steps; nothing here is a held-out test",
+  "two single models each solve the task alone, so the team cannot beat its best member here",
+  "the hidden checks miss some defects; the wider yardstick is built from checks written during the runs it judges, kept only when the reference passes them",
+  "the reference is lax on at least one point (a text score)",
+  "'different family' means a different maker name"
+ ],
+ "cost": {
+  "tokens": {
+   "u12": 3808513,
+   "u13": 2419396,
+   "lone": 327947,
+   "test request": 2758
+  },
+  "estimate_usd": "roughly 0.25 to 0.45 by listed prices (the agent program reports no price for the builder model)",
+  "claude_agents_started": 0
+ },
+ "details": {
+  "check_work": "runs/v15/check-work.json",
+  "extended": "runs/v15/extended-checks.json"
+ }
+}

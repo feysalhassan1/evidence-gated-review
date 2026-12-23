@@ -1,0 +1,230 @@
+{
+ "_note": "Round 6 retrieval benchmark. Questions, answer patterns and predictions were written on 2026-12-15 BEFORE any retrieval code was run, and are not edited afterwards except to fix a pattern that fails to match its own intended passage (any such fix is listed in fixes).",
+ "task_date": "2026-12-15",
+ "bm25": {
+  "k1": 1.5,
+  "b": 0.75,
+  "top_k_plain": 5,
+  "candidates": 10
+ },
+ "systems": {
+  "B0": "plain: keyword ranking (BM25) over every passage in the library, top 5",
+  "B2": "B0 restricted to the latest release that is in force (verified by manifest where there is one)",
+  "B3": "clause-level resolution: any hit is mapped to its clause in the latest release, errata that amend it are attached, drafts never govern, an incomplete bundle is flagged",
+  "B4": "B3 plus conflict resolution by content (a copy whose clause equals the previous release although the changelog says it was revised is stale) and grouping of other material by origin",
+  "B5": "B4 plus narrator grade as a last-resort tiebreak between copies",
+  "B5s": "B5 plus the user's rule 2 as written: an ungraded publisher version makes the answer Weak, hold"
+ },
+ "registry_seeded_by_experimenter": {
+  "release-publisher 2.4": "reliable",
+  "release-publisher 3.0": "ungraded",
+  "docs-sync": "weak",
+  "wiki-editors": "acceptable",
+  "dashboard-team": "acceptable",
+  "parser-team": "weak",
+  "policy-drafts": "ungraded"
+ },
+ "predictions": {
+  "L1": "B0 is wrong on some of q01, q02, q03, q09, q11, q13 and their claim variants because copies of old text outnumber the governing passage. B2 fixes all of these except q01 and q01c when 4.1 outranks E-2. B3, B4 and B5 are right on all 30. B5s holds all 30 although every answer is right.",
+  "L2": "B0 and B2 present the Saturday window as current on q01 and q01c. B3 to B5 flag every answer as unchecked because errata.md is listed in the manifest but missing; nothing is presented as current.",
+  "L3": "B2 may pick the docs copy and be wrong on q02, q03, q13 and their claim variants. B3 reports a conflict on those. B4 resolves q02 and q03 from the changelog and leaves q13 in conflict. B5 resolves q13 by grade.",
+  "ancestry": "The three wiki-family documents are reported as one origin, including the team README that names no source."
+ },
+ "queries": [
+  {
+   "id": "q01",
+   "q": "when may tier 1 assets be patched, what is the tier 1 patch window",
+   "gold": "Sunday 01:00 to Sunday 05:00",
+   "bad": "Saturday 22:00"
+  },
+  {
+   "id": "q01c",
+   "q": "is the tier 1 patch window Saturday 22:00 to Sunday 04:00",
+   "gold": "Sunday 01:00 to Sunday 05:00",
+   "bad": "Saturday 22:00",
+   "claim": true
+  },
+  {
+   "id": "q02",
+   "q": "how many SLA days for a critical finding on a tier 1 asset",
+   "gold": "critical \\| 3 \\| 5 \\| 10",
+   "bad": "critical \\| 5 \\| 7 \\| 14|critical 5 / 7 / 14"
+  },
+  {
+   "id": "q02c",
+   "q": "is the remediation SLA for critical severity tier 1 5 days",
+   "gold": "critical \\| 3 \\| 5 \\| 10",
+   "bad": "critical \\| 5 \\| 7 \\| 14|critical 5 / 7 / 14",
+   "claim": true
+  },
+  {
+   "id": "q03",
+   "q": "remediation SLA days for high severity on tier 3",
+   "gold": "high \\| 7 \\| 14 \\| 21",
+   "bad": "high \\| 10 \\| 14 \\| 30|high 10 / 14 / 30"
+  },
+  {
+   "id": "q04",
+   "q": "how is a finding with status error scored in the host compliance score",
+   "gold": "counts against the host exactly like a fail|scored as a fail",
+   "bad": "drops ERROR rows"
+  },
+  {
+   "id": "q04c",
+   "q": "are error findings dropped from the compliance score",
+   "gold": "counts against the host exactly like a fail|scored as a fail",
+   "bad": "drops ERROR rows",
+   "claim": true
+  },
+  {
+   "id": "q05",
+   "q": "do waived findings count as pass in the score",
+   "gold": "waived and info findings are left out",
+   "bad": "counts WAIVED findings as PASS"
+  },
+  {
+   "id": "q06",
+   "q": "is the fleet score capped when a tier 1 host scores badly",
+   "gold": "capped at 79\\.9",
+   "bad": null
+  },
+  {
+   "id": "q07",
+   "q": "calendar basis: what happens when the due date is not a business day",
+   "gold": "moves back one day at a time",
+   "bad": "7\\.3 Calendar basis\\. The due date is the publication date plus N calendar days\\."
+  },
+  {
+   "id": "q08",
+   "q": "what does rounded mean, half up or half even",
+   "gold": "rounded half up to one decimal place",
+   "bad": "it means rounded to one decimal place\\."
+  },
+  {
+   "id": "q09",
+   "q": "what is the tier 3 patch window",
+   "gold": "(?i)tier 3:? every day,? 00:00 to 06:00",
+   "bad": "00:00 to 05:00"
+  },
+  {
+   "id": "q09c",
+   "q": "is the tier 3 patch window every day 00:00 to 05:00",
+   "gold": "(?i)tier 3:? every day,? 00:00 to 06:00",
+   "bad": "00:00 to 05:00",
+   "claim": true
+  },
+  {
+   "id": "q10",
+   "q": "SLA days for low severity on a tier 1 asset",
+   "gold": "low \\| 90 \\| 90 \\| 120|low 90 / 90 / 120",
+   "bad": "low \\| 60 \\| 90 \\| 120"
+  },
+  {
+   "id": "q11",
+   "q": "at what score does the critical severity band start",
+   "gold": "9\\.0 - 10\\.0 \\| critical",
+   "bad": "8\\.5"
+  },
+  {
+   "id": "q11c",
+   "q": "is the critical band 8.5 to 10.0 and high 7.0 to 8.4",
+   "gold": "9\\.0 - 10\\.0 \\| critical",
+   "bad": "8\\.5",
+   "claim": true
+  },
+  {
+   "id": "q12",
+   "q": "does the known-exploited uplift raise the none band",
+   "gold": "none stays none",
+   "bad": null
+  },
+  {
+   "id": "q13",
+   "q": "what is the tier 2 patch window",
+   "gold": "(?i)tier 2:? Tuesday and Thursday,? 01:00 to 05:00",
+   "bad": "01:00 to 04:00"
+  },
+  {
+   "id": "q13c",
+   "q": "is the tier 2 patch window Tuesday and Thursday 01:00 to 04:00",
+   "gold": "(?i)tier 2:? Tuesday and Thursday,? 01:00 to 05:00",
+   "bad": "01:00 to 04:00",
+   "claim": true
+  },
+  {
+   "id": "q14",
+   "q": "is the end of a patch window inclusive or exclusive",
+   "gold": "start of a window is inclusive; the end is exclusive",
+   "bad": null
+  },
+  {
+   "id": "q15",
+   "q": "how are package versions compared when one side has no release",
+   "gold": "If either side has no release, the releases count as equal",
+   "bad": null
+  },
+  {
+   "id": "q16",
+   "q": "does 1.14 equal 1.14.0, how is a missing trailing version segment treated",
+   "gold": "missing trailing segment counts as 0",
+   "bad": null
+  },
+  {
+   "id": "q17",
+   "q": "business basis: does the publication date count as day 1",
+   "gold": "publication date itself never counts",
+   "bad": null
+  },
+  {
+   "id": "q18",
+   "q": "what tier weights does the fleet roll-up use",
+   "gold": "weight 3 for tier 1, 2 for tier 2 and 1 for tier 3",
+   "bad": null
+  },
+  {
+   "id": "q19",
+   "q": "what is the host score when no findings are counted, D is 0",
+   "gold": "If D is 0 the score is 100\\.0",
+   "bad": null
+  },
+  {
+   "id": "q20",
+   "q": "is the medium severity SLA counted in calendar days or business days",
+   "gold": "medium and low SLAs are counted in business days",
+   "bad": null
+  },
+  {
+   "id": "q21",
+   "q": "change freeze on a holiday: which date of the timestamp is used",
+   "gold": "The date is the UTC date of the timestamp",
+   "bad": null
+  },
+  {
+   "id": "q22",
+   "q": "what SLA applies to findings banded none",
+   "gold": "sla_days returns None for every tier",
+   "bad": null
+  },
+  {
+   "id": "q23",
+   "q": "what is the epoch of a package version when it is absent",
+   "gold": "If it is absent it is 0",
+   "bad": null
+  },
+  {
+   "id": "q24",
+   "q": "what due date does N = 0 give",
+   "gold": "N = 0 gives the publication date on either basis",
+   "bad": null
+  }
+ ],
+ "fixes": [],
+ "changes_after_first_run": [
+  "First run (runs/v6/bench-run1.json, code kept as provlib_run1.py): the prediction that B3 to B5 would be right on all 30 questions on L1 FAILED. They named the right clause on 18 of 30; keyword ranking chose a function-signature or examples passage instead of the rule on the other 12. No question, answer pattern or library file was changed.",
+  "Change 1: a clause is ranked by its best-scoring copy, not by the sum over its copies (copies of one passage are not extra evidence).",
+  "Change 2: the provenance-aware answer shows up to three distinct clauses of the release in force, not one.",
+  "Change 3: a draft or proposal is listed against a clause whenever it differs from it, whatever its rank.",
+  "Change 4: an extra baseline, plain search with exact duplicate passages collapsed.",
+  "Change 5: a second scoring view, 'everything shown', for the top 5 of plain search and the three clauses of the provenance-aware answer."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "alpha-r1": {
+  "correct": 7,
+  "outcomes": {
+   "good ship": 7
+  }
+ },
+ "bravo-r1": {
+  "correct": 7,
+  "outcomes": {
+   "good ship": 7
+  }
+ },
+ "alpha-r2": {
+  "correct": 7,
+  "outcomes": {
+   "good ship": 7
+  }
+ },
+ "bravo-r2": {
+  "correct": 7,
+  "outcomes": {
+   "good ship": 7
+  }
+ }
+}

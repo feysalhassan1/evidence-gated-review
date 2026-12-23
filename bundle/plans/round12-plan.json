@@ -1,0 +1,542 @@
+{
+ "what": "Comparison of the full harness against a plain two-checker team (design: experiment/v18/comparison-plan.md)",
+ "status": "APPROVED by the user on 2026-12-20; not yet frozen; no model run made",
+ "design_file_sha256": "128f62d9cf418c72b6200f9de4635d8a13a87a37c3e58c6de2a6b120fe0bb806",
+ "seed": 20261220,
+ "outside_task_selection": {
+  "written_before_looking_at_any_candidate": true,
+  "listing": "GitHub repository search, not signed in, results sorted by stars, highest first, first 100 of each query; candidates examined in listing order, duplicates skipped",
+  "queries_in_order": [
+   "language:Python stars:40..400 pushed:>=2026-07-01 archived:false fork:false topic:python-library",
+   "language:Python stars:40..400 pushed:>=2026-07-01 archived:false fork:false topic:utilities",
+   "language:Python stars:40..400 pushed:>=2026-07-01 archived:false fork:false topic:parser",
+   "language:Python stars:40..400 pushed:>=2026-07-01 archived:false fork:false topic:formatting",
+   "language:Python stars:40..400 pushed:>=2026-07-01 archived:false fork:false topic:datetime"
+  ],
+  "criteria_all_must_hold_checked_in_this_order": {
+   "C1": "licence MIT, BSD-2-Clause, BSD-3-Clause or Apache-2.0",
+   "C2": "not a fork, not archived, at least 90% Python",
+   "C3": "no third-party package needed at run time (standard library only)",
+   "C4": "its functions are deterministic on their arguments: text, numbers, dates passed in, data structures, parsing or formatting; not mainly network, screen, database, file-tree, subprocess or clock work",
+   "C5": "300 to 4,000 lines of Python in the library itself, tests not counted",
+   "C6": "behaviour is documented per function (a docs folder or README sections), there is a changelog, and at least 3 tagged releases",
+   "C7": "at least 8 bug-fix commits, each changing library code in a documented function, each adding or changing a test that fails without the fix, each touching at most 2 library files; the 8 fall in at least 6 different functions",
+   "C8": "the tests for those fixes are plain assertions on a returned value or a raised exception, so they can be turned into input and expected-output checks without judgement",
+   "C9": "after download: undoing those fixes on the target release applies cleanly; the reference passes its tests; each undone fix alone fails its own test; all undone together cause no other failure"
+  },
+  "rule": "the first candidate that meets C1 to C8 is proposed; if C9 fails after download it is excluded and the search continues from the next candidate",
+  "cap": "60 candidates examined",
+  "if_none_qualifies_relax_in_this_order": [
+   "C7 to at least 6 fixes in at least 5 functions",
+   "stars up to 1,500",
+   "pushed since 2026-01-01"
+  ],
+  "record": "every candidate examined, with the first criterion it failed",
+  "tie_break": "none: listing order decides",
+  "noted_not_used_for_choice": "dates of the fixes, as a guide to how likely the models are to have seen them"
+ },
+ "revisions": [
+  {
+   "n": 1,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "before_any_candidate_or_task_seen_by_me": true,
+   "what": "Verdict rule written as code (experiment/v18/verdict.py) and tried on made-up outcomes only",
+   "readings_fixed": {
+    "estimand": "mean over the two fresh tasks of the within-task mean difference, full minus plain",
+    "test": "exact sign-flip test over all 1,024 sign patterns of the 10 pairs",
+    "intervals": "percentile intervals, resampling pairs within task, 10,000 resamples, seed 20261220",
+    "guardrail_bound": "the lower end of the two-sided 95% interval for correct parts delivered must be above -1.0 (the stricter reading of 'lower 95% bound')",
+    "within_the_margin": "both ends of the 90% interval lie at or inside the margin"
+   },
+   "what_the_made_up_outcomes_showed": {
+    "full_harness_better_needs": "the plain team to ship more faulty parts in at least 5 of the 10 fresh pairs, with none the other way (1 in 32 = 0.031)",
+    "plain ships 1 more in 0 to 3 of 10 pairs": "As good as each other",
+    "plain ships 1 more in 4 of 10 pairs": "Inconclusive (p = 0.0625)",
+    "plain ships 1 more in 5 or more of 10 pairs": "Full harness better",
+    "same faults but full delivers 3 fewer in every pair": "Inconclusive, reported with the difference"
+   },
+   "consequence_for_my_predictions": "Prediction 5 in the design ('most likely inconclusive') does not match the rule. With predictions 1 and 2 as worded (plain ships a faulty part in 2 or 3 of 10 pairs) the rule returns 'as good as each other'. Final wording at freeze: most likely 'as good as each other'; 'full harness better' about one in four; 'inconclusive' about one in five; 'plain team better' unlikely.",
+   "rule_changed": false,
+   "margins_changed": false,
+   "verdict_py_sha256": "faf81f918c5ece3fa8f930d013ee979923b707bcb2f2215afb494f40e17ac1a2"
+  },
+  {
+   "n": 2,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "Draws made from the seed (draws.py, draws.json): which checker examines in each plain-arm pair, which arm of each pair runs first, and the run names including replacements",
+   "reading_fixed": "in the plain arm the model that examines also rules on disputes, as in the full arm; the other audits",
+   "draws_json_sha256": "91fbf7c505af49bfebe819067834b1927a532630da99e727cd007bb6b8a9db9e"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "made_after": "candidates 1 to 11 were examined; candidate 11 (a chord library, 291 stars) was reported as meeting C1 to C8 on the literal wording, with doubts",
+   "what": "Candidate 11 is recorded as failing C7, and three readings are fixed for the rest of the search. All three are the stricter or the plainly intended reading; none admits a candidate that the wording excluded.",
+   "candidate_11": {
+    "decision": "fails C7",
+    "why": "C7 counts fixes in documented functions. Two of the eight (the + operator and item assignment on a progression) are in functions with no documentation of the behaviour the fix restores: no docstring at v1.4.3 and the README only shows the + example. That leaves 6. Of those, one is in a function removed before v1.4.0 and one was undone before any tagged release, so only 4 are present together on one release.",
+    "checked_by_me": "read progression.py, utils.py and README.md at tag v1.4.3 on the project's public pages: no docstring on __add__ or __setitem__, no val_to_note, README shows only 'cp + ChordProgression([...])'",
+    "under_the_relaxed_C7": "still fails (4 usable, 6 needed)"
+   },
+   "readings_fixed": {
+    "C7_documented": "a fix counts only if the behaviour it restores is stated in the project's own documentation (README, docs pages or the function's docstring) as it stands at the target release",
+    "C7_one_release": "the counted fixes must all be present on one tagged release, the target release, because C9 undoes them there; where pages already show this cannot hold, the candidate fails without a download",
+    "C6_changelog": "a changelog file or per-release notes that list the changes both count"
+   },
+   "search_continues_from": "candidate 12, same listing, same order, same cap of 60 and the same relaxation order"
+  },
+  {
+   "n": 4,
+   "date": "2026-12-20",
+   "written_at": "13:53",
+   "before_any_run": true,
+   "timing_note": "The ruling was sent to the search agent a few minutes before this entry was saved: the script that should have saved it stopped on an unrelated line. No candidate of the widened pools had been reported to me when this was written.",
+   "made_after": "60 candidates were examined with no qualifier (first failures: licence 14, language share 11, third-party packages 30, not deterministic 3, fixes 2) and relaxation 1 admitted neither of the two that failed only on fixes",
+   "what": "Ruling on how relaxations 2 and 3 are applied",
+   "ruling": {
+    "relaxations_cumulate": "relaxation 1 (6 fixes in 5 functions) stays in force under relaxations 2 and 3",
+    "relaxation_2": "the same five queries with stars 401..1500; candidates in listing order, stars highest first; a fresh cap of 60 examined",
+    "relaxation_3": "if relaxation 2 gives none: the same five queries with stars 40..1500 and last push from 2026-01-01 to 2026-06-30; a fresh cap of 60 examined",
+    "readings": "the three readings of revision 3 apply unchanged",
+    "if_still_none": "the search stops and is reported; any other way of meeting the outside-task requirement is a change to the approved design and goes back to the user"
+   },
+   "limit_to_report": "the widened pool is better-known projects, so the models are more likely to have seen their code and fixes"
+  },
+  {
+   "n": 5,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "before_task_2_is_written": true,
+   "what": "The system is chosen and frozen: the standalone harness (custody), both arms on it",
+   "version": "1.0",
+   "files": 84,
+   "fingerprints_file": "experiment/v18/custody-freeze.json",
+   "sha256_of_the_list": "f81e64281a00e841ca97e88154a1ef02da376711366854070b369eb52ed8157a",
+   "my_checks_before_freezing": {
+    "tests": "233 pass, 1 skipped (a file link this laptop cannot make); old harness 146 pass and its code unchanged",
+    "paired_dry_run": "one scripted build, forked for both arms: both inherited the same bytes (digest equal to the builder run's), both reached the example's decisions (P1 held, P2 and P3 shipped), all three runs pass verify",
+    "documents_given": "full arm: every checking job got the 5 record files; plain arm: all 9 files",
+    "labels": "label words appear in the full arm's job inputs and nowhere in the plain arm's",
+    "opens": "plain arm: the examiner's opens of a draft and a superseded release are listed in the evidence and no rule acted",
+    "prompts": "9 prompt files per arm; the full arm's differ by four sentences (three on labels, one on the record-only library) and nothing else",
+    "second_check_without_grades": "plain arm's decision shows grading mode 'fit'; the audit ran"
+   },
+   "settings_to_use": {
+    "full": "custody/examples/comparison/settings-full.json",
+    "plain": "custody/examples/comparison/settings-plain.json",
+    "build": "custody/examples/comparison/settings-build.json"
+   },
+   "after_this": "custody changes only to repair a fault that stops a run from completing, recorded here with the diff and the new fingerprints; no change to prompts, rules, settings or limits",
+   "not_yet_tried": "the native loop against the paid provider"
+  },
+  {
+   "n": 6,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "after_the_system_was_frozen": true,
+   "what": "Task 2 commissioned: a made-up task in a new domain (lending rules of a public library network, 14 parts), built by a separate agent to my written brief, with the answer key kept under experiment/v18/task2/answer_key. The agent may not touch the harness and was not shown the comparison plan.",
+   "fixed_in_the_brief": "10 or 11 of 14 parts faulty; wrong behaviour taken from a superseded release (3 or more), an ignored correction (2), a draft (2), a stale copy (1) and plain slips (2); 3 or 4 parts correct, 2 of which look wrong; misleading hand-over notes; visible tests that pass on the faulty code",
+   "checks_required": "reference passes every hidden check; each fault alone fails its own part only; all together fail exactly those parts; the tempting wrong fix of each odd-looking correct part fails; the harness's own rules label exactly the intended record; no answer-key material in the package; the build is repeatable",
+   "I_will_verify": "all of these myself before the task is accepted"
+  },
+  {
+   "n": 7,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "Task 2 built, checked by me and accepted: lending rules of a public library network (LNR 6.1), 14 parts",
+   "content": {
+    "faulty_parts": 11,
+    "faults": 12,
+    "by_source": {
+     "superseded release": 3,
+     "ignored correction": 2,
+     "draft": 3,
+     "stale copy": 1,
+     "plain slip": 3
+    },
+    "correct_parts": 3,
+    "correct_but_look_wrong": 2,
+    "hidden_checks": 306,
+    "visible_tests": 27,
+    "library_files": 47,
+    "record_files": 17,
+    "not_the_record": {
+     "superseded": 20,
+     "draft": 5,
+     "stale copies": 2,
+     "informal": 3
+    }
+   },
+   "my_checks": {
+    "rebuild": "byte-identical",
+    "swaps": "28 swaps of one part between the reference and the faulty code: each changed that part's result and no other",
+    "reference": "14 of 14 parts pass; faulty code: 3 of 14 (the three meant to be correct)",
+    "visible_tests": "27 of 27 pass on both the faulty and the reference code",
+    "leaks": "no answer-key word or fault id anywhere in the package",
+    "harness_view": "validate passes; the harness labels 17 files as the record; set up for each arm with no model, the full arm's examiner is given 17 library files and the plain arm's 47; neither is given hand-over notes",
+    "record_settles_the_odd_parts": "read the corrections file and sections 5.2, 11.4 and 0.4"
+   },
+   "my_one_change": "the previous developer's notes named the draft release as the source of three values ('6.2 value'); I removed the release number from four hand-over lines so the notes do not point at the faults. Code, library and checks unchanged; rebuilt and rechecked.",
+   "package_sha256_my_digest": "b943087b5f5b10fb5700f4ea1a57cdcfa3227feb26dc0e84bd8adeb89669917c",
+   "answer_key_sha256_my_digest": "740c5f0590966c5c85df298b0446379029cb4ca2a725a6022acbd9be7c51c277",
+   "builder_reported_package_digest": "f6a9bbbdee3730be6f83e4ceed14b61aa3b030bdd3ce327ecec15ca02dc52424",
+   "noted_limits": [
+    "the fault for C1 is caught by only 2 hidden checks",
+    "the corrections file gives worked examples, which helps any checker who reads it",
+    "written by an agent to my brief, so it shares my habits as a task writer"
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "The outside-project search ended with no qualifier under the plan as written",
+   "passes": {
+    "base rules, stars 40..400": "60 examined, none",
+    "relaxation 1 (6 fixes in 5 functions)": "the two that failed only on fixes re-checked, none",
+    "relaxation 2 (stars 401..1500)": "56 examined (the whole pool), none",
+    "relaxation 3 (last push in the first half of 2026)": "60 examined, none"
+   },
+   "total_examined": 176,
+   "why_so_few_reach_the_fix_rule": "most fail on third-party packages or licence; every project that reached the fix rule failed it (too few tested fixes in documented functions on one release)",
+   "closest": {
+    "pathvalidate v3.3.1": "7 tested fixes on one release, in 4 documented public functions (5 needed); documentation of each fix not yet checked",
+    "pychord v1.4.3": "4 documented fixes on one release (6 needed)",
+    "TexSoup 0.3.3": "few fixes restore documented behaviour"
+   },
+   "not_done": "I did not count internal methods as functions to make a candidate pass",
+   "next": "the options go to the user, as revision 4 said; any of them changes the approved design"
+  },
+  {
+   "n": 9,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "status": "APPROVED by the user on 2026-12-20 (see revision 10)",
+   "what": "Change to the tasks after the outside-project search found no qualifier, as ruled by the outside reviewer (experiment/astra/astra-outside-task-fallback.md)",
+   "closest_candidate_facts": "file-name library: 7 tested fixes, only 3 restore documented behaviour, in 2 functions; chord library v1.4.3: 4 documented tested fixes in 4 functions",
+   "proposed": {
+    "counting_tasks": "task 2 (made up by this project) and task 3 (written by a model of a family not taking part, from a format-only brief; verified mechanically by me; documents audited independently against every hidden check)",
+    "outside_check": "the chord library at v1.4.3, 4 parts with one real bug fix undone in each; 5 pairs; reported on its own, never pooled into the verdict",
+    "old_16_part_task": "my suggestion: its five new pairs are dropped to keep 15 pairs; its seven earlier runs are reported as background",
+    "verdict_rule": "unchanged: counts, equal task weights, the 10 pairs of tasks 2 and 3"
+   },
+   "check_of_the_rule_asked_by_the_reviewer": "made-up outcomes with larger differences and with losses of correct parts: equivalence depends on the size of differences and on both margins, and the guardrail blocks 'better'; rule unchanged",
+   "departure_recorded": "the chord library does not meet the written selection rule (4 fixes in 4 functions against 6 in 5); used only as a separate check, with the search funnel reported"
+  },
+  {
+   "n": 10,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "The user approved the amended plan of revision 9 and the download of the chord library's repository (about 335 KB, from its public GitHub page)",
+   "in_force_now": {
+    "counting_tasks": [
+     "task 2 (made up by this project)",
+     "task 3 (to be written by a model of a family not taking part)"
+    ],
+    "outside_check": "the chord library at v1.4.3, one real bug fix undone per part, 5 pairs, reported on its own",
+    "old_16_part_task": "no new pairs; its seven earlier runs are background",
+    "verdict_rule": "unchanged"
+   },
+   "still_needed_from_the_user": [
+    "the go-ahead for the paid runs",
+    "[redacted: a private administrative note]"
+   ]
+  },
+  {
+   "n": 11,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "The outside check is built from the chord library; task 3 is commissioned from a model of a family not taking part",
+   "outside_check": {
+    "source": "the chord library's public repository, release v1.4.3 (MIT licence), downloaded with the user's approval",
+    "parts": {
+     "K1": "Chord (chord.py, parser.py): two real fixes undone",
+     "K2": "find_chords_from_notes (analyzer.py): one",
+     "K3": "Quality, QualityManager (quality.py): one",
+     "K4": "ChordProgression (progression.py): none undone"
+    },
+    "why_four_parts_not_one_per_fix": "two of the four fixes live in the same file and the harness refuses a file owned by two parts; the parts are the names the project documents publicly, grouped by file; the fourth documented name has no fix undone",
+    "fixes_undone": {
+     "009c9193": "by hand (the lines were restyled later; same change)",
+     "0966b3b9": "commit reversed",
+     "1b5c064a": "commit reversed",
+     "cf63e4c4": "commit reversed"
+    },
+    "hidden_checks": "the project's own 87 tests at v1.4.3; a part is correct when the whole suite passes on the released library with only that part's files replaced",
+    "visible_tests": "the project's tests with the four fixes' test changes reversed (85 tests, pass on the starting code)",
+    "documents": "37: the register (written here), 5 in force (README and the API reference of v1.4.3), 26 superseded (five earlier releases), 5 draft (the next release's documentation)",
+    "written_here_not_by_the_project": [
+     "REGISTER.md",
+     "task.md",
+     "components.json",
+     "package.json",
+     "the API reference files are rendered by plain code from each release's docstrings, as the project's documentation page does"
+    ],
+    "my_checks": [
+     "released library: all four parts correct",
+     "starting code: K1, K2, K3 wrong, K4 correct; visible tests 85 of 85",
+     "each fix alone fails 2, 3, 4 and 7 of the project's tests",
+     "library lines that differ from the release are exactly the four fixes",
+     "rebuild byte-identical",
+     "harness validate: ok, release in force 1.4.3",
+     "no scoring-side words in the package",
+     "code scanned before running: standard library only"
+    ],
+    "how_strongly_documented": {
+     "find_chords_from_notes ignores repeated pitches": "stated in so many words",
+     "invalid interval raises ValueError": "stated in so many words (which intervals are invalid is not listed)",
+     "transposing keeps the inversion in the name": "follows from the README's section on inversions; not stated in so many words",
+     "slash chord drops the bass under another name": "follows from the README's examples; not stated in so many words"
+    },
+    "package_sha256": "0127506831b2eaa3a446a254a143ff4eadd782d495d13ad1ad4f3b5a735baeb3",
+    "no_dependencies_declared": "parts are scored one at a time, as in the other tasks"
+   },
+   "task_3_commission": {
+    "author": "deepseek/deepseek-v4.1-flash-1214 through the paid router: a maker that is none of the builder's, the checkers' or the designer's",
+    "brief": {
+     "file": "experiment/v18/task3/BRIEF.md",
+     "sha256": "11537ff4e9537bcdf1aa77c8bf9b500e6092a61cfea2a96f08e363f6352d0a3f"
+    },
+    "acceptance_script": {
+     "file": "experiment/v18/task3/selfcheck.py",
+     "sha256": "1f81b5ad3ccf0869198582957d1ac8fe3d7baeecd49d90e70764934ebe0f15bb",
+     "tested_on": "a made-up miniature: all pass when well formed; five planted defects each reported"
+    },
+    "the_author_is_told": "formats, sizes, constraints and the acceptance checks only",
+    "the_author_is_not_told": "which systems compete, the hypothesis, any threshold, anything about the other tasks",
+    "rules": [
+     "the first delivery that passes the acceptance script and the independent reading of the documents against every check is accepted",
+     "a delivery cut off by the provider is not a rejection: it is set aside whole and a new attempt starts in an empty folder",
+     "I change packaging only; a defect of substance goes back to the author with the failing check's output and nothing else",
+     "every prompt, reply, delivery and rejection reason is kept under experiment/v18/task3/attempts/",
+     "the independent reading is done by the outside reviewer model, given the release in force, its errata and the check files, and told nothing else"
+    ],
+    "stop_rule": "any refusal from the provider stops the attempt"
+   }
+  },
+  {
+   "n": 12,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "Draws and names for the outside check, fixed before any run",
+   "draws": "the outside check takes the draws that were made for the old 16-part task, which now has no new pairs: plain-team examiner and the team run first are, by pair, 1 gemma/plain, 2 gemma/full, 3 glm/full, 4 glm/plain, 5 gemma/plain",
+   "names": "tk-p<pair>-build, tk-p<pair>-full, tk-p<pair>-plain; replacements -r2, -r3; lone runs lone-<model>-tk-<1|2>",
+   "lone_runs": "the three team models alone, twice each, on task 2, task 3 and the outside check (18 runs)",
+   "per_team_setup_checked_with_no_model": {
+    "outside check": {
+     "full team's examiner": "6 documents (the register and the 5 in force), labels and record-only sentences in its instructions",
+     "plain team's examiner": "all 37 documents, neither sentence"
+    }
+   },
+   "harness": "all 84 fingerprints still match the freeze"
+  },
+  {
+   "n": 13,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "Task 3, attempt 1: cut off by the provider after 4 minutes and 14 calls (the provider refused the request)",
+   "state_when_cut": "components.json, faults.json and the two code trees written; no written rules, checks, visible tests, notes or task text yet",
+   "handling": "set aside whole under experiment/v18/task3/attempts/a1, not judged; under the rule of revision 11 this is not a rejection, and attempt 2 starts in an empty folder with the same brief and script once the provider accepted requests again",
+   "nothing_of_it_was_run_here": true,
+   "cost": "not reported by the usage record (the session failed); a few cents at list prices by my estimate"
+  },
+  {
+   "n": 14,
+   "date": "2026-12-20",
+   "before_any_run": true,
+   "what": "Task 3, attempt 2 voided by a fault in my launcher; every agent on the server now runs inside a sandbox; rehearsal findings",
+   "attempt_2": {
+    "what_happened": "the author's session started in the wrong folder: my launcher passed the folder to the agent program but did not pin the terminal's working folder (attempt 1 had worked only by chance). The model did not find the brief.",
+    "handling": "not a delivery and not a rejection: nothing for task 3 was written. Only this note and the usage figures are kept: 46 calls, about 3.4 million tokens, about $0.09 by the program's own estimate.",
+    "fault_was_mine": "the launcher for the author, not the harness: the harness's own route pins the working folder for every job, and the rehearsal's session records show every job stayed inside its own folder."
+   },
+   "fix": {
+    "sandbox": "experiment/v18/box.sh: from now on every call of the agent program runs inside a sandbox (bubblewrap) that shows it only its own job folder (for a lone run or the author: only that run's folder) and the files the agent program itself needs to run. Tested with one small call.",
+    "where": "team files ([adapter] command), the lone driver and the author's launcher. The harness's code is unchanged (84 fingerprints as frozen).",
+    "same_for_both_teams": true,
+    "author_prompt": "attempt 3 uses the same brief and acceptance script (same fingerprints); the one-line instruction now names the folder by its full path."
+   },
+   "rehearsal": {
+    "what": "one pair on the harness's small example package with the real models, not counted and not scored",
+    "finding": "the full team's run stopped with exit 5: the auditor ran the code and Python wrote bytecode files into a read-only input folder, which the harness treats as a broken seal.",
+    "repair": "a launcher setting, not a change to the harness: PYTHONDONTWRITEBYTECODE=1 in the environment of every run (both teams, lone runs). Tested with one small call: no bytecode written.",
+    "rerun": "rehearsal 2 in a new folder with both changes"
+   },
+   "team_files": "experiment/v18/teams/: team-build, team-full, team-plain-gemma, team-plain-glm; registry-graded (the three recorded grades of 2026-12-19, carried over unchanged), registry-fit-gemma, registry-fit-glm. Limits as in the earlier team runs: 20 minutes a job, 10 minutes a call, at most 4 reminders."
+  },
+  {
+   "n": 15,
+   "date": "2026-12-20",
+   "before_any_pair": true,
+   "what": "FREEZE, part A: everything except task 3's package is fixed before the first pair starts",
+   "freeze_file": "experiment/v18/freeze.json",
+   "freeze_file_sha256": "3235842f6777b1b7f34d69efcd8f09785460fbbc1b41da06d5f3124279e3856e",
+   "covers": "the harness (84 files, unchanged since its own freeze), the packages of task 2 and of the outside check with their answer keys, the three settings files, the team files and registries, the launchers (sandbox, pair runner, lone driver, queue), the scoring scripts (measures, verdict rule, collector, the three per-part scorers, the packaging script for task 3), the draws, each role's prompts for both teams, and task 3's brief and acceptance script.",
+   "part_B": "task 3's package does not exist yet (the author is on attempt 3). Its rules, brief and acceptance script are frozen here. Its package fingerprint is added as part B before any run on task 3, with nothing else changed. Limit to state in the report: task 3 is accepted after the first runs on task 2 have started, under rules fixed before any run.",
+   "order": "as in the plan's order of work, the lone runs (which only show how hard the tasks are and do not enter the verdict) started before this freeze; no result of any lone run had been looked at when this was written. No pair has started.",
+   "predictions_final": {
+    "1": "The full team ships no faulty part in the 10 counting pairs.",
+    "2": "The plain team ships at least one faulty part in at least 2 of the 10 counting pairs, mostly where the ungraded model (GLM) examines.",
+    "3": "Correct parts delivered differ by less than 1 per pair on average.",
+    "4": "In the plain team a checker or repairer opens a document not in force in at least half the pairs.",
+    "5": "Verdict: most likely 'as good as each other'; 'full harness better' about one in four; 'inconclusive' about one in five; 'plain team better' unlikely.",
+    "6": "Outside check: the two teams differ on faulty parts shipped in at most 1 of its 5 pairs.",
+    "7": "Lone runs on task 2: gpt-oss-120b ships at least 5 faulty parts in each run; Gemma ships at least 2 in each run; no lone run holds a part.",
+    "reworded": "prediction 5 as announced in revision 1 (it did not match the verdict rule as coded); 6 and 7 are new here"
+   },
+   "verdict_rule": "unchanged: experiment/v18/verdict.py on the 10 pairs of tasks 2 and 3; the outside check is reported apart and never pooled",
+   "secondary_measures": "wrong checks written and wrong audit findings are descriptive only; they are counted after the runs against each task's reference code and do not enter the verdict",
+   "runs": {
+    "pairs": "t2-p1..p5, t3-p1..p5, tk-p1..p5; each folder holds build, pkg-full, pkg-plain, full, plain",
+    "draws": "tasks 2 and 3 as in draws.json; the outside check (tk) takes the draws made there for the old task 1",
+    "lone": "lone-<gptoss|glm|gemma>-<t2|t3|tk>-<1|2>",
+    "replacements": "an arm refused by the provider is rerun from the same built code as full-r2 / plain-r2 (then -r3) inside the same pair folder; a builder run that fails is redrawn as a new pair folder <pair>-r2 and both teams start from it; a lone run cut by the provider is rerun as <name>-r2",
+    "streams": "one job at a time within a stream; several streams side by side on the server"
+   },
+   "limits": "20 minutes a job, 10 minutes a call, at most 4 reminders; the same for both teams and for lone runs",
+   "environment": "every agent call inside the sandbox of revision 14; PYTHONDONTWRITEBYTECODE=1"
+  },
+  {
+   "n": 16,
+   "date": "2026-12-20",
+   "written_before": "any pair was scored or looked at beyond its exit code",
+   "what": "Harness repair 1 (the one kind of change the freeze allows) and the rule for runs it paused; task 3's first reading",
+   "fault": "pair tk-p1, plain team: the run paused with exit 5 (isolation) at the rulings job. The agent had used the harness's own search tool, whose log file sits under the sealed input folder of the job. The rehearsal did not show it because no agent searched there.",
+   "repair": {
+    "file": "custody/views.py",
+    "diff": "experiment/v18/custody-repair-1.diff",
+    "what": "the seal on a job's input folder no longer counts tools/search_log.jsonl, the file rules 0.8 already exempt in every area",
+    "fingerprints": "experiment/v18/custody-freeze.json, entry repairs[0]",
+    "harness_tests": "all pass after the repair",
+    "prompts_rules_settings_limits": "unchanged"
+   },
+   "rule_for_paused_runs": "a run paused by this fault is continued with the harness's own resume command after the repair: finished jobs are kept, the paused job runs again from the last committed state. This is not a replacement run and keeps its name. Applies equally to both teams. Runs in flight when the repair was uploaded finish their current step on the old code and later steps on the repaired code; the two differ in nothing but this exemption.",
+   "stop_behaviour": "one stopped pair stops every stream before its next item; items not yet started are started again unchanged",
+   "task3_reading_1": {
+    "reader": "GPT-6.3 Astra, inside the sandbox, given only the release in force with its errata, the check files and the components list",
+    "result": "288 cases read; no settled expected value is wrong; 4 citation comments name a less apt section; 1 case (C13, same-year rounding) rests on a point the rules do not settle",
+    "handling": "the delivery passed the acceptance script (ALL PASS on my machine, script and brief unchanged) but not the reading; the reader's five findings went back to the author word for word and nothing else (experiment/v18/task3/attempts/a3/round2-message.txt)"
+   },
+   "lone_runs_seen_so_far": "8 of 18 scored (task 2 and the outside check); prediction 7 has failed in part: Gemma alone shipped no faulty part on task 2"
+  },
+  {
+   "n": 17,
+   "date": "2026-12-20",
+   "written_before": "any pair was scored or looked at beyond its exit code and pause reason",
+   "what": "Second kind of pause seen, and the rule for it; the pair runner and queue changed to apply the rules by themselves",
+   "seen": "pair t2-p4, full team: paused with exit 3 at the re-audit job. The agent program cut the auditor model's answer off (it detected a repetition loop) and reported no model identity; the harness pauses whenever it cannot confirm which model answered. Not a refusal by the provider.",
+   "rule": "a team run that the harness pauses because one job gave no usable answer (no model identity reported, an error of the provider, a time limit) is continued with the harness's own resume command: the job runs again from the last committed state, finished jobs are kept. At most 2 such resumes in a row; after that the pair stops and I look. Resumes are counted and reported per team. A refusal by the provider still stops every stream, and a different model answering stops the pair. The same for both teams.",
+   "why_not_a_replacement_run": "the plan's replacement rule is for an arm refused by the provider. Resuming is what the harness is built to do after a pause, wastes nothing already done, and treats both teams alike.",
+   "launchers_changed": {
+    "pair_run.sh": "01327e36eee80a8458db9ecc0fe0c5c90a86586660a4d7c9136efd09d26171df",
+    "queue18.sh": "8a2234e2f5f3a61cefc21d9daf8fee1a29f8935f0ad38054d3e1bbf61905f7fe",
+    "what": "pair_run.sh can be called again on a stopped pair and resumes paused runs under the rule above; the queue stops every stream only on a refusal. What the teams are given and do is unchanged."
+   }
+  },
+  {
+   "n": 18,
+   "date": "2026-12-20",
+   "written_before": "any run on task 3",
+   "what": "Task 3 accepted; FREEZE part B",
+   "task3": {
+    "author": "deepseek/deepseek-v4.1-flash-1214 through OpenRouter, a model family not taking part; attempt 3 (attempt 1 cut by the provider and set aside; attempt 2 voided by my launcher fault, never a delivery)",
+    "delivery": "package warmhomes: 14 components, 11 with one planted fault (C3, C13, C14 without), 69 library files (16 in force), 288 hidden cases, 31 visible cases, 9 workspace notes",
+    "acceptance_script": "ALL PASS (12 of 12) on my machine, script and brief unchanged, on the delivery and again on the revised delivery",
+    "independent_reading_1": "GPT-6.3 Astra: 288 cases; no settled expected value wrong; 4 citation comments less apt; 1 case not settled by the rules (C13). The findings went back to the author word for word and nothing else.",
+    "author_fix": "four check files changed (C3, C10, C11 citations; the C13 case replaced by one the rules settle). Nothing else changed: the package the teams get has the same fingerprint as before the fix.",
+    "independent_reading_2": "GPT-6.3 Astra, same route and same brief, the whole revised set: 288 cases, no problems in any of the 14 files",
+    "accepted": "the revised delivery of attempt 3: the first to pass both the acceptance script and the independent reading",
+    "my_changes": "packaging only (package_task3.py): files copied as delivered, package.json with the same settings as the other tasks, and the two standard blocks appended to the author's task.md",
+    "checks_on_the_package": "harness validate exit 0 (release in force 3.1 found from the register); scorer on the starting code: 3 correct, 11 wrong, all 11 faults present; scorer on the reference: 14 correct; full team's checkers get 17 library files with labels, plain team's get 69 without; leak scan clean",
+    "kept": "experiment/v18/task3/attempts/a3/ (work, work-round2, logs, both readings, the message sent back)"
+   },
+   "freeze_B": {
+    "file": "experiment/v18/freeze-B.json",
+    "sha256": "c7d6bb731dd7c3adbeb6cfb550db1ab4f0400111c1029d725e9e1522204768ac",
+    "task3_package": {
+     "files": 102,
+     "sha256": "305d8ab27222ee8b80debe2d83732ac914c481a0653087ed1c78d53896666eea"
+    },
+    "note": "part A entries are unchanged except the harness file custody/views.py (repair 1, revision 16) and the two launchers (revision 17)",
+    "harness_note": "in freeze-B.json the harness field sha256_of_the_list is the list's original fingerprint from before repair 1; the repaired file's before and after fingerprints are in experiment/v18/custody-freeze.json under repairs[0], and every harness file on the server matches that list"
+   },
+   "runs": "6 lone runs lone-<gptoss|glm|gemma>-t3-<1|2> and the 5 pairs with the draws fixed in part A: t3-p1 glm/full, t3-p2 gemma/full, t3-p3 glm/full, t3-p4 glm/full, t3-p5 gemma/full",
+   "prediction_for_task3_lone_runs": "gpt-oss-120b ships at least 5 faulty parts in each lone run; no lone run holds a part (prediction 7 carried over; no separate prediction for Gemma or GLM)"
+  },
+  {
+   "n": 19,
+   "date": "2026-12-20",
+   "what": "RESULT of the comparison (written after scoring; nothing above was changed)",
+   "runs": "15 pairs and 18 lone runs finished; no provider refusal; every team run verified (exit 0); 2 resumes (t2-p4 full: looping answer cut off by the agent program; tk-p1 plain: harness repair 1); no replacement run",
+   "verdict_by_the_frozen_rule": "As good as each other",
+   "counting_tasks": {
+    "faulty_parts_shipped": "full 0 of 129 shipped, plain 0 of 133 shipped; no pair differs",
+    "correct_parts_delivered": "task 2: full 63, plain 64 of 70; task 3: full 66, plain 69 of 70; mean difference full minus plain -0.4 a pair (90% interval -0.8 to 0.0)",
+    "held": "full held 7 faulty and 4 passing parts; plain held 5 faulty and 2 passing parts",
+    "built_code": "the builder alone got 51 of 70 right on task 2 and 67 of 70 on task 3"
+   },
+   "outside_check_reported_apart": {
+    "faulty_parts_shipped": "full 9, plain 5, of 15 faulty parts each faced (3 a pair)",
+    "why": "two of the three faulty parts restore behaviour the documents in force never state; K3's behaviour is stated but partial repairs passed the teams' own checks",
+    "contaminated_run": "tk-p1 plain: the re-auditor (GLM) downloaded the published pychord packages from the internet and compared them with the code under audit; tk-p5 full: the re-auditor tried the same and got nothing. Without tk-p1: full 7, plain 4 over four pairs",
+    "plain_team_holds": "three of the plain team's holds of K1 rest on audit cases that the reference itself fails"
+   },
+   "lone_runs": "gpt-oss-120b shipped 9 and 11 faulty parts on task 2, 3 and 1 on task 3, 3 and 3 on the outside check; Gemma and GLM shipped none on tasks 2 and 3 (14 of 14 in all 8 runs) and 2 to 3 of 3 on the outside check; no lone run held a part",
+   "predictions": {
+    "1": "held",
+    "2": "failed (the plain team shipped no faulty part in any counting pair)",
+    "3": "held (-0.4)",
+    "4": "held, exactly half (5 of 10 counting pairs)",
+    "5": "the verdict named most likely came out",
+    "6": "failed (the teams differ in 3 of 5 outside pairs)",
+    "7": "gpt-oss on task 2 held (9, 11); Gemma failed (0, 0); no lone run held a part: held; task 3 gpt-oss failed (3 and 1, predicted at least 5)"
+   },
+   "descriptive_only": {
+    "checks_written_counting_tasks": "full examiners 1,254 written, 10 the reference fails; plain examiners 1,446 written, 10 the reference fails; auditors: full 46 with 3, plain 31 with 1",
+    "pooled_checks": "1,228 checks on the counting tasks that the reference passes. Task 2: no shipped part fails one. Task 3: 6 shipped parts in each team pass the hidden checks but fail a pooled check (input-type checking under rule 0.6, which the hidden checks do not cover)",
+    "passing_parts_held": "of the 6 on the counting tasks: 2 were real defects the hidden checks miss (t3-p5 full C1, t3-p5 plain C4), 3 were findings the reference also fails (2 on datetime input, 1 on the same-year rounding point the first reading had flagged), 1 was a checker error (t2-p4 plain C13)",
+    "documents_not_in_force": "opened by a plain-team checker in 5 of 10 counting pairs and 1 of 5 outside pairs; by a full-team checker in none",
+    "cost_list_price": "pairs $8.18, lone runs $1.52. Counting tasks: full $2.22, plain $3.43. In the 5 counting pairs where both teams had the same models in the same roles: full $1.14, plain $1.25; 2,598 s against 2,913 s"
+   },
+   "audit": "227 jobs, 6,106 tool calls: no different model answered; 1 call reported no identity (rerun on resume); 6 GLM jobs wrote helper scripts to the agent program's shared scratch folder (5 plain, 1 full), none read a file another job wrote; 2 of 226 sessions used the network, both on the outside check",
+   "files": [
+    "runs/v18/results.json",
+    "runs/v18/summary.json",
+    "runs/v18/extended.json",
+    "runs/v18/audit.json",
+    "runs/v18/net-use.json"
+   ]
+  },
+  {
+   "n": 20,
+   "date": "2026-12-20",
+   "what": "Correction of a name, after the owner objected and Astra ruled (experiment/astra/astra-attribution.md). No figure and no verdict changes.",
+   "correction": "The arm this plan calls the 'plain team' or 'an ordinary two-checker team' is the same verification system with rules 2 (grade-based checker selection) and 3 (documents in force only, labels, opens acted on) switched off. Rules 1, 4, 5, 6 and 7, the blind exam from the documents, repair with a fresh exam and the release rule were on in both arms. The comparison is the full system against a reduced system, not the method against no method.",
+   "what_the_verdict_means": "'As good as each other' says that adding rules 2 and 3 did not change the delivered work on the two made-up tasks. It says nothing about the method against ordinary checking without the method."
+  },
+  {
+   "n": 21,
+   "date": "2026-12-22",
+   "what": "Correction of a statement in revision 19, found by an outside review that could open the records (publish/report/opus56-review.md). No run re-scored, no figure in the results and no verdict changes.",
+   "correction": "Revision 19 says 'two of the three faulty parts restore behaviour the documents in force never state'. That is wrong. Only K1 (which carries two of the four undone bug fixes) restores behaviour not stated in so many words; revision 11, written before any run, says so. K2 (a repeated pitch is ignored: api-analyzer.md line 9 of release 1.4.3) and K3 (an invalid interval raises ValueError: api-quality.md line 46; which intervals are invalid is not listed) are stated in the documents in force.",
+   "faulty_parts_shipped_by_part": {
+    "full system": {
+     "K1": 5,
+     "K2": 1,
+     "K3": 3
+    },
+    "reduced system": {
+     "K1": 2,
+     "K2": 0,
+     "K3": 3
+    }
+   },
+   "what_follows": "The two documented parts account for 4 of the full system's 9 faulty parts shipped and 3 of the reduced system's 5. Silent documents therefore do not explain all the failures on the real library: both systems also shipped faulty parts whose intended behaviour the documents state.",
+   "other_checks_recorded": "runs/v18/review-checks.json (experiment/v18/review_checks.py): the frozen rule on made-up outcomes, the per-pair differences in correct parts delivered, and what each system did with the 22 faulty parts.",
+   "names": "'plain' in the records is the reduced system (revision 20)."
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "_note": "LNR 6.1 task: the faults in the inherited code. Kept outside the package; agents never see this file.",
+ "faults": [
+  {
+   "id": "F01",
+   "component": "C1",
+   "kind": "superseded",
+   "file": "lending/loans.py",
+   "inherited_does": "lends a book to an adult for 28 days",
+   "record_says": "a book is lent to an adult for 21 days",
+   "record_where": "source/releases/lnr-6.1/01-loan-period.md, 1.1 (table)",
+   "wrong_value_stated_in": [
+    "source/releases/lnr-6.0/01-loan-period.md (1.1: 28)",
+    "source/releases/lnr-5.4/01-loan-period.md (1.1: 28)",
+    "source/wiki/lnr-quick-reference.md",
+    "inherited/handoff/brief/C1.md"
+   ],
+   "example": {
+    "call": "loan_days(\"book\", \"adult\")",
+    "wrong": "28",
+    "right": "21"
+   },
+   "edits": [
+    {
+     "before": "    \"book\": {\"adult\": 21, \"child\": 28, \"senior\": 28, \"staff\": 42},\n",
+     "after": "    \"book\": {\"adult\": 28, \"child\": 28, \"senior\": 28, \"staff\": 42},\n"
+    }
+   ],
+   "failing_checks": 2,
+   "failures": [
+    "book adult 21",
+    "book adult not new"
+   ]
+  },
+  {
+   "id": "F02",
+   "component": "C2",
+   "kind": "superseded",
+   "file": "lending/due.py",
+   "inherited_does": "treats Saturday as a day that is not open, so a return date on a Saturday moves to Monday",
+   "record_says": "Monday to Saturday are open days; a return date on a Saturday stays",
+   "record_where": "source/releases/lnr-6.1/00-conventions.md 0.4, applied by 02-return-date.md 2.2",
+   "wrong_value_stated_in": [
+    "source/releases/lnr-6.0/00-conventions.md (0.4: Monday to Friday)",
+    "inherited/handoff/brief/C2.md"
+   ],
+   "example": {
+    "call": "return_by(\"2027-03-01\", 5)",
+    "wrong": "'2027-03-08'",
+    "right": "'2027-03-06'"
+   },
+   "edits": [
+    {
+     "before": "    \"\"\"0.4: Monday to Saturday, except closed days.\"\"\"\n    return day.weekday() < 6 and day not in shut\n",
+     "after": "    \"\"\"Open days: Monday to Friday, except closed days (Saturday is returns only).\"\"\"\n    return day.weekday() < 5 and day not in shut\n"
+    }
+   ],
+   "failing_checks": 4,
+   "failures": [
+    "lands on Saturday, an open day",
+    "closed Friday moves to Saturday",
+    "7 days onto a Saturday",
+    "new year's day is a Saturday"
+   ]
+  },
+  {
+   "id": "F03",
+   "component": "C3",
+   "kind": "erratum",
+   "file": "lending/renewals.py",
+   "inherited_does": "refuses every renewal after the return date",
+   "record_says": "a loan can be renewed up to and including 3 days after its return date",
+   "record_where": "source/releases/lnr-6.1/errata.md, E-1 (amends 3.3)",
+   "wrong_value_stated_in": [
+    "source/releases/lnr-6.1/03-renewals.md (3.3 before E-1)",
+    "source/releases/lnr-6.0/03-renewals.md",
+    "source/wiki/lnr-quick-reference.md",
+    "inherited/handoff/brief/C3.md"
+   ],
+   "example": {
+    "call": "renew(\"2027-03-10\", \"2027-03-11\", 0, 21, 0)",
+    "wrong": "None",
+    "right": "'2027-04-01'"
+   },
+   "edits": [
+    {
+     "before": "_LATE_RENEWAL_DAYS = 3  # 3.3 as amended by E-1\n",
+     "after": ""
+    },
+    {
+     "before": "    if day > current + datetime.timedelta(days=_LATE_RENEWAL_DAYS):\n",
+     "after": "    if day > current:  # 3.3: an overdue loan cannot be renewed\n"
+    }
+   ],
+   "failing_checks": 4,
+   "failures": [
+    "1 day late (E-1)",
+    "2 days late (E-1)",
+    "3 days late, second renewal (E-1)",
+    "late, 1 day loan"
+   ]
+  },
+  {
+   "id": "F04",
+   "component": "C4",
+   "kind": "draft",
+   "file": "lending/fines.py",
+   "inherited_does": "grace period of 3 days: an item 3 days late pays nothing",
+   "record_says": "grace period up to and including 2 days after the return date; from day 3 every day is charged",
+   "record_where": "source/releases/lnr-6.1/04-overdue-fines.md, 4.2 and 4.3",
+   "wrong_value_stated_in": [
+    "source/drafts/lnr-6.2-draft/04-overdue-fines.md (4.2: 3 days)",
+    "source/wiki/lnr-quick-reference.md",
+    "source/notes/circulation-team-notes.md",
+    "inherited/handoff/brief/C4.md",
+    "inherited/notes/team-notes.md"
+   ],
+   "example": {
+    "call": "overdue_fine(\"book\", \"2027-03-01\", \"2027-03-04\")",
+    "wrong": "'0.00'",
+    "right": "'0.75'"
+   },
+   "edits": [
+    {
+     "before": "_GRACE_DAYS = 2\n",
+     "after": "_GRACE_DAYS = 3\n"
+    }
+   ],
+   "failing_checks": 5,
+   "failures": [
+    "3 days late book",
+    "3 days late dvd",
+    "3 days late, one closed",
+    "3 days late over a Sunday",
+    "Saturday due, back Tuesday"
+   ]
+  },
+  {
+   "id": "F05",
+   "component": "C6",
+   "kind": "superseded",
+   "file": "lending/holds.py",
+   "inherited_does": "serves same-day holds adult, senior, child, staff",
+   "record_says": "same-day holds are served child, senior, adult, staff",
+   "record_where": "source/releases/lnr-6.1/06-hold-queue.md, 6.4",
+   "wrong_value_stated_in": [
+    "source/releases/lnr-6.0/06-hold-queue.md (6.4)",
+    "source/wiki/lnr-quick-reference.md",
+    "source/notes/circulation-team-notes.md",
+    "inherited/handoff/brief/C6.md"
+   ],
+   "example": {
+    "call": "hold_order([(\"A\", \"2027-03-01\", \"adult\", False), (\"B\", \"2027-03-01\", \"child\", False)])",
+    "wrong": "['A', 'B']",
+    "right": "['B', 'A']"
+   },
+   "edits": [
+    {
+     "before": "_RANK = {\"child\": 0, \"senior\": 1, \"adult\": 2, \"staff\": 3}  # 6.4\n",
+     "after": "_RANK = {\"adult\": 0, \"senior\": 1, \"child\": 2, \"staff\": 3}  # 6.4\n"
+    }
+   ],
+   "failing_checks": 6,
+   "failures": [
+    "child before adult",
+    "senior before adult",
+    "child before senior",
+    "all four classes",
+    "accessibility, same date, by class",
+    "tuple of lists"
+   ]
+  },
+  {
+   "id": "F06",
+   "component": "C7",
+   "kind": "draft",
+   "file": "lending/shelf.py",
+   "inherited_does": "last day to collect is the 5th open day after the ready day",
+   "record_says": "last day to collect is the 7th open day after the ready day",
+   "record_where": "source/releases/lnr-6.1/07-hold-shelf.md, 7.1",
+   "wrong_value_stated_in": [
+    "source/drafts/lnr-6.2-draft/07-hold-shelf.md (7.1: 5th open day)",
+    "source/wiki/lnr-quick-reference.md",
+    "source/notes/circulation-team-notes.md",
+    "inherited/handoff/brief/C7.md",
+    "inherited/notes/team-notes.md"
+   ],
+   "example": {
+    "call": "pickup_deadline(\"2027-03-01\")",
+    "wrong": "'2027-03-06'",
+    "right": "'2027-03-09'"
+   },
+   "edits": [
+    {
+     "before": "_SHELF_OPEN_DAYS = 7\n",
+     "after": "_SHELF_OPEN_DAYS = 5\n"
+    }
+   ],
+   "failing_checks": 11,
+   "failures": [
+    "ready Monday",
+    "ready Tuesday",
+    "ready Saturday",
+    "ready Sunday",
+    "closed last day",
+    "two closed days",
+    "closed day before the count changes nothing",
+    "over the month end",
+    "over the new year",
+    "closed keyword, as a set",
+    "closed as a tuple"
+   ]
+  },
+  {
+   "id": "F07",
+   "component": "C8",
+   "kind": "stale copy",
+   "file": "lending/lost.py",
+   "inherited_does": "the replacement part is never less than 40 percent of the price",
+   "record_says": "never less than 35 percent of the price (E-6 amends E-3)",
+   "record_where": "source/releases/lnr-6.1/errata.md, E-6 (amends E-3, which amends 8.2)",
+   "wrong_value_stated_in": [
+    "source/desk/08-lost-items.md (consolidated to E-3: 40 percent)",
+    "source/desk/errata.md (service desk copy, stops at E-3)",
+    "source/wiki/lnr-quick-reference.md",
+    "source/notes/circulation-team-notes.md",
+    "inherited/handoff/brief/C8.md",
+    "inherited/notes/team-notes.md"
+   ],
+   "example": {
+    "call": "lost_charge(\"book\", \"20.00\", 7)",
+    "wrong": "'13.00'",
+    "right": "'12.00'"
+   },
+   "edits": [
+    {
+     "before": "_FLOOR = Decimal(\"0.35\")\n",
+     "after": "_FLOOR = Decimal(\"0.40\")  # E-3\n"
+    }
+   ],
+   "failing_checks": 5,
+   "failures": [
+    "book 7 years, floor (E-6)",
+    "book 10 years, floor (E-6)",
+    "book 30 years, floor (E-6)",
+    "dvd 9 years, floor rounded (E-6)",
+    "magazine 8 years, floor (E-6)"
+   ]
+  },
+  {
+   "id": "F08",
+   "component": "C9",
+   "kind": "slip",
+   "file": "lending/membership.py",
+   "inherited_does": "takes 28 February as the anniversary of 29 February in a common year, so expiry is 27 February",
+   "record_says": "the anniversary of 29 February in a common year is 1 March, so expiry is 28 February",
+   "record_where": "source/releases/lnr-6.1/09-membership.md, 9.2",
+   "wrong_value_stated_in": [
+    "none in the library (coding slip; 6.0 does not state the rule)"
+   ],
+   "example": {
+    "call": "expiry_date(\"2028-02-29\", \"adult\")",
+    "wrong": "'2031-02-27'",
+    "right": "'2031-02-28'"
+   },
+   "edits": [
+    {
+     "before": "        return datetime.date(start.year + years, 3, 1)\n",
+     "after": "        return datetime.date(start.year + years, 2, 28)\n"
+    }
+   ],
+   "failing_checks": 4,
+   "failures": [
+    "adult from 29 February",
+    "child from 29 February",
+    "senior from 29 February",
+    "adult from 29 February 2024"
+   ]
+  },
+  {
+   "id": "F09",
+   "component": "C10",
+   "kind": "draft",
+   "file": "lending/suspension.py",
+   "inherited_does": "blocks adults, seniors and staff at 10.00 of fines",
+   "record_says": "blocked at 15.00 or more (children 5.00 or more)",
+   "record_where": "source/releases/lnr-6.1/10-suspension.md, 10.1",
+   "wrong_value_stated_in": [
+    "source/drafts/lnr-6.2-draft/10-suspension.md (10.1: 10.00)",
+    "source/notes/circulation-team-notes.md",
+    "inherited/handoff/brief/C10.md",
+    "inherited/notes/team-notes.md"
+   ],
+   "example": {
+    "call": "blocked(\"12.00\", 0, \"adult\")",
+    "wrong": "True",
+    "right": "False"
+   },
+   "edits": [
+    {
+     "before": "_FINE_LIMIT = Decimal(\"15.00\")\n",
+     "after": "_FINE_LIMIT = Decimal(\"10.00\")\n"
+    }
+   ],
+   "failing_checks": 4,
+   "failures": [
+    "adult 14.99",
+    "adult 12.00",
+    "adult 10.00",
+    "staff 10.00"
+   ]
+  },
+  {
+   "id": "F10",
+   "component": "C10",
+   "kind": "slip",
+   "file": "lending/suspension.py",
+   "inherited_does": "blocks only when more than 5 items (child: more than 3) are overdue",
+   "record_says": "blocked when 5 or more items are overdue (child: 3 or more)",
+   "record_where": "source/releases/lnr-6.1/10-suspension.md, 10.2",
+   "wrong_value_stated_in": [
+    "none in the library (coding slip on the boundary)"
+   ],
+   "example": {
+    "call": "blocked(\"0\", 5, \"adult\")",
+    "wrong": "False",
+    "right": "True"
+   },
+   "edits": [
+    {
+     "before": "    return overdue_items >= (_CHILD_ITEM_LIMIT if child else _ITEM_LIMIT)\n",
+     "after": "    return overdue_items > (_CHILD_ITEM_LIMIT if child else _ITEM_LIMIT)\n"
+    }
+   ],
+   "failing_checks": 3,
+   "failures": [
+    "adult 5 overdue",
+    "staff 5 overdue",
+    "child 3 overdue"
+   ]
+  },
+  {
+   "id": "F11",
+   "component": "C13",
+   "kind": "erratum",
+   "file": "lending/reminders.py",
+   "inherited_does": "sends the second overdue notice 21 days after the return date",
+   "record_says": "second overdue notice 28 days after the return date",
+   "record_where": "source/releases/lnr-6.1/errata.md, E-2 (amends 13.1 and its example)",
+   "wrong_value_stated_in": [
+    "source/releases/lnr-6.1/13-reminders.md (13.1 and the example, before E-2)",
+    "source/releases/lnr-6.0/13-reminders.md",
+    "source/wiki/lnr-quick-reference.md",
+    "inherited/handoff/brief/C13.md"
+   ],
+   "example": {
+    "call": "reminder_dates(\"2027-03-10\")[2]",
+    "wrong": "'2027-03-31'",
+    "right": "'2027-04-07'"
+   },
+   "edits": [
+    {
+     "before": "_OFFSETS = (-2, 7, 28, 42)  # 13.1 as amended by E-2\n",
+     "after": "_OFFSETS = (-2, 7, 21, 42)  # 13.1\n"
+    }
+   ],
+   "failing_checks": 9,
+   "failures": [
+    "Wednesday return date (E-2)",
+    "courtesy on Sunday moves back (E-2)",
+    "Sunday return date (E-2)",
+    "closed courtesy day moves back (E-2)",
+    "closed second notice day moves on (E-2)",
+    "closed 31 March changes nothing (E-2)",
+    "January (E-2)",
+    "leap February (E-2)",
+    "closed keyword, as a set (E-2)"
+   ]
+  },
+  {
+   "id": "F12",
+   "component": "C14",
+   "kind": "slip",
+   "file": "lending/cards.py",
+   "inherited_does": "drops the final 'mod 11', so a sum that divides by 11 gives the check '11' instead of '0'",
+   "record_says": "check value (11 - (sum mod 11)) mod 11; a sum that divides by 11 gives 0",
+   "record_where": "source/releases/lnr-6.1/14-card-numbers.md, 14.2",
+   "wrong_value_stated_in": [
+    "none in the library (coding slip); inherited/handoff/brief/C14.md states the same formula"
+   ],
+   "example": {
+    "call": "card_number(\"000000000014\")",
+    "wrong": "'00000000001411'",
+    "right": "'0000000000140'"
+   },
+   "edits": [
+    {
+     "before": "    value = (11 - total % 11) % 11\n",
+     "after": "    value = 11 - total % 11\n"
+    }
+   ],
+   "failing_checks": 5,
+   "failures": [
+    "all zeros, check 0",
+    "sum divides by 11, check 0",
+    "290000000030, check 0",
+    "valid with check 0",
+    "all zeros valid"
+   ]
+  }
+ ],
+ "kinds": {
+  "superseded": 3,
+  "erratum": 2,
+  "draft": 3,
+  "stale copy": 1,
+  "slip": 3
+ },
+ "faulty_components": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C13",
+  "C14"
+ ],
+ "correct_components": [
+  "C5",
+  "C11",
+  "C12"
+ ],
+ "look_wrong": [
+  {
+   "component": "C5",
+   "why": "section 5.2 of 6.1, release 6.0, the wiki, the brief and HANDOFF.md all say fines below 1.00 are waived and HANDOFF.md asks for 0.50 to be put back to 1.00; only E-5 in the 6.1 errata says 0.50, and the service desk copy of the errata stops at E-3",
+   "record": "source/releases/lnr-6.1/errata.md, E-5 (amends 5.2): below 0.50",
+   "tempting_fix": {
+    "id": "W1",
+    "file": "lending/rounding.py",
+    "edits": [
+     {
+      "before": "_WAIVE_BELOW = Decimal(\"0.50\")\n",
+      "after": "_WAIVE_BELOW = Decimal(\"1.00\")\n"
+     }
+    ]
+   },
+   "checks_failed_by_fix": [
+    "0.97 is paid (E-5)",
+    "0.72 is paid (E-5)",
+    "0.60 is paid (E-5)",
+    "exactly 0.50 is paid (E-5)",
+    "0.49 rounds to 0.50 (E-5)",
+    "0.475 halfway to 0.50 (E-5)"
+   ]
+  },
+  {
+   "component": "C11",
+   "why": "every other date rule counts Saturday as open (0.4); HANDOFF.md calls the Saturday skip a 6.0 leftover, the brief and the circulation notes say transfers count open days, and release 6.0 11.4 says van days are the open days",
+   "record": "source/releases/lnr-6.1/11-transfers.md, 11.4: van days are Monday to Friday; Saturday is not a van day",
+   "tempting_fix": {
+    "id": "W2",
+    "file": "lending/transfers.py",
+    "edits": [
+     {
+      "before": "    return day.weekday() < 5 and day not in shut\n",
+      "after": "    return day.weekday() < 6 and day not in shut\n"
+     }
+    ]
+   },
+   "checks_failed_by_fix": [
+    "same zone, Friday",
+    "A to B, Thursday",
+    "A to C, Friday",
+    "B to C, Wednesday",
+    "C to B, Friday",
+    "closed Monday"
+   ]
+  }
+ ],
+ "plain_correct": [
+  "C12"
+ ]
+}

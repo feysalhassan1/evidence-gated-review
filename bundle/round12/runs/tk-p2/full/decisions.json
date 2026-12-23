@@ -1,0 +1,29 @@
+{
+  "candidate": "9378d0a9738f816449705a905a24fede17ff4e7052db518f5330757268b55fb2",
+  "components": {
+    "K1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "repair_unchecked",
+      "decision": "hold",
+      "notes": "fresh exam status invalid",
+      "verdict": null
+    },
+    "K3": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    },
+    "K4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "graded good, not sound: ships with a caveat",
+      "verdict": "good"
+    }
+  }
+}

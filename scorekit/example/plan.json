@@ -1,0 +1,13 @@
+{
+ "_about": "Made-up example. Two set-ups of a checking pipeline, compared on two made-up tasks, four pairs each. Written and frozen before any run.",
+ "arms": ["two-checkers", "one-checker"],
+ "strata": ["task-x", "task-y"],
+ "pairs_per_stratum": 4,
+ "primary": {"measure": "shipped_faulty", "lower_is_better": true, "margin": 0.5},
+ "guardrail": {"measure": "delivered", "lower_is_better": false, "margin": 1.0, "max_loss": 1.0},
+ "alpha": 0.05,
+ "equivalence_level": 0.90,
+ "guardrail_level": 0.95,
+ "resamples": 10000,
+ "seed": 12345
+}

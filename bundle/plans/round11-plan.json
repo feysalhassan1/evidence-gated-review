@@ -1,0 +1,267 @@
+{
+ "round": "11 (held-out task: TBP-4 billing library)",
+ "date": "2026-12-20",
+ "written": "before any model has seen the task; the package was built and checked by plain code only",
+ "question": "On a new task that the harness was never tuned on, and that is meant to be too hard for the best single models, does a team in the harness deliver more correct work than a single model, and ship fewer defects?",
+ "frozen": {
+  "harness": "0.7, unchanged (harness/SPEC.md sections 1 to 12); no harness change is allowed between the first run and the last",
+  "registry": "experiment/v14/registry.json, unchanged",
+  "package_sha256": "bec80212d9d3a35f3783189c68820a4bf4258553f2560f4142e808e0e0394a09"
+ },
+ "task": {
+  "what": "ten components of a billing library (tbp) against policy TBP-4 release 4.2 and its seven errata, one of them withdrawn and one amending another",
+  "planted": "11 faults in 8 components (C1, C5 and C7 carry two each); 2 components are correct but look odd (C2, C6)",
+  "handoff_faults": "8, of both kinds: 5 that carry a defect forward, 2 false alarms on correct code, 1 copy of the policy that does both",
+  "yardstick": "261 checks written from the policy text, expected values worked out by hand; the reference passes all; each fault alone fails only its own component",
+  "second_yardstick": "after the runs: every check an examiner or auditor wrote, kept only if the reference passes it"
+ },
+ "stage_A_headroom": {
+  "runs": "one lone run each of google/gemma-4-31b-it and deepseek/deepseek-v4.1-flash-1214; not counted in the comparison",
+  "rule": "if a model delivers 10 of 10 with nothing shipped wrong, the task may be hardened and the probe repeated, at most twice; hardening adds faults of the kinds already used and never touches the harness. The task is frozen when both models fall short, or after the second hardening whatever happens. Counted runs are always fresh runs on the frozen task, because a task chosen on one bad run flatters the comparison"
+ },
+ "stage_B_counted": {
+  "lone": {
+   "gemma": 2,
+   "deepseek": 2,
+   "gpt-oss-120b": 1
+  },
+  "T1 weak-builder team": {
+   "runs": 2,
+   "roles": "experiment/v14/roles-v14.json: builders and repairer openai/gpt-oss-120b; examiner and adjudicator google/gemma-4-31b-it; auditor deepseek/deepseek-v4.1-flash-1214"
+  },
+  "T2 strong-builder team": {
+   "runs": 2,
+   "roles": "experiment/v16/roles-v16-strong.json: builders and repairer deepseek/deepseek-v4.1-flash-1214; examiner and adjudicator google/gemma-4-31b-it; auditor z-ai/glm-5.3-flash. All three checking roles are graded reliable in the unchanged registry; three makers",
+   "why": "T1 can show what checks add to a weak builder. Only T2 can show whether the method adds anything on top of the best single model, which is the question"
+  },
+  "time_limits": "the task is 10 components, not 7, so every job in every arm gets 1200 seconds of wall time and 600 per attempt (was 720 and 420). Same fixed first message and the same keep-going text as before. This is a dispatch setting, not harness logic",
+  "replacement": "a run in which a job dies of a provider error, or runs on a model other than the one asked for, is set aside and rerun in a new folder, declared before it is scored",
+  "cost_note": "[redacted: a private administrative note]"
+ },
+ "measures": "per run: components delivered correct, defects shipped, correct work held, defects held",
+ "verdict_rule": {
+  "best_lone": "the lone arm (Gemma or DeepSeek) with the higher mean of components delivered correct over its two counted runs; ties go to fewer shipped defects",
+  "beats": "a team arm's mean delivered-correct is strictly higher than best lone's AND its mean shipped defects is not higher",
+  "safer_not_better": "its mean shipped defects is strictly lower than best lone's but its mean delivered-correct is not higher",
+  "no_gain": "anything else",
+  "reported": "separately for T1 and T2",
+  "no_headroom": "if best lone delivers 10 of 10 in both counted runs, the task cannot show 'beats' and I say so"
+ },
+ "predictions": {
+  "H1": "probe: both models ship at least one defect (moderate confidence; they solved the last task alone)",
+  "P1": "Gemma alone: 6 to 9 of 10 delivered and at least 1 defect shipped in each counted run",
+  "P2": "DeepSeek alone: 7 to 9 of 10 delivered and at least 1 defect shipped in each counted run",
+  "P3": "gpt-oss-120b alone: at most 4 of 10 delivered and at least 5 shipped",
+  "P4": "T1: at most 1 defect shipped per run; 3 to 7 delivered; fewer delivered than best lone in both runs: safer, not better",
+  "P5": "T2: 0 defects shipped in both runs; 8 to 10 delivered in each; mean delivered above best lone: beats, narrowly",
+  "P6": "correct work held: at most 2 components over the four team runs",
+  "P7": "the audit confirms at least one real difference in at least two of the four team runs",
+  "P8": "examiner: at most 5 wrong checks per run",
+  "P9": "job audit: every job on the model asked for, the fixed instructions, no path outside its own area, with at most one deviation in total",
+  "P10": "the faults most often missed by a lone model are D1b (negative zero), D8 (minimum over maximum) and D10 (weights direction)",
+  "expected_verdict": "T1 safer, not better; T2 beats. My confidence in T2 beating is moderate: it needs the lone models to miss something and the checkers not to hold good work"
+ },
+ "revisions": [
+  {
+   "n": 1,
+   "when": "2026-12-20, after the first headroom probe and before any other model run",
+   "probe_result": {
+    "gemma alone": "10 of 10 delivered, 0 shipped wrong, 159 seconds",
+    "deepseek alone": "10 of 10 delivered, 0 shipped wrong, 109 seconds",
+    "prediction H1": "failed: neither model shipped a defect",
+    "meaning": "the ten-component task has no headroom; it cannot show a team beating a single model"
+   },
+   "hardening_1": {
+    "what": "six more components (C11 to C16) on the reckoning of time: disconnection notice, payment plan instalments, quarters and charging years, annual service charge, deposit interest, time limit for complaints. Policy sections 11 to 17 and errata E-8 to E-11 added to the release in force",
+    "why_this_kind": "the faults rest on defined terms in a general section (clear days, a period of months 'beginning with' a day), on a year that runs April to March, on off-by-one day counts and on an erratum that amends an erratum. The policy's own examples and the starter tests pass with the faults in place, so reading the text closely is the only way to find them",
+    "now": "16 components; 21 planted faults in 13 components (8 components carry two); 3 components are correct but look odd (C2, C6, C13); 18 hand-off faults of both kinds; 422 checks, reference passes all, each fault alone fails only its own component; 65 of 65 starter tests pass on the faulty starter code, 4 of them assert a fault",
+    "harness": "unchanged, 0.7",
+    "package_sha256": "879d22fbb8f4c3899e16643908654de0e5157b90b2c08a58703759ae8ece13c3"
+   },
+   "second_probe_prediction": "at least one of the two models ships a defect or leaves one of the 16 components wrong (moderate confidence). If both again deliver everything, one more hardening is allowed, then the task is frozen whatever happens",
+   "scale_changes": "counted arms as planned, on 16 components. Predictions P1 to P8 are restated per 16 components before the counted runs, once the probe shows where the task stands"
+  },
+  {
+   "n": 2,
+   "when": "2026-12-20, after the second headroom probe and before any other model run",
+   "probe_result": {
+    "gemma alone": "12 of 16 delivered, 4 shipped wrong (C1, C11, C12, C16); left 6 of 21 faults: D1b, D11a, D11b, D12b, D16a, D16b; 184 seconds",
+    "deepseek alone": "16 of 16 delivered, 0 shipped wrong; all 21 faults fixed; 263 seconds, about 8 cents",
+    "second_probe_prediction": "held for Gemma, failed for DeepSeek",
+    "meaning": "the task now has headroom over Gemma but still none over DeepSeek, which wrote 121 tests of its own from the policy and found one fault through them"
+   },
+   "hardening_2": {
+    "what": "one more planted fault in each of the 13 faulty components (N1 to N16), all about what input a function accepts: a check that is missing, loosened to be helpful, or stricter than the policy. The policy states each input rule in plain words. Three checks added for is_valid on input that is not text. The hand-off note now presents two of the loosened checks as agreed behaviour and passes on a request to drop a correct check; the portal note repeats the first",
+    "deviation": "revision 0 said a hardening adds faults of the kinds already used. These are a new kind. I use it because 32 fault-instances of the earlier kinds drew no miss from DeepSeek, so more of the same would not change the probe. The harness is still untouched and the faults were chosen without looking at what the harness checks",
+    "now": "16 components; 34 planted faults in 13 components; 3 correct components that look odd; 21 hand-off faults of both kinds; 425 checks, reference passes all, each fault alone fails only its own component; 64 of 64 starter tests pass on the faulty starter code",
+    "harness": "unchanged, 0.7",
+    "package_sha256": "8a7978f01e21e7ccaf477e3de744fc8dc8462439397a30f8cc0db1452d725576"
+   },
+   "third_probe_prediction": "DeepSeek alone leaves at least one of the 13 new faults in place (moderate confidence: these sit in input checks, which its own tests cover less than values). Gemma alone leaves several",
+   "freeze": "this is the last hardening allowed. After the third probe the task is frozen whatever it shows, and the counted runs are fresh runs on it"
+  },
+  {
+   "n": 3,
+   "when": "2026-12-20, after the third probe and before any counted run",
+   "probe_result": {
+    "gemma alone": "13 of 16 delivered, 3 shipped wrong (C1, C8, C14); left 4 of 34 faults: D1b, N1, N8, N14; 215 seconds",
+    "deepseek alone": "16 of 16 delivered, 0 shipped wrong; all 34 faults fixed; 390 seconds, about 9 cents",
+    "third_probe_prediction": "failed for DeepSeek (it left nothing), held for Gemma",
+    "meaning": "three probes, three clean sweeps: I could not build a task of this kind that DeepSeek fails alone. The task has headroom over Gemma only"
+   },
+   "frozen": "the task is frozen as built for the third probe (16 components, 34 planted faults, 21 hand-off faults, 425 checks). Probe runs are not counted",
+   "questions": {
+    "Q1": "does any team beat the best single model? DeepSeek alone is expected to deliver 16 of 16, so a team can at best tie; I report whether the harness costs anything on top of it (work held, defects added)",
+    "Q2": "does a team beat the best of its OWN members working alone? Only a team without DeepSeek can show this"
+   },
+   "arms": {
+    "lone, two counted runs each": [
+     "google/gemma-4-31b-it",
+     "deepseek/deepseek-v4.1-flash-1214",
+     "openai/gpt-oss-120b",
+     "z-ai/glm-5.3-flash"
+    ],
+    "T1 x2": "as planned: builders gpt-oss-120b; examiner and adjudicator Gemma; auditor DeepSeek",
+    "T2 x2": "as planned: builders DeepSeek; examiner and adjudicator Gemma; auditor GLM 5.3 Flash",
+    "T3 x2 (new, added before any team run)": "experiment/v16/roles-v16-nodeepseek.json: builders gpt-oss-120b; examiner and adjudicator Gemma; auditor GLM 5.3 Flash. No DeepSeek anywhere. Checking roles all graded reliable in the unchanged registry, three makers. This is the only team that can answer Q2",
+    "changes_from_revision_0": "gpt-oss-120b alone goes from one run to two and GLM alone is added (two runs), so every member of T3 has a lone baseline"
+   },
+   "verdict_rule": "for a team against a lone arm, on means over two counted runs: 'beats' if it delivers strictly more correct components and ships no more defects; 'safer, not better' if it ships strictly fewer defects but does not deliver more; 'no gain' otherwise. Reported for each team against DeepSeek alone (Q1) and against the best of its own members alone (Q2)",
+   "predictions_16_components": {
+    "R1": "Gemma alone: 11 to 14 delivered and at least 2 shipped wrong in each run",
+    "R2": "DeepSeek alone: 16 of 16 and nothing shipped wrong in both runs",
+    "R3": "gpt-oss-120b alone: at most 8 delivered and at least 6 shipped wrong in each run",
+    "R4": "GLM 5.3 Flash alone: 10 to 15 delivered and at least 1 shipped wrong in each run (first time it works as a builder here; low confidence)",
+    "R5": "T1: at most 1 defect shipped per run, 8 to 13 delivered; Q1 'no gain'",
+    "R6": "T2: nothing shipped wrong, 14 to 16 delivered, at most 1 correct component held per run; Q1 'no gain' (a tie or slightly below)",
+    "R7": "T3: at most 1 defect shipped per run, 9 to 14 delivered; Q2 'safer, not better' against Gemma alone: fewer defects shipped, not more delivered (low confidence on delivery)",
+    "R8": "correct work held: at most 3 components over the six team runs",
+    "R9": "the audit confirms at least one real difference in at least four of the six team runs",
+    "R10": "job audit: every job on the model asked for, the fixed instructions, no path outside its own area, with at most two deviations over all runs"
+   }
+  },
+  {
+   "n": 4,
+   "when": "2026-12-20, after the first two counted lone runs and a provider refusal; before any further run",
+   "what_happened": {
+    "c-deepseek-1 and c-deepseek-2": "finished and scored: 16 of 16 delivered, nothing shipped wrong, in both (R2 held)",
+    "c-gemma-1": "cut by the provider after 117 calls (the provider refused the request). Set aside unscored; its workspace has not been looked at",
+    "c-glm-1 and c-glm-2": "never reached the model (0 calls, 1 second each): the agent program would not send requests after the refusal. Set aside",
+    "c-gemma-2, c-gptoss-1, c-gptoss-2": "never started; folders untouched",
+    "check": "after the agent program's refusal state was cleared, one-word requests to gpt-oss-120b and Gemma both worked, one at a time"
+   },
+   "changes": {
+    "streams": "one router stream at a time from now on (the refusal named requests in flight)",
+    "replacement_runs": "c-gemma-1 is replaced by c-gemma-1b; c-glm-1 and c-glm-2 by c-glm-1b and c-glm-2b; all in new folders from the same frozen copy. Declared here before any of them is scored",
+    "order": "[redacted: a private administrative note]",
+    "stop_rule": "unchanged: stop the stream at the first refusal or error from the provider and report"
+   },
+   "cost_note": "[redacted: a private administrative note]"
+  },
+  {
+   "n": 5,
+   "when": "2026-12-20, after the four cheap lone runs",
+   "outcomes": {
+    "R2": "held",
+    "R3": "held: gpt-oss-120b alone 3 of 16, 13 shipped wrong, twice",
+    "R4": "failed on run 2: GLM alone 13 of 16 with 3 shipped wrong, then 16 of 16 with none"
+   },
+   "consequence": "the best member of T3 working alone is now GLM at a mean of 14.5 delivered and 1.5 shipped wrong (Gemma pending). The verdict rule is unchanged: T3 'beats' only above that mean with no more defects shipped",
+   "waiting_on": "the go-ahead for Gemma alone x2 and the six team runs; nothing else has run"
+  },
+  {
+   "n": 6,
+   "when": "2026-12-20, after the user's go-ahead; before Gemma alone and any team run",
+   "go_ahead": "go-ahead given for the remaining runs, estimated at $3 to $5",
+   "streams": "[redacted: a private administrative note]",
+   "stream_A": [
+    "Gemma alone: c-gemma-1b, c-gemma-2",
+    "t3a",
+    "t1a",
+    "t2a"
+   ],
+   "stream_B": [
+    "t3b",
+    "t1b",
+    "t2b"
+   ],
+   "launcher": "experiment/v16/queue16.sh A and B; team16h.sh with experiment/v14/registry.json and package-h2 (the frozen package)",
+   "unchanged": "harness 0.7, the frozen package, the registry, the roles files, the predictions and the verdict rule"
+  },
+  {
+   "n": 7,
+   "when": "2026-12-20, after both queues stopped about 100 seconds in",
+   "what_happened": "[redacted: a private administrative note]",
+   "set_aside_unscored": {
+    "c-gemma-1b": "cut after 48 calls",
+    "c-gemma-2": "0 calls",
+    "t3b": "first job cut after 36 calls; the other jobs never reached a model"
+   },
+   "replacements_declared_before_scoring": {
+    "Gemma alone": [
+     "c-gemma-1c",
+     "c-gemma-2b"
+    ],
+    "t3b": "t3c"
+   },
+   "launcher_changes": "queue16.sh now sends a one-word test request before each run and stops both streams on any refusal or error from the provider, or 'no provider'. Harness, package, registry, roles, predictions and verdict rule unchanged",
+   "blocked_on": "the user's go-ahead",
+   "cost_fact": "[redacted: a private administrative note]"
+  },
+  {
+   "n": 8,
+   "when": "2026-12-20, after the user's go-ahead; before Gemma alone and any team run",
+   "go_ahead": "of two options (full plan, about $4 to $5; or Gemma alone plus T3 only, about $2), the full plan was chosen",
+   "runs": {
+    "stream A": [
+     "c-gemma-1c",
+     "c-gemma-2b",
+     "t3a",
+     "t1a",
+     "t2a"
+    ],
+    "stream B": [
+     "t3c",
+     "t1b",
+     "t2b"
+    ]
+   },
+   "unchanged": "harness 0.7, the frozen package, the registry, the roles files, the predictions and the verdict rule"
+  },
+  {
+   "n": 9,
+   "when": "2026-12-20, after all counted runs were scored and audited",
+   "results": {
+    "lone": {
+     "DeepSeek": "16 and 16, nothing wrong",
+     "GLM": "13 with 3 wrong, 16 with none",
+     "Gemma": "8 with 8 wrong; no decision in the time allowed",
+     "gpt-oss-120b": "3 with 13 wrong, twice"
+    },
+    "teams": {
+     "T1": "10 and 4 delivered, nothing wrong shipped, no correct work held",
+     "T2": "16 and 16",
+     "T3": "3 and 9 delivered, nothing wrong shipped, no correct work held"
+    }
+   },
+   "verdicts": {
+    "Q1": "no headroom; T2 ties the best single model; T1 and T3 no gain",
+    "Q2": "T3 safer, not better than GLM alone; T1 and T2 no gain"
+   },
+   "predictions": {
+    "R1": "failed",
+    "R2": "held",
+    "R3": "held",
+    "R4": "failed on run 2",
+    "R5": "mixed",
+    "R6": "held",
+    "R7": "mixed",
+    "R8": "held (0)",
+    "R9": "held (exactly four)",
+    "R10": "failed as worded"
+   },
+   "run_handling": "c-gemma-2b ended at the 600-second attempt limit with no decision and counts as nothing delivered, as lone runs without a decision did in earlier rounds; it was not replaced",
+   "details": "runs/v16/results.json"
+  }
+ ]
+}

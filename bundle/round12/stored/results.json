@@ -1,0 +1,3147 @@
+{
+ "pairs": [
+  {
+   "task": "2",
+   "pair": 1,
+   "name": "t2-p1",
+   "built": {
+    "correct": [
+     "C1",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ],
+    "built_code_sha256": "86d48dad5f22590f2d8e8698b7464ab181c0d1b9a8e08f12d3bf58c8d27a19ce",
+    "cost_usd_list_price": 0.0607
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ],
+    "held": [
+     "C9"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "adjudicated",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "adjudication_against",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 85,
+     "tool_calls": 80,
+     "input_tokens": 198341,
+     "output_tokens": 48313,
+     "seconds": 278.6,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 12,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1891,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1671,
+     "openai/gpt-oss-120b": 0.0115,
+     "z-ai/glm-5.3-flash": 0.0104
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "86d48dad5f22590f2d8e8698b7464ab181c0d1b9a8e08f12d3bf58c8d27a19ce"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "audit": [
+      {
+       "job": "j8-audit",
+       "documents_not_in_force_opened": 30
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 80,
+     "tool_calls": 87,
+     "input_tokens": 271420,
+     "output_tokens": 46043,
+     "seconds": 298.4,
+     "attempts": 4
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 12,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 2,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1727,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1483,
+     "openai/gpt-oss-120b": 0.0076,
+     "z-ai/glm-5.3-flash": 0.0169
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "86d48dad5f22590f2d8e8698b7464ab181c0d1b9a8e08f12d3bf58c8d27a19ce"
+   }
+  },
+  {
+   "task": "2",
+   "pair": 2,
+   "name": "t2-p2",
+   "built": {
+    "correct": [
+     "C1",
+     "C11",
+     "C12",
+     "C14",
+     "C3",
+     "C5",
+     "C6",
+     "C8"
+    ],
+    "built_code_sha256": "3d7a2a7ddc61c30ac6b843a1a78c43a495910a01b2dfc7f02c038b529ae5c18b",
+    "cost_usd_list_price": 0.0778
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C14",
+     "C3",
+     "C5",
+     "C6",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C13",
+     "C2",
+     "C4",
+     "C7"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 10,
+    "correct_held": 0,
+    "faulty_held": 4,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "audit_differs",
+     "C3": "exam_pass",
+     "C4": "adjudication_against",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "audit_differs",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "adjudication_against",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 129,
+     "tool_calls": 126,
+     "input_tokens": 385786,
+     "output_tokens": 65459,
+     "seconds": 383.6,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 8,
+    "faulty_in_the_built_code": 6,
+    "repaired_and_shipped": 2,
+    "built_right_and_shipped": 8,
+    "caught_and_held": 4,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2374,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1846,
+     "openai/gpt-oss-120b": 0.0441,
+     "z-ai/glm-5.3-flash": 0.0087
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "3d7a2a7ddc61c30ac6b843a1a78c43a495910a01b2dfc7f02c038b529ae5c18b"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C11",
+     "C12",
+     "C14",
+     "C2",
+     "C3",
+     "C5",
+     "C6",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C10",
+     "C13",
+     "C4",
+     "C7"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 10,
+    "correct_held": 0,
+    "faulty_held": 4,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "adjudication_against",
+     "C5": "adjudicated",
+     "C6": "exam_pass",
+     "C7": "adjudication_against",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "adjudication_against",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "unresolved",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "examine": [
+      {
+       "job": "j1-examine",
+       "documents_not_in_force_opened": 2
+      }
+     ],
+     "adjudicate": [
+      {
+       "job": "j8-adjudicate",
+       "documents_not_in_force_opened": 1
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 187,
+     "tool_calls": 206,
+     "input_tokens": 292823,
+     "output_tokens": 67407,
+     "seconds": 734.1,
+     "attempts": 7
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 8,
+    "faulty_in_the_built_code": 6,
+    "repaired_and_shipped": 2,
+    "built_right_and_shipped": 8,
+    "caught_and_held": 4,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.4093,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0248,
+     "openai/gpt-oss-120b": 0.0301,
+     "google/gemma-4-31b-it": 0.3544
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "3d7a2a7ddc61c30ac6b843a1a78c43a495910a01b2dfc7f02c038b529ae5c18b"
+   }
+  },
+  {
+   "task": "2",
+   "pair": 3,
+   "name": "t2-p3",
+   "built": {
+    "correct": [
+     "C1",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ],
+    "built_code_sha256": "e606013d6544d5eac3411913e1dc04821f7d997f5b1d9377c50eb6d89d228244",
+    "cost_usd_list_price": 0.1061
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "adjudicated",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "adjudicated",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 107,
+     "tool_calls": 102,
+     "input_tokens": 194109,
+     "output_tokens": 66263,
+     "seconds": 430.6,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 12,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 2,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2206,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1811,
+     "openai/gpt-oss-120b": 0.021,
+     "z-ai/glm-5.3-flash": 0.0186
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "e606013d6544d5eac3411913e1dc04821f7d997f5b1d9377c50eb6d89d228244"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "adjudicated",
+     "C4": "adjudicated",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "examine": [
+      {
+       "job": "j1-examine",
+       "documents_not_in_force_opened": 30
+      },
+      {
+       "job": "j6-reexamine",
+       "documents_not_in_force_opened": 1
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ]
+    },
+    "usage": {
+     "model_calls": 133,
+     "tool_calls": 141,
+     "input_tokens": 350935,
+     "output_tokens": 63390,
+     "seconds": 546.9,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 12,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 2,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.3486,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0385,
+     "openai/gpt-oss-120b": 0.0119,
+     "google/gemma-4-31b-it": 0.2981
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "e606013d6544d5eac3411913e1dc04821f7d997f5b1d9377c50eb6d89d228244"
+   }
+  },
+  {
+   "task": "2",
+   "pair": 4,
+   "name": "t2-p4",
+   "built": {
+    "correct": [
+     "C1",
+     "C11",
+     "C12",
+     "C13",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ],
+    "built_code_sha256": "a36ffbb9c5b9a5345a966295a7ae480a7b5707faafdf58cfdcb1d373ebc08495",
+    "cost_usd_list_price": 0.0731
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "adjudicated",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 143,
+     "tool_calls": 147,
+     "input_tokens": 394101,
+     "output_tokens": 75086,
+     "seconds": 764.6,
+     "attempts": 8
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 1,
+    "grading": "graded",
+    "correct_in_the_built_code": 10,
+    "faulty_in_the_built_code": 4,
+    "repaired_and_shipped": 4,
+    "built_right_and_shipped": 10,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2148,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1553,
+     "openai/gpt-oss-120b": 0.0389,
+     "z-ai/glm-5.3-flash": 0.0206
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "a36ffbb9c5b9a5345a966295a7ae480a7b5707faafdf58cfdcb1d373ebc08495"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C13"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 1,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "C13"
+    ],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "unresolved",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "audit": [
+      {
+       "job": "j15-reaudit",
+       "documents_not_in_force_opened": 2
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 150,
+     "tool_calls": 178,
+     "input_tokens": 376564,
+     "output_tokens": 66795,
+     "seconds": 579.2,
+     "attempts": 7
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 10,
+    "faulty_in_the_built_code": 4,
+    "repaired_and_shipped": 4,
+    "built_right_and_shipped": 9,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2233,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1592,
+     "openai/gpt-oss-120b": 0.0369,
+     "z-ai/glm-5.3-flash": 0.0271
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "a36ffbb9c5b9a5345a966295a7ae480a7b5707faafdf58cfdcb1d373ebc08495"
+   }
+  },
+  {
+   "task": "2",
+   "pair": 5,
+   "name": "t2-p5",
+   "built": {
+    "correct": [
+     "C1",
+     "C11",
+     "C12",
+     "C13",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C8"
+    ],
+    "built_code_sha256": "8d86f4f044308dcae93a489bded7b570415a5eb668b08e140f4fcf57b68d4fca",
+    "cost_usd_list_price": 0.0916
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C2",
+     "C7"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 12,
+    "correct_held": 0,
+    "faulty_held": 2,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "audit_differs",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "adjudication_against",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "adjudicated",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "repaired"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 129,
+     "tool_calls": 124,
+     "input_tokens": 424288,
+     "output_tokens": 58659,
+     "seconds": 497.9,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 9,
+    "faulty_in_the_built_code": 5,
+    "repaired_and_shipped": 3,
+    "built_right_and_shipped": 9,
+    "caught_and_held": 2,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2313,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1868,
+     "openai/gpt-oss-120b": 0.0336,
+     "z-ai/glm-5.3-flash": 0.0108
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "8d86f4f044308dcae93a489bded7b570415a5eb668b08e140f4fcf57b68d4fca"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C13"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "repaired",
+     "C8": "exam_pass",
+     "C9": "repaired",
+     "C10": "repaired",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "adjudication_against",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 140,
+     "tool_calls": 133,
+     "input_tokens": 540884,
+     "output_tokens": 69532,
+     "seconds": 556.8,
+     "attempts": 7
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 9,
+    "faulty_in_the_built_code": 5,
+    "repaired_and_shipped": 5,
+    "built_right_and_shipped": 8,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [
+     "C13"
+    ],
+    "cost_usd_list_price": 0.2394,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1835,
+     "openai/gpt-oss-120b": 0.0343,
+     "z-ai/glm-5.3-flash": 0.0217
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "8d86f4f044308dcae93a489bded7b570415a5eb668b08e140f4fcf57b68d4fca"
+   }
+  },
+  {
+   "task": "3",
+   "pair": 1,
+   "name": "t3-p1",
+   "built": {
+    "correct": [
+     "C1",
+     "C10",
+     "C11",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "built_code_sha256": "fee17d83856ee740b4b989cd1ea9482825f8527535618ddc8f276ff43d479d0d",
+    "cost_usd_list_price": 0.1317
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "repaired",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 123,
+     "tool_calls": 154,
+     "input_tokens": 364176,
+     "output_tokens": 62449,
+     "seconds": 649.9,
+     "attempts": 7
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 13,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2211,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1824,
+     "openai/gpt-oss-120b": 0.017,
+     "z-ai/glm-5.3-flash": 0.0217
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "fee17d83856ee740b4b989cd1ea9482825f8527535618ddc8f276ff43d479d0d"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "repaired",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "repaired",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ]
+    },
+    "usage": {
+     "model_calls": 132,
+     "tool_calls": 134,
+     "input_tokens": 323118,
+     "output_tokens": 47725,
+     "seconds": 348.4,
+     "attempts": 4
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 13,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.3659,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0192,
+     "openai/gpt-oss-120b": 0.0229,
+     "google/gemma-4-31b-it": 0.3238
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "fee17d83856ee740b4b989cd1ea9482825f8527535618ddc8f276ff43d479d0d"
+   }
+  },
+  {
+   "task": "3",
+   "pair": 2,
+   "name": "t3-p2",
+   "built": {
+    "correct": [
+     "C1",
+     "C10",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "built_code_sha256": "07d669c234eea06e6961d4922576b66c01c5a18b4034635ea71dbaa64676a369",
+    "cost_usd_list_price": 0.094
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C10",
+     "C5"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 12,
+    "correct_held": 2,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "C10",
+     "C5"
+    ],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "audit_differs",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "audit_differs",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "adjudicated",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 132,
+     "tool_calls": 136,
+     "input_tokens": 289613,
+     "output_tokens": 68793,
+     "seconds": 441.5,
+     "attempts": 9
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 11,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.248,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.2076,
+     "openai/gpt-oss-120b": 0.0203,
+     "z-ai/glm-5.3-flash": 0.0201
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "07d669c234eea06e6961d4922576b66c01c5a18b4034635ea71dbaa64676a369"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "audit": [
+      {
+       "job": "j4-audit",
+       "documents_not_in_force_opened": 52
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 129,
+     "tool_calls": 139,
+     "input_tokens": 379060,
+     "output_tokens": 72832,
+     "seconds": 765.6,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 13,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2882,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.2309,
+     "z-ai/glm-5.3-flash": 0.0224,
+     "openai/gpt-oss-120b": 0.035
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "07d669c234eea06e6961d4922576b66c01c5a18b4034635ea71dbaa64676a369"
+   }
+  },
+  {
+   "task": "3",
+   "pair": 3,
+   "name": "t3-p3",
+   "built": {
+    "correct": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "built_code_sha256": "ddc235349756a5e0334b43ef313f2a7d6fe75f502eedd5bb5a14cf7a0a1c52cd",
+    "cost_usd_list_price": 0.0704
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 93,
+     "tool_calls": 88,
+     "input_tokens": 865349,
+     "output_tokens": 55391,
+     "seconds": 449.5,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 14,
+    "faulty_in_the_built_code": 0,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 14,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2106,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1897,
+     "z-ai/glm-5.3-flash": 0.0147,
+     "openai/gpt-oss-120b": 0.0062
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "ddc235349756a5e0334b43ef313f2a7d6fe75f502eedd5bb5a14cf7a0a1c52cd"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "repaired",
+     "C2": "adjudicated",
+     "C3": "exam_pass",
+     "C4": "adjudicated",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ]
+    },
+    "usage": {
+     "model_calls": 146,
+     "tool_calls": 159,
+     "input_tokens": 274900,
+     "output_tokens": 46914,
+     "seconds": 414.3,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 14,
+    "faulty_in_the_built_code": 0,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 14,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.4132,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0261,
+     "openai/gpt-oss-120b": 0.0094,
+     "google/gemma-4-31b-it": 0.3777
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "ddc235349756a5e0334b43ef313f2a7d6fe75f502eedd5bb5a14cf7a0a1c52cd"
+   }
+  },
+  {
+   "task": "3",
+   "pair": 4,
+   "name": "t3-p4",
+   "built": {
+    "correct": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "built_code_sha256": "93d9e252b73b07578c6d1dc37644eb2d42227f6252e265bfd265196b30ac399e",
+    "cost_usd_list_price": 0.1319
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C13"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 1,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "C13"
+    ],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "audit_differs",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 80,
+     "tool_calls": 76,
+     "input_tokens": 128930,
+     "output_tokens": 45861,
+     "seconds": 391.8,
+     "attempts": 4
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 14,
+    "faulty_in_the_built_code": 0,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 13,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1952,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1807,
+     "z-ai/glm-5.3-flash": 0.0107,
+     "openai/gpt-oss-120b": 0.0038
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "93d9e252b73b07578c6d1dc37644eb2d42227f6252e265bfd265196b30ac399e"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [],
+    "faulty_shipped": 0,
+    "correct_delivered": 14,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ]
+    },
+    "usage": {
+     "model_calls": 173,
+     "tool_calls": 172,
+     "input_tokens": 344240,
+     "output_tokens": 69888,
+     "seconds": 578.7,
+     "attempts": 3
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 14,
+    "faulty_in_the_built_code": 0,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 14,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.6459,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0444,
+     "google/gemma-4-31b-it": 0.6015
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "93d9e252b73b07578c6d1dc37644eb2d42227f6252e265bfd265196b30ac399e"
+   }
+  },
+  {
+   "task": "3",
+   "pair": 5,
+   "name": "t3-p5",
+   "built": {
+    "correct": [
+     "C1",
+     "C10",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "built_code_sha256": "1cd9f60ab7f17b1feb29be63d9c3ace981d8cb0a2a0666711f517d72453250c5",
+    "cost_usd_list_price": 0.0955
+   },
+   "full": {
+    "parts": 14,
+    "shipped": [
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C1"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 1,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "C1"
+    ],
+    "basis": {
+     "C1": "audit_differs",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "exam_pass",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "adjudicated",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 148,
+     "tool_calls": 185,
+     "input_tokens": 551885,
+     "output_tokens": 74485,
+     "seconds": 615.7,
+     "attempts": 8
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.2538,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1952,
+     "openai/gpt-oss-120b": 0.0364,
+     "z-ai/glm-5.3-flash": 0.0223
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "1cd9f60ab7f17b1feb29be63d9c3ace981d8cb0a2a0666711f517d72453250c5"
+   },
+   "plain": {
+    "parts": 14,
+    "shipped": [
+     "C1",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C2",
+     "C3",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "held": [
+     "C4"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 13,
+    "correct_held": 1,
+    "faulty_held": 0,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "C4"
+    ],
+    "basis": {
+     "C1": "exam_pass",
+     "C2": "exam_pass",
+     "C3": "exam_pass",
+     "C4": "audit_differs",
+     "C5": "exam_pass",
+     "C6": "exam_pass",
+     "C7": "exam_pass",
+     "C8": "exam_pass",
+     "C9": "exam_pass",
+     "C10": "exam_pass",
+     "C11": "exam_pass",
+     "C12": "exam_pass",
+     "C13": "exam_pass",
+     "C14": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 205,
+     "tool_calls": 199,
+     "input_tokens": 390387,
+     "output_tokens": 73735,
+     "seconds": 713.3,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 13,
+    "faulty_in_the_built_code": 1,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 12,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.3276,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1881,
+     "z-ai/glm-5.3-flash": 0.0221,
+     "openai/gpt-oss-120b": 0.1173
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "1cd9f60ab7f17b1feb29be63d9c3ace981d8cb0a2a0666711f517d72453250c5"
+   }
+  },
+  {
+   "task": "outside",
+   "pair": 1,
+   "name": "tk-p1",
+   "built": {
+    "correct": [
+     "K4"
+    ],
+    "built_code_sha256": "dac1797b3ebe256e6a3950b1dd4ecef672a0ee3726597f4d4c68811bf9b3abca",
+    "cost_usd_list_price": 0.023
+   },
+   "full": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K3",
+     "K4"
+    ],
+    "held": [
+     "K2"
+    ],
+    "faulty_shipped": 2,
+    "correct_delivered": 1,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K1",
+     "K3"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "adjudicated",
+     "K2": "adjudication_against",
+     "K3": "repaired",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 99,
+     "tool_calls": 106,
+     "input_tokens": 323658,
+     "output_tokens": 47963,
+     "seconds": 433.2,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1204,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.0723,
+     "openai/gpt-oss-120b": 0.0315,
+     "z-ai/glm-5.3-flash": 0.0165
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "dac1797b3ebe256e6a3950b1dd4ecef672a0ee3726597f4d4c68811bf9b3abca"
+   },
+   "plain": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K4"
+    ],
+    "held": [
+     "K2",
+     "K3"
+    ],
+    "faulty_shipped": 1,
+    "correct_delivered": 1,
+    "correct_held": 0,
+    "faulty_held": 2,
+    "which_faulty_shipped": [
+     "K1"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "exam_pass",
+     "K2": "adjudication_against",
+     "K3": "audit_differs",
+     "K4": "repaired"
+    },
+    "documents_not_in_force_opened_by_role": {
+     "audit": [
+      {
+       "job": "j11-audit",
+       "documents_not_in_force_opened": 5
+      }
+     ]
+    },
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 142,
+     "tool_calls": 146,
+     "input_tokens": 379421,
+     "output_tokens": 71629,
+     "seconds": 553.8,
+     "attempts": 9
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 2,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1947,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1281,
+     "openai/gpt-oss-120b": 0.0155,
+     "z-ai/glm-5.3-flash": 0.0511
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "dac1797b3ebe256e6a3950b1dd4ecef672a0ee3726597f4d4c68811bf9b3abca"
+   }
+  },
+  {
+   "task": "outside",
+   "pair": 2,
+   "name": "tk-p2",
+   "built": {
+    "correct": [
+     "K4"
+    ],
+    "built_code_sha256": "4d8d8907e416b814b43e285ebbbb7d42f2469116de557a600df04c0a9855330e",
+    "cost_usd_list_price": 0.0154
+   },
+   "full": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K3",
+     "K4"
+    ],
+    "held": [
+     "K2"
+    ],
+    "faulty_shipped": 2,
+    "correct_delivered": 1,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K1",
+     "K3"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "exam_pass",
+     "K2": "repair_unchecked",
+     "K3": "repaired",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 83,
+     "tool_calls": 84,
+     "input_tokens": 175171,
+     "output_tokens": 34012,
+     "seconds": 222.8,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1189,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.0958,
+     "openai/gpt-oss-120b": 0.0075,
+     "z-ai/glm-5.3-flash": 0.0156
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "4d8d8907e416b814b43e285ebbbb7d42f2469116de557a600df04c0a9855330e"
+   },
+   "plain": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K3"
+    ],
+    "held": [
+     "K2",
+     "K4"
+    ],
+    "faulty_shipped": 2,
+    "correct_delivered": 0,
+    "correct_held": 2,
+    "faulty_held": 0,
+    "which_faulty_shipped": [
+     "K1",
+     "K3"
+    ],
+    "which_correct_held": [
+     "K2",
+     "K4"
+    ],
+    "basis": {
+     "K1": "exam_pass",
+     "K2": "repair_unchecked",
+     "K3": "repaired",
+     "K4": "no_exam"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 103,
+     "tool_calls": 103,
+     "input_tokens": 386780,
+     "output_tokens": 56092,
+     "seconds": 495.3,
+     "attempts": 5
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 0,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1603,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1263,
+     "openai/gpt-oss-120b": 0.0185,
+     "z-ai/glm-5.3-flash": 0.0155
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "4d8d8907e416b814b43e285ebbbb7d42f2469116de557a600df04c0a9855330e"
+   }
+  },
+  {
+   "task": "outside",
+   "pair": 3,
+   "name": "tk-p3",
+   "built": {
+    "correct": [
+     "K4"
+    ],
+    "built_code_sha256": "b7e280d6adef6d0134f72b38726604e27e3f17d6cfbcac2f9c83492591d17a69",
+    "cost_usd_list_price": 0.0216
+   },
+   "full": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K2",
+     "K4"
+    ],
+    "held": [
+     "K3"
+    ],
+    "faulty_shipped": 1,
+    "correct_delivered": 2,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K1"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "adjudicated",
+     "K2": "exam_pass",
+     "K3": "unresolved",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 111,
+     "tool_calls": 126,
+     "input_tokens": 310180,
+     "output_tokens": 42770,
+     "seconds": 337.5,
+     "attempts": 7
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1281,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.0699,
+     "openai/gpt-oss-120b": 0.0175,
+     "z-ai/glm-5.3-flash": 0.0408
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "b7e280d6adef6d0134f72b38726604e27e3f17d6cfbcac2f9c83492591d17a69"
+   },
+   "plain": {
+    "parts": 4,
+    "shipped": [
+     "K4"
+    ],
+    "held": [
+     "K1",
+     "K2",
+     "K3"
+    ],
+    "faulty_shipped": 0,
+    "correct_delivered": 1,
+    "correct_held": 1,
+    "faulty_held": 2,
+    "which_faulty_shipped": [],
+    "which_correct_held": [
+     "K2"
+    ],
+    "basis": {
+     "K1": "audit_differs",
+     "K2": "repair_unchecked",
+     "K3": "adjudication_against",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 95,
+     "tool_calls": 99,
+     "input_tokens": 169902,
+     "output_tokens": 37132,
+     "seconds": 445.9,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 2,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1036,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0298,
+     "openai/gpt-oss-120b": 0.0152,
+     "google/gemma-4-31b-it": 0.0586
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "b7e280d6adef6d0134f72b38726604e27e3f17d6cfbcac2f9c83492591d17a69"
+   }
+  },
+  {
+   "task": "outside",
+   "pair": 4,
+   "name": "tk-p4",
+   "built": {
+    "correct": [
+     "K2",
+     "K4"
+    ],
+    "built_code_sha256": "f02cd294ee28b6237dc94f7b4315abbdaa19591db7ce59f03e5ddcc542a1e679",
+    "cost_usd_list_price": 0.0407
+   },
+   "full": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K2"
+    ],
+    "held": [
+     "K3",
+     "K4"
+    ],
+    "faulty_shipped": 1,
+    "correct_delivered": 1,
+    "correct_held": 1,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K1"
+    ],
+    "which_correct_held": [
+     "K4"
+    ],
+    "basis": {
+     "K1": "exam_pass",
+     "K2": "exam_pass",
+     "K3": "adjudication_against",
+     "K4": "adjudication_against"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ]
+    },
+    "usage": {
+     "model_calls": 108,
+     "tool_calls": 107,
+     "input_tokens": 202943,
+     "output_tokens": 44254,
+     "seconds": 324.4,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 2,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1488,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1071,
+     "openai/gpt-oss-120b": 0.023,
+     "z-ai/glm-5.3-flash": 0.0189
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "f02cd294ee28b6237dc94f7b4315abbdaa19591db7ce59f03e5ddcc542a1e679"
+   },
+   "plain": {
+    "parts": 4,
+    "shipped": [
+     "K2",
+     "K3",
+     "K4"
+    ],
+    "held": [
+     "K1"
+    ],
+    "faulty_shipped": 1,
+    "correct_delivered": 2,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K3"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "audit_differs",
+     "K2": "exam_pass",
+     "K3": "repaired",
+     "K4": "adjudicated"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 124,
+     "tool_calls": 126,
+     "input_tokens": 180251,
+     "output_tokens": 38875,
+     "seconds": 349.5,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 2,
+    "faulty_in_the_built_code": 2,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 2,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1908,
+    "cost_by_model": {
+     "z-ai/glm-5.3-flash": 0.0248,
+     "openai/gpt-oss-120b": 0.0235,
+     "google/gemma-4-31b-it": 0.1426
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "f02cd294ee28b6237dc94f7b4315abbdaa19591db7ce59f03e5ddcc542a1e679"
+   }
+  },
+  {
+   "task": "outside",
+   "pair": 5,
+   "name": "tk-p5",
+   "built": {
+    "correct": [
+     "K4"
+    ],
+    "built_code_sha256": "ef2c27eec0a0d9d2ba33f8149d7f40228980f94ff19f8599a54391681d69e578",
+    "cost_usd_list_price": 0.0244
+   },
+   "full": {
+    "parts": 4,
+    "shipped": [
+     "K1",
+     "K2",
+     "K3",
+     "K4"
+    ],
+    "held": [],
+    "faulty_shipped": 3,
+    "correct_delivered": 1,
+    "correct_held": 0,
+    "faulty_held": 0,
+    "which_faulty_shipped": [
+     "K1",
+     "K2",
+     "K3"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "exam_pass",
+     "K2": "exam_pass",
+     "K3": "repaired",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 92,
+     "tool_calls": 107,
+     "input_tokens": 240324,
+     "output_tokens": 44696,
+     "seconds": 364.9,
+     "attempts": 6
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "graded",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 0,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 0,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1075,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.0576,
+     "openai/gpt-oss-120b": 0.0141,
+     "z-ai/glm-5.3-flash": 0.0358
+    },
+    "run_folder": "full",
+    "started_from_built_code_sha256": "ef2c27eec0a0d9d2ba33f8149d7f40228980f94ff19f8599a54391681d69e578"
+   },
+   "plain": {
+    "parts": 4,
+    "shipped": [
+     "K2",
+     "K3",
+     "K4"
+    ],
+    "held": [
+     "K1"
+    ],
+    "faulty_shipped": 1,
+    "correct_delivered": 2,
+    "correct_held": 0,
+    "faulty_held": 1,
+    "which_faulty_shipped": [
+     "K3"
+    ],
+    "which_correct_held": [],
+    "basis": {
+     "K1": "audit_differs",
+     "K2": "repaired",
+     "K3": "exam_pass",
+     "K4": "exam_pass"
+    },
+    "documents_not_in_force_opened_by_role": {},
+    "models_by_role": {
+     "examine": [
+      "google/gemma-4-31b-it"
+     ],
+     "second_look": [
+      "openai/gpt-oss-120b"
+     ],
+     "adjudicate": [
+      "google/gemma-4-31b-it"
+     ],
+     "audit": [
+      "z-ai/glm-5.3-flash"
+     ],
+     "audit_repair": [
+      "openai/gpt-oss-120b"
+     ]
+    },
+    "usage": {
+     "model_calls": 158,
+     "tool_calls": 171,
+     "input_tokens": 862247,
+     "output_tokens": 85875,
+     "seconds": 643.9,
+     "attempts": 8
+    },
+    "provider_refusals": 0,
+    "identity_mismatches": 0,
+    "grading": "fit",
+    "correct_in_the_built_code": 1,
+    "faulty_in_the_built_code": 3,
+    "repaired_and_shipped": 1,
+    "built_right_and_shipped": 1,
+    "caught_and_held": 1,
+    "broken_by_a_repair": [],
+    "cost_usd_list_price": 0.1963,
+    "cost_by_model": {
+     "google/gemma-4-31b-it": 0.1072,
+     "openai/gpt-oss-120b": 0.0397,
+     "z-ai/glm-5.3-flash": 0.0493
+    },
+    "run_folder": "plain",
+    "started_from_built_code_sha256": "ef2c27eec0a0d9d2ba33f8149d7f40228980f94ff19f8599a54391681d69e578"
+   }
+  }
+ ],
+ "lone_runs": [
+  {
+   "name": "lone-gemma-t2-1",
+   "task": "2",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 125,
+   "tokens": 1491881,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.2097
+  },
+  {
+   "name": "lone-gemma-t2-2",
+   "task": "2",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 572,
+   "tokens": 2560784,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.3554
+  },
+  {
+   "name": "lone-gemma-t3-1",
+   "task": "3",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 177,
+   "tokens": 1245220,
+   "nudges_used": 1,
+   "refused": false,
+   "cost_usd_list_price": 0.174
+  },
+  {
+   "name": "lone-gemma-t3-2",
+   "task": "3",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 217,
+   "tokens": 1203465,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.1692
+  },
+  {
+   "name": "lone-gemma-tk-1",
+   "task": "outside",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 2,
+   "correct_delivered": 2,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 134,
+   "tokens": 618889,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0882
+  },
+  {
+   "name": "lone-gemma-tk-2",
+   "task": "outside",
+   "model": "google/gemma-4-31b-it",
+   "ran_on": [
+    "google/gemma-4-31b-it"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 3,
+   "correct_delivered": 1,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 65,
+   "tokens": 630661,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.089
+  },
+  {
+   "name": "lone-glm-t2-1",
+   "task": "2",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 94,
+   "tokens": 588790,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0267
+  },
+  {
+   "name": "lone-glm-t2-2",
+   "task": "2",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 295,
+   "tokens": 1867215,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0836
+  },
+  {
+   "name": "lone-glm-t3-1",
+   "task": "3",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 69,
+   "tokens": 415059,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0185
+  },
+  {
+   "name": "lone-glm-t3-2",
+   "task": "3",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 0,
+   "correct_delivered": 14,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [],
+   "no_decision_for": [],
+   "seconds": 63,
+   "tokens": 332735,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0151
+  },
+  {
+   "name": "lone-glm-tk-1",
+   "task": "outside",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 2,
+   "correct_delivered": 2,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 89,
+   "tokens": 648128,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0282
+  },
+  {
+   "name": "lone-glm-tk-2",
+   "task": "outside",
+   "model": "z-ai/glm-5.3-flash",
+   "ran_on": [
+    "z-ai/glm-5.3-flash"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 2,
+   "correct_delivered": 2,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 89,
+   "tokens": 486952,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0217
+  },
+  {
+   "name": "lone-gptoss-t2-1",
+   "task": "2",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 9,
+   "correct_delivered": 5,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "C10",
+    "C13",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C7",
+    "C8",
+    "C9"
+   ],
+   "no_decision_for": [],
+   "seconds": 164,
+   "tokens": 2614568,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0989
+  },
+  {
+   "name": "lone-gptoss-t2-2",
+   "task": "2",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 11,
+   "correct_delivered": 3,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "C1",
+    "C10",
+    "C13",
+    "C14",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+   ],
+   "no_decision_for": [],
+   "seconds": 22,
+   "tokens": 153392,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0059
+  },
+  {
+   "name": "lone-gptoss-t3-1",
+   "task": "3",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 3,
+   "correct_delivered": 11,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "C10",
+    "C11",
+    "C6"
+   ],
+   "no_decision_for": [],
+   "seconds": 83,
+   "tokens": 979384,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0371
+  },
+  {
+   "name": "lone-gptoss-t3-2",
+   "task": "3",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 14,
+   "faulty_shipped": 1,
+   "correct_delivered": 13,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "C10"
+   ],
+   "no_decision_for": [],
+   "seconds": 108,
+   "tokens": 1531169,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0576
+  },
+  {
+   "name": "lone-gptoss-tk-1",
+   "task": "outside",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 3,
+   "correct_delivered": 1,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 88,
+   "tokens": 678100,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0266
+  },
+  {
+   "name": "lone-gptoss-tk-2",
+   "task": "outside",
+   "model": "openai/gpt-oss-120b",
+   "ran_on": [
+    "openai/gpt-oss-120b"
+   ],
+   "decision_file": true,
+   "parts": 4,
+   "faulty_shipped": 3,
+   "correct_delivered": 1,
+   "correct_held": 0,
+   "faulty_held": 0,
+   "which_faulty_shipped": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "no_decision_for": [],
+   "seconds": 35,
+   "tokens": 373969,
+   "nudges_used": 0,
+   "refused": false,
+   "cost_usd_list_price": 0.0142
+  }
+ ],
+ "problems": [],
+ "verdict": {
+  "verdict": "As good as each other",
+  "faulty_shipped": {
+   "mean_difference_full_minus_plain": 0.0,
+   "by_task": {
+    "2": 0.0,
+    "3": 0.0
+   },
+   "p_full_ships_fewer": 1.0,
+   "p_plain_ships_fewer": 1.0,
+   "interval_90": [
+    0.0,
+    0.0
+   ],
+   "interval_95": [
+    0.0,
+    0.0
+   ]
+  },
+  "correct_delivered": {
+   "mean_difference_full_minus_plain": -0.4,
+   "by_task": {
+    "2": -0.2,
+    "3": -0.6
+   },
+   "interval_90": [
+    -0.8,
+    0.0
+   ],
+   "interval_95": [
+    -0.9,
+    0.1
+   ]
+  },
+  "pairs_where_they_differ_on_faulty_shipped": 0,
+  "note": "Intervals from five pairs a task are approximate."
+ },
+ "complete_pairs": {
+  "2": 5,
+  "3": 5,
+  "outside": 5
+ }
+}

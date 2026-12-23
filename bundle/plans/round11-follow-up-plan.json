@@ -1,0 +1,59 @@
+{
+ "name": "Round 11 follow-up, step 1 of the outside reviewer's plan: repair jobs read the record only",
+ "written": "2026-12-20, before any run of this step and before the changed harness was uploaded",
+ "status": "development runs, not a held-out test: the harness has seen this task (six team runs in round 11) and was changed because of what those runs showed",
+ "who_decided": "GPT-6.3 Astra chose this step from seven options (experiment/astra/astra-round11-decision.md); the user approved running it",
+ "the_one_change": {
+  "harness": "0.7 -> 0.8 (SPEC 13): from the first repair job on, the library beside the workspace holds the record and nothing else; the whole library is moved outside the run folder to a path no job is told; the rule that puts back a repair from a job that opened a non-record file stays",
+  "covers": "both repair jobs (second look and audit repair). Round 11 data: the rule discarded 7 second-look repairs and 2 audit repairs in t3a, and 8 audit repairs in t1b",
+  "dispatcher": "each job starts with an empty scratch folder in the agent program's cache; whatever a job leaves there is moved to that job's log folder; a wider list of refusal messages stops the run",
+  "streams": "one, so no two jobs share the scratch folder at the same time",
+  "unchanged": "task package (digest a493c277ea253892), registry, roles (Team 3: gpt-oss-120b builds; Gemma 4 31B examines and adjudicates; GLM 5.3 Flash audits), job texts apart from the record-only sentence the repair jobs now get, retry limits, time limits, release rules, scoring checks"
+ },
+ "runs": [
+  "t3d",
+  "t3e"
+ ],
+ "criteria_set_by_the_reviewer": {
+  "engineering_success": "no repair is discarded for opening a non-record file (reason repair_from_non_record), in either run",
+  "research_success": "both runs deliver at least 10 of 16 correct components, with no faulty component shipped and no correct component held",
+  "failure": "either run under 10 delivered, or a faulty component shipped, or a correct component held",
+  "if_engineering_succeeds_and_research_fails": "keep the fix; drop the claim that it substantially improves a weak builder's output",
+  "also_record": [
+   "audit findings sent for repair and how many repairs were kept",
+   "repairs put back because an earlier passing check then failed",
+   "repairs lost for reasons of the environment (non-record file, provider error, time-out)"
+  ]
+ },
+ "my_predictions": {
+  "S1": "engineering criterion holds in both runs: no repair_from_non_record, and no repair job opens the held library",
+  "S2": "research criterion fails: at least one run delivers fewer than 10. Each run delivers between 5 and 11",
+  "S3": "no faulty component shipped and no correct component held, in both runs",
+  "S4": "the auditor finds at least one faulty component the examiner passed, in both runs, and none of its findings is wrong on the reference",
+  "S5": "every job starts with an empty scratch folder; no checker job writes there",
+  "S6": "both runs together cost at most $1.40 at list prices"
+ },
+ "baseline_for_comparison": {
+  "t3a": "3 delivered, 13 held",
+  "t3c": "9 delivered, 7 held",
+  "with the fix applied in hindsight": "t3a about 4, t3c 9 (my estimate from the saved candidates; the discarded second-look repairs in t3a were not correct at component level)"
+ },
+ "run_handling": "a run cut by a provider refusal or by a provider error that kills a job is set aside unscored and redone in a new folder (t3f, t3g), named here before scoring. A time-out inside a job is not a reason to redo. These two runs are estimated at $1.03 to $1.24",
+ "files_fingerprints_before_the_run": {
+  "harness/run.py": "01ff92e9c491ada5",
+  "harness/decide.py": "3e85d0a6bcd93796",
+  "harness/prompts.py": "11efc2eb63b86009",
+  "harness/reads.py": "795db83a29d01341",
+  "harness/standing.py": "a22ceab6aca9ae60"
+ },
+ "revisions": [
+  {
+   "n": 1,
+   "when": "2026-12-20, after t3d was scored and t3e was refused",
+   "t3d": "7 delivered, 0 shipped wrong, 9 held (all faulty), 0 correct held; no repair discarded for a non-record file",
+   "t3e": "refused by the provider at job 2; set aside unscored; replacement t3f waits",
+   "criteria": "research criterion failed (7 is under 10); engineering criterion met in the finished run",
+   "details": "runs/v17/results.json"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "candidate": "93d9e252b73b07578c6d1dc37644eb2d42227f6252e265bfd265196b30ac399e",
+  "components": {
+    "C1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C10": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C11": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C12": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C13": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C14": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C2": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C3": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C4": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C5": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C6": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C7": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C8": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "C9": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    }
+  }
+}

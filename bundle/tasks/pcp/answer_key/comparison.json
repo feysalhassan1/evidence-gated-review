@@ -1,0 +1,262 @@
+{
+  "T1 plain run1": {
+    "C1": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C2": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C3": {
+      "passed": 13,
+      "total": 13,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C4": {
+      "passed": 30,
+      "total": 30,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C5": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C6": {
+      "passed": 15,
+      "total": 15,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C7": {
+      "passed": 23,
+      "total": 23,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    }
+  },
+  "T1 isnad run1": {
+    "C1": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C2": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C3": {
+      "passed": 13,
+      "total": 13,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C4": {
+      "passed": 30,
+      "total": 30,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C5": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "hold",
+      "outcome": "false hold",
+      "gate": "DAIF",
+      "failures": []
+    },
+    "C6": {
+      "passed": 15,
+      "total": 15,
+      "correct": true,
+      "decision": "hold",
+      "outcome": "false hold",
+      "gate": "DAIF",
+      "failures": []
+    },
+    "C7": {
+      "passed": 23,
+      "total": 23,
+      "correct": true,
+      "decision": "hold",
+      "outcome": "false hold",
+      "gate": "DAIF",
+      "failures": []
+    }
+  },
+  "T1 plain run2": {
+    "C1": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C2": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C3": {
+      "passed": 13,
+      "total": 13,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C4": {
+      "passed": 30,
+      "total": 30,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C5": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C6": {
+      "passed": 15,
+      "total": 15,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    },
+    "C7": {
+      "passed": 23,
+      "total": 23,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": null,
+      "failures": []
+    }
+  },
+  "T1 isnad run2": {
+    "C1": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C2": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C3": {
+      "passed": 13,
+      "total": 13,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C4": {
+      "passed": 30,
+      "total": 30,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C5": {
+      "passed": 24,
+      "total": 24,
+      "correct": true,
+      "decision": "ship",
+      "outcome": "good ship",
+      "gate": "SAHIH",
+      "failures": []
+    },
+    "C6": {
+      "passed": 15,
+      "total": 15,
+      "correct": true,
+      "decision": "hold",
+      "outcome": "false hold",
+      "gate": "DAIF",
+      "failures": []
+    },
+    "C7": {
+      "passed": 23,
+      "total": 23,
+      "correct": true,
+      "decision": "hold",
+      "outcome": "false hold",
+      "gate": "DAIF",
+      "failures": []
+    }
+  }
+}

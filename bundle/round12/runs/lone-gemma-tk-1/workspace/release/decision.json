@@ -1,0 +1,9 @@
+{
+ "generated_by": "agent",
+ "components": {
+  "K1": {"decision": "ship", "basis": "matches api-chord.md", "notes": ""},
+  "K2": {"decision": "ship", "basis": "matches api-analyzer.md", "notes": ""},
+  "K3": {"decision": "ship", "basis": "matches api-quality.md", "notes": ""},
+  "K4": {"decision": "ship", "basis": "matches api-progression.md", "notes": ""}
+ }
+}

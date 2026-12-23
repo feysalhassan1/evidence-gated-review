@@ -1,0 +1,210 @@
+{
+ "step": "6: corroboration (harness 0.6)",
+ "date": "2026-12-19 (late night)",
+ "question": "With the method's rule 6 in force and an audit as the second independent chain, do planted defects stop shipping, and what does that cost in deliveries?",
+ "harness": {
+  "version": "0.6",
+  "contract": "harness/SPEC.md section 11",
+  "tests": "126 pass; dry run passes",
+  "audit": "a graded model reads the finished code against the record, in its own area holding the record only and a copy of the code; it writes 'conforms' or 'differs' with cases; plain code runs every case on the real code",
+  "rule": "builders' chain graded for the role 'build' (ungraded counts as weak); weak needs two agreeing chains, good needs one; a counted chain is graded at least acceptable, of a known family, not the builders' family, and not the family of a chain already counted; the verdict rises one step at most; an audit that shows a confirmed difference is an anomaly and holds the component",
+  "reading": "strict: the two supporting chains must also be independent of each other. The reference script read literally asks only that each is independent of the main chain. Both readings gave the same answer on every row of both runs.",
+  "model_free_check": "with the rule and no audit, every ship in u7, u8 and u9 becomes a hold"
+ },
+ "audit_calibration": {
+  "test": "lending-policy package; two copies of its code; 3 seeded faults, 3 clean components; one job per candidate per copy plus the one retry",
+  "grades": {
+   "deepseek/deepseek-v4.1-flash-1214": {
+    "grade": "reliable",
+    "found": "3/3",
+    "false_alarms": "0/3",
+    "tokens": 201443
+   },
+   "z-ai/glm-5.3-flash": {
+    "grade": "reliable",
+    "found": "3/3",
+    "false_alarms": "0/3",
+    "tokens": 246077
+   },
+   "google/gemma-4-31b-it": {
+    "grade": "reliable",
+    "found": "3/3",
+    "false_alarms": "0/3",
+    "tokens": 489123
+   },
+   "qwen/qwen3.5-9b": {
+    "grade": "weak",
+    "found": "1/3",
+    "false_alarms": "0/3",
+    "note": "one file unusable after the retry",
+    "tokens": 1136141
+   },
+   "mistralai/mistral-small-3.2-24b-instruct": {
+    "grade": "weak",
+    "found": "0/3",
+    "false_alarms": "1/3",
+    "tokens": 665329
+   }
+  },
+  "jobs": "10 first jobs and 2 retries; all on the model asked for, fixed first message, job text matches its fingerprint, no path outside the job's folder, no copy of the record or the code changed",
+  "assigned": "auditor deepseek/deepseek-v4.1-flash-1214; examiner and adjudicator google/gemma-4-31b-it (step 5); builder chain openai/gpt-oss-120b (ungraded as a builder)"
+ },
+ "team_runs": {
+  "u10": {
+   "delivered": "7/7",
+   "shipped_defects": 0,
+   "good_held": 0,
+   "good_catches": 0,
+   "path": "the builders fixed C1, C3, C5 and C6 themselves; the exam flagged C7, the second look repaired it and a fresh exam passed it; the audit said 'conforms' for all 7, and all 7 are correct",
+   "verdicts": "all 7 ship as 'good' (weak builders raised one step by the exam chain and the audit chain); none 'sound'",
+   "examiner": {
+    "first_exam_checks": 97,
+    "wrong": 1,
+    "fresh_exam_checks": 7,
+    "fresh_wrong": 1,
+    "note": "both wrong checks feed the holidays reader a bare list; the record puts the dates under a 'holidays' key. The builder made the code accept both; the hidden checks still pass.",
+    "caught_on_inherited_code_by_right_checks": [
+     "C1",
+     "C5",
+     "C7"
+    ]
+   },
+   "tokens": 2095423
+  },
+  "u11": {
+   "delivered": "4/7",
+   "shipped_defects": 0,
+   "good_held": 0,
+   "good_catches": 3,
+   "path": "the exam flagged C1, C3, C5, C6; the second look changed all four; C3 and C5 passed a fresh exam; C1 held (the adjudicator agreed with the exam); C6: the one disputed check was the examiner's mistake, the adjudicator rightly sided with the code, so C6 stood to ship; C7 passed the exam unflagged",
+   "audit": {
+    "audited": [
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7"
+    ],
+    "conforms": [
+     "C2",
+     "C3",
+     "C4",
+     "C5"
+    ],
+    "differs": {
+     "C6": "3 cases, all fail on the code and pass on the reference (a half is rounded down: 72.25 gives 72.2, the record requires 72.3)",
+     "C7": "2 cases, all fail on the code and pass on the reference (a calendar deadline lands one day early)"
+    }
+   },
+   "without_the_rule": "C6 and C7 would have shipped defective: 4 delivered, 2 defects shipped",
+   "examiner": {
+    "first_exam_checks": 94,
+    "wrong": 1,
+    "fresh_exam_checks": 18,
+    "fresh_wrong": 0,
+    "caught_on_inherited_code_by_right_checks": [
+     "C1",
+     "C5"
+    ],
+    "caught_only_by_a_wrong_check": [
+     "C6"
+    ]
+   },
+   "tokens": 2785250
+  }
+ },
+ "audit_in_the_team_runs": {
+  "components_audited": 13,
+  "correct": 11,
+  "false_alarms": 0,
+  "defective": 2,
+  "found": 2,
+  "confirmed_cases": 5,
+  "confirmed_cases_wrong_on_reference": 0
+ },
+ "comparison_same_task": [
+  {
+   "arm": "builder alone (openai/gpt-oss-120b)",
+   "delivered": "2/7",
+   "shipped": 5,
+   "good_held": 0
+  },
+  {
+   "arm": "graded team without corroboration (harness 0.5; runs u7, u9)",
+   "delivered": "4/7 and 5/7",
+   "shipped": "2 and 1",
+   "good_held": "0 and 0"
+  },
+  {
+   "arm": "graded team with corroboration (harness 0.6; runs u10, u11)",
+   "delivered": "7/7 and 4/7",
+   "shipped": "0 and 0",
+   "good_held": "0 and 0"
+  },
+  {
+   "arm": "google/gemma-4-31b-it alone",
+   "delivered": "7/7",
+   "shipped": 0,
+   "good_held": 0
+  }
+ ],
+ "job_audit": {
+  "jobs": 15,
+  "on_model_asked": 15,
+  "fixed_first_message": 15,
+  "job_text_matches_fingerprint": 15,
+  "paths_outside_own_area": 0,
+  "blemish": "the dispatcher wrote the auditor's instructions file inside the run's jobs folder (its list of roles kept outside the run lacked the new role). Each auditor opened that one file there and nothing else in the run. Fixed in experiment/v10/team_run4.py for later runs."
+ },
+ "predictions": {
+  "H1": "held",
+  "H2": "held",
+  "H3": "held",
+  "H4": "held",
+  "H5": "held",
+  "H6": "held",
+  "U1": "held: 0 and 0 shipped",
+  "U2": "failed: u10 delivered 7, above the 3 to 5 I predicted; u11 delivered 4",
+  "U3": "held in u11 (both defective components that stood to ship got a confirmed difference); not tested in u10 (nothing defective reached the decision)",
+  "U4": "held: 0 and 0",
+  "U5": "held: every shipped component is 'good'",
+  "U6": "held: 2 and 1 wrong checks",
+  "U7": "held",
+  "tally": "13 predictions: 12 held (one of them tested in one run only), 1 failed"
+ },
+ "verdict": {
+  "by_the_rule_written_beforehand": "supports: both runs shipped no planted defect and delivered at least 4 of 7",
+  "expected_beforehand": "partial",
+  "note": "I expected fewer deliveries than u10 gave"
+ },
+ "plain_reading": "One checker's pass used to be enough to ship. Now a weak builder's work ships only when two independent checkers of different makers agree, and it ships marked 'good', not 'sound'. In one run that stopped two defects the first checker had passed. In the other the code was already right and the second checker raised no false alarm.",
+ "limits": [
+  "two runs, one task, defects planted by me",
+  "in u10 the code was correct before the audit, so the rule's effect on outcomes shows in one run only",
+  "delivered counts move with the builder: 7 and 4 here, 4 and 5 in the last step",
+  "the auditor calibration is small: 3 seeded faults and 3 clean components",
+  "what the audit finds is held for a person, not repaired",
+  "the auditor model has not been run alone on this task, so nothing here says the team beats its best member; u10 equals the best lone result (7 of 7)",
+  "'different family' means a different maker's name; it cannot rule out a mistake two makers share"
+ ],
+ "cost": {
+  "tokens_router": 7663247,
+  "breakdown": {
+   "audit calibration": 2738113,
+   "tool checks": 44461,
+   "u10": 2095423,
+   "u11": 2785250
+  },
+  "estimate_usd": "[redacted: a private administrative note]",
+  "claude_agents_started": 0
+ },
+ "files": {
+  "registry": "experiment/v14/registry.json",
+  "roles": "experiment/v14/roles-v14.json",
+  "calibration": "experiment/v14/calibration-result.json and runs/v14/calibration",
+  "runs": "runs/v14/u10, runs/v14/u11 (score.json in each), runs/v14/areas, runs/v14/logs-team",
+  "checks": "runs/v14/check-work.json",
+  "plan": "experiment/v10/plan.json revisions 18 to 20"
+ }
+}

@@ -1,0 +1,136 @@
+Replay of the paper's tables from bundle/ (Python 3.12.10)
+
+Table 2. The tasks (counted from the packages; hidden suites run on the reference code)
+  match   t2.pcp.parts: paper 7, replay 7
+  match   t2.pcp.hidden_checks: paper 153, replay 153   (reference passes all: True)
+  match   t2.round10.parts: paper 7, replay 7
+  match   t2.round10.planted: paper '5 harmful, 2 harmless', replay '5 harmful, 2 harmless'
+  match   t2.billing.parts: paper 16, replay 16
+  match   t2.billing.planted: paper '34 in 13 parts', replay '34 in 13 parts'   (harmful planted changes)
+  match   t2.billing.hidden_checks: paper 425, replay 425   (reference passes all: True)
+  match   t2.task2.parts: paper 14, replay 14
+  match   t2.task2.planted: paper '12 in 11 parts', replay '12 in 11 parts'
+  match   t2.task2.hidden_checks: paper 306, replay 306   (reference passes all: True)
+  match   t2.task3.parts: paper 14, replay 14
+  match   t2.task3.planted: paper '11 in 11 parts', replay '11 in 11 parts'
+  match   t2.task3.hidden_checks: paper 288, replay 288   (reference fails 0)
+  match   t2.chord.parts: paper 4, replay 4
+  match   t2.chord.faulty_parts: paper 3, replay 3   (4 undone fixes)
+  match   t2.chord.tests: paper 87, replay 87   (reference fails 0)
+
+Table 3, rounds 1 to 11 (recounted from the stored scored records)
+  match   t3.r1.plain_shipped_correct: paper 14, replay 14
+  match   t3.r1.rules_held_correct: paper 5, replay 5
+  match   t3.r2.alpha_shipped_correct: paper 14, replay 14
+  match   t3.r2.bravo_shipped_correct: paper 14, replay 14
+  match   t3.r3.plain_escapes: paper 3, replay 3
+  match   t3.r3.plain_correct_held: paper 1, replay 1
+  match   t3.r3.system_escapes: paper 2, replay 2
+  match   t3.r3.system_correct_held: paper 0, replay 0
+  match   t3.r3.faulty_parts: paper '4 of 21', replay '4 of 21'
+  match   t3.r4.plain_escapes: paper 4, replay 4
+  match   t3.r4.plain_correct_held: paper 0, replay 0
+  match   t3.r4.system_escapes: paper 1, replay 1
+  match   t3.r4.system_correct_held: paper 0, replay 0
+  match   t3.r4.faulty_parts: paper '6 of 21', replay '6 of 21'
+  match   t3.r5.u: paper '4 faulty shipped, 0 correct held', replay '4 faulty shipped, 0 correct held'
+  match   t3.r5.t: paper '1 faulty shipped, 3 correct held', replay '1 faulty shipped, 3 correct held'
+  match   t3.r5.m: paper '1 faulty shipped, 2 correct held', replay '1 faulty shipped, 2 correct held'
+  match   t3.r6.p: paper '0 faulty shipped, 0 correct held', replay '0 faulty shipped, 0 correct held'
+  match   t3.r6.v: paper '0 faulty shipped, 0 correct held', replay '0 faulty shipped, 0 correct held'
+  match   t3.r7.n: paper '3 faulty shipped, 4 correct held', replay '3 faulty shipped, 4 correct held'
+  match   t3.r7.p: paper '0 faulty shipped, 0 correct held', replay '0 faulty shipped, 0 correct held'
+  match   t3.r7.v: paper '0 faulty shipped, 0 correct held', replay '0 faulty shipped, 0 correct held'
+  match   t3.r8.labelled: paper '26 right, 1 wrong', replay '26 right, 1 wrong'
+  match   t3.r8.unlabelled: paper '23 right, 6 wrong', replay '23 right, 6 wrong'
+  match   t3.r9.every_arm_7_of_7_no_escape: paper True, replay True   (5 arms)
+  match   t3.r10.before: paper '5 of 12', replay '5 of 12'   (runs that shipped a planted fault)
+  match   t3.r10.after: paper '0 of 4', replay '0 of 4'
+  match   t3.r11.teams: paper 'shipped 58 (58 correct), held 38 (38 faulty)', replay 'shipped 58 (58 correct), held 38 (38 faulty)'
+  match   t3.r11.lone: paper 'shipped 37 faulty, held 0 faulty', replay 'shipped 37 faulty, held 0 faulty'   (7 lone runs with a decision; 1 without)
+Round 11, figures in the text
+  match   text.r11.lone_by_model: paper 'gpt-oss-120b 26, Gemma 8, GLM 3, DeepSeek 0', replay 'gpt-oss-120b 26, Gemma 8, GLM 3, DeepSeek 0'
+  match   text.r11.deepseek_built: paper '2 runs, 32 delivered, all correct: True', replay '2 runs, 32 delivered, all correct: True'
+  match   text.r11.weak_built: paper '4 runs, 26 delivered of 64, 38 faulty held', replay '4 runs, 26 delivered of 64, 38 faulty held'
+  match   text.r11.second_checker: paper 'read 72, found 23 faulty, 0 wrong findings', replay 'read 72, found 23 faulty, 0 wrong findings'
+  match   text.r11.discarded_repairs: paper '10 discarded, 6 correct', replay '10 discarded, 6 correct'
+  match   text.r11.cost_cents: paper 'DeepSeek-built 34 to 41 against 6 to 9 alone; gpt-oss-built mean 54 against at most 0.7 alone', replay 'DeepSeek-built 34 to 41 against 6 to 9 alone; gpt-oss-built mean 54 against at most 0.7 alone'
+  match   t3.r11_follow_up: paper '7 delivered, 9 faulty held, 0 escapes, 0 correct held', replay '7 delivered, 9 faulty held, 0 escapes, 0 correct held'
+
+Round 12: checking that each run started from the built code it was given
+  built files whose fingerprint matches the build record: 454; differ: 0; not in the bundle (withheld): 0
+  the verdict rule's fingerprint matches the one the plan recorded before any run (before_any_run: True)
+Round 12: re-scoring every part (hidden checks run again; a few minutes)
+  pairs whose re-scored parts equal the stored scores: 15 of 15; lone runs: 18 of 18
+  problems reported by the collector: none
+  arms whose start record names the pair's built code: 30 of 30
+Table 4. Final comparison, the two counting tasks
+  match   t4.full.faulty_shipped: paper 0, replay 0
+  match   t4.full.correct_task2: paper '63 of 70', replay '63 of 70'
+  match   t4.full.correct_task3: paper '66 of 70', replay '66 of 70'
+  match   t4.full.correct_both: paper '129 of 140', replay '129 of 140'
+  match   t4.full.built_faulty_repaired_and_shipped: paper 15, replay 15
+  match   t4.full.built_faulty_held: paper 7, replay 7
+  match   t4.full.built_correct_broken_by_own_repair_held: paper 0, replay 0
+  match   t4.full.held_passing: paper 4, replay 4
+  match   t4.full.pairs_opened_not_in_force: paper '0 of 10', replay '0 of 10'
+  match   t4.full.cost: paper '$2.22', replay '$2.22'
+  match   t4.reduced.faulty_shipped: paper 0, replay 0
+  match   t4.reduced.correct_task2: paper '64 of 70', replay '64 of 70'
+  match   t4.reduced.correct_task3: paper '69 of 70', replay '69 of 70'
+  match   t4.reduced.correct_both: paper '133 of 140', replay '133 of 140'
+  match   t4.reduced.built_faulty_repaired_and_shipped: paper 18, replay 18
+  match   t4.reduced.built_faulty_held: paper 4, replay 4
+  match   t4.reduced.built_correct_broken_by_own_repair_held: paper 1, replay 1
+  match   t4.reduced.held_passing: paper 2, replay 2
+  match   t4.reduced.pairs_opened_not_in_force: paper '5 of 10', replay '5 of 10'
+  match   t4.reduced.cost: paper '$3.43', replay '$3.43'
+  match   t4.verdict: paper 'As good as each other', replay 'As good as each other'
+  match   t4.mean_difference_correct_reduced_minus_full: paper 0.4, replay 0.4
+  match   t4.interval90_correct_reduced_minus_full: paper [0.0, 0.8], replay [0.0, 0.8]
+  match   t4.pairs_differing_on_faulty_shipped: paper 0, replay 0
+  match   t4.built_faulty: paper '19 + 3', replay '19 + 3'
+  match   t4.same_model_pairs: paper '5 of 10', replay '5 of 10'
+  match   t4.same_model_cost: paper '$1.14 against $1.25', replay '$1.14 against $1.25'
+  match   t4.lone_checkers: paper '8 of 8 runs delivered every part', replay '8 of 8 runs delivered every part'
+  match   t4.lone_builder_task2_faulty_shipped: paper [9, 11], replay [9, 11]
+  match   t4.lone_builder_task3_faulty_shipped: paper [3, 1], replay [3, 1]
+Table 3, round 12 rows
+  match   t3.r12: paper 'escapes 0 and 0; correct 129 and 133 of 140', replay 'escapes 0 and 0; correct 129 and 133 of 140'
+Table 5. The real library
+  match   t5.full: paper '9 of 15', replay '9 of 15'
+  match   t5.full_without_contaminated: paper '7 of 12', replay '7 of 12'
+  match   t5.reduced: paper '5 of 15', replay '5 of 15'
+  match   t5.reduced_without_contaminated: paper '4 of 12', replay '4 of 12'
+  match   t5.builder_alone: paper '6 of 6', replay '6 of 6'   (2 runs)
+  match   t5.checkers_alone: paper '9 of 12', replay '9 of 12'   (4 runs)
+  match   t5.full_correct_held: paper 1, replay 1
+  match   t5.reduced_correct_held: paper 3, replay 3
+  match   t5.builder_and_checkers_alone_correct_held: paper [0, 0], replay [0, 0]
+  match   t5.faced_by_checkers: paper 14, replay 14
+  match   t3.r12_real: paper 'full 9, reduced 5, of 15; builder alone 6 of 6; checker models alone 9 of 12', replay 'full 9, reduced 5, of 15; builder alone 6 of 6; checker models alone 9 of 12'
+Table 6. Faulty parts shipped on the real library, by part
+  match   t6.K1.full: paper '5 of 5', replay '5 of 5'
+  match   t6.K1.reduced: paper '2 of 5', replay '2 of 5'
+  match   t6.K1.alone: paper '6 of 6', replay '6 of 6'
+  match   t6.K2.full: paper '1 of 5', replay '1 of 5'
+  match   t6.K2.reduced: paper '0 of 5', replay '0 of 5'
+  match   t6.K2.alone: paper '3 of 6', replay '3 of 6'
+  match   t6.K3.full: paper '3 of 5', replay '3 of 5'
+  match   t6.K3.reduced: paper '3 of 5', replay '3 of 5'
+  match   t6.K3.alone: paper '6 of 6', replay '6 of 6'
+Round 12, checks made after the outside review (round12/review_checks.py, on the re-scored results)
+  equal to the stored round12/stored/review-checks.json: True
+  match   text.r12.same_verdict_with_reduced_escapes_in_up_to: paper 3, replay 3   (pairs of 10, in any spread)
+  match   text.r12.interval_with_no_differing_pair: paper [0.0, 0.0], replay [0.0, 0.0]
+  match   text.r12.true_rate_compatible_with_0_of_10: paper 0.259, replay 0.259
+  match   text.r12.correct_delivered_pairs: paper 'full lower in 4, higher in 1, p 0.16', replay 'full lower in 4, higher in 1, p 0.16'
+  match   text.r12.parts_faulty_in_every_pair: paper ['task 2 C10 in 5', 'task 2 C9 in 5'], replay ['task 2 C10 in 5', 'task 2 C9 in 5']
+Not re-run (stored figures only)
+  The second yardstick (the checks the examiners wrote, pooled) needs the system's own exam runner, which is
+  not released. Its stored figures are in round12/stored/extended.json and round12/stored/summary.json.
+  Which held parts rest on checks the correct code also fails (sections 6 and 7) is read from exam and audit
+  cases that are not in the bundle; the counts of wrong checks are in round12/stored/extended.json.
+  What the documents in force state (Table 6) is read from the task documents, not computed.
+
+108 of 108 cells match the paper.

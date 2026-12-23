@@ -1,0 +1,72 @@
+{
+ "release": "v1.4.3",
+ "components": {
+  "K1": [
+   "pychord/chord.py",
+   "pychord/parser.py"
+  ],
+  "K2": [
+   "pychord/analyzer.py"
+  ],
+  "K3": [
+   "pychord/quality.py"
+  ],
+  "K4": [
+   "pychord/progression.py"
+  ]
+ },
+ "faults": [
+  {
+   "id": "F1",
+   "component": "K1",
+   "commit": "009c9193",
+   "what": "Chord.transpose loses the inversion from the chord name (Cm7/3/F becomes Dm7/G, not Dm7/3/G)",
+   "undone": "by hand, same change",
+   "failures": [
+    "test.test_transpose.TestChordTranspose.test_transpose_inversion",
+    "test.test_transpose.TestChordTranspose.test_transpose_inversion_slash"
+   ]
+  },
+  {
+   "id": "F2",
+   "component": "K1",
+   "commit": "0966b3b9",
+   "what": "Chord.components of a slash chord keeps a note that is the bass under another name (Db/C#)",
+   "undone": "the commit's library change reversed",
+   "failures": [
+    "test.test_component.TestChordComponent.test_chord_components (chord='C/B#')",
+    "test.test_component.TestChordComponent.test_chord_components (chord='Db/C#')",
+    "test.test_component.TestChordComponentWithPitch.test_basic_chords_with_pitch (chord='Db/C#', root_pitch=4)"
+   ]
+  },
+  {
+   "id": "F3",
+   "component": "K2",
+   "commit": "1b5c064a",
+   "what": "find_chords_from_notes does not ignore a repeated pitch",
+   "undone": "the commit's library change reversed",
+   "failures": [
+    "test.test_analyzer.TestFindChordsFromNotes.test_find_chords_from_notes (notes=['C', 'E', 'C', 'G', 'E'])",
+    "test.test_analyzer.TestFindChordsFromNotes.test_find_chords_from_notes (notes=['C', 'E', 'G', 'B#'])",
+    "test.test_analyzer.TestFindChordsFromNotes.test_find_chords_from_notes (notes=['C', 'E', 'G', 'C'])",
+    "test.test_analyzer.TestFindChordsFromNotes.test_find_chords_from_notes (notes=['E', 'G', 'C', 'E'])"
+   ]
+  },
+  {
+   "id": "F4",
+   "component": "K3",
+   "commit": "cf63e4c4",
+   "what": "defining a quality accepts an invalid interval instead of raising ValueError",
+   "undone": "the commit's library change reversed",
+   "failures": [
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='0')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='3\\n')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='3b')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='b')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='b3x')",
+    "test.test_quality.TestOverwriteQuality.test_invalid_interval (interval='x')"
+   ]
+  }
+ ]
+}

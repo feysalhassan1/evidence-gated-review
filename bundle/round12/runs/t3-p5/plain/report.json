@@ -1,0 +1,95 @@
+{
+ "jobs": [
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 159031,
+     "cached_tokens": 752422,
+     "output_tokens": 28212,
+     "model_calls": 35,
+     "tool_calls": 34,
+     "elapsed_s": 100.082
+    }
+   ]
+  },
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 69781,
+     "cached_tokens": 254976,
+     "output_tokens": 13411,
+     "model_calls": 19,
+     "tool_calls": 18,
+     "elapsed_s": 259.364
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 21519,
+     "cached_tokens": 102144,
+     "output_tokens": 5726,
+     "model_calls": 8,
+     "tool_calls": 7,
+     "elapsed_s": 44.164
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 41146,
+     "cached_tokens": 79616,
+     "output_tokens": 3106,
+     "model_calls": 11,
+     "tool_calls": 10,
+     "elapsed_s": 40.07
+    }
+   ]
+  },
+  {
+   "role": "audit_repair",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 42536,
+     "cached_tokens": 3062912,
+     "output_tokens": 14049,
+     "model_calls": 119,
+     "tool_calls": 118,
+     "elapsed_s": 186.925
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 56374,
+     "cached_tokens": 148608,
+     "output_tokens": 9231,
+     "model_calls": 13,
+     "tool_calls": 12,
+     "elapsed_s": 82.699
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "refusals": 0,
+  "identity_mismatches": 0
+ },
+ "grading": {
+  "mode": "fit"
+ }
+}

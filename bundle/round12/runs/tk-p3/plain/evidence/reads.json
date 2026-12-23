@@ -1,0 +1,32 @@
+{
+ "j1-examine": {
+  "role": "examine",
+  "calls": 23,
+  "not_record": {}
+ },
+ "j10-audit": {
+  "role": "audit",
+  "calls": 21,
+  "not_record": {}
+ },
+ "j12-audit_repair": {
+  "role": "audit_repair",
+  "calls": 8,
+  "not_record": {}
+ },
+ "j3-second_look": {
+  "role": "second_look",
+  "calls": 20,
+  "not_record": {}
+ },
+ "j6-reexamine": {
+  "role": "examine",
+  "calls": 15,
+  "not_record": {}
+ },
+ "j8-adjudicate": {
+  "role": "adjudicate",
+  "calls": 12,
+  "not_record": {}
+ }
+}

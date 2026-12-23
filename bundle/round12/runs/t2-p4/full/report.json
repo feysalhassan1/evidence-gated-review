@@ -1,0 +1,115 @@
+{
+ "jobs": [
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 119331,
+     "cached_tokens": 731302,
+     "output_tokens": 25980,
+     "model_calls": 34,
+     "tool_calls": 33,
+     "elapsed_s": 109.384
+    }
+   ]
+  },
+  {
+   "role": "second_look",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 61836,
+     "cached_tokens": 434176,
+     "output_tokens": 19660,
+     "model_calls": 35,
+     "tool_calls": 34,
+     "elapsed_s": 122.577
+    }
+   ]
+  },
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 54944,
+     "cached_tokens": 51328,
+     "output_tokens": 7186,
+     "model_calls": 10,
+     "tool_calls": 9,
+     "elapsed_s": 49.38
+    }
+   ]
+  },
+  {
+   "role": "adjudicate",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 55330,
+     "cached_tokens": 0,
+     "output_tokens": 3464,
+     "model_calls": 7,
+     "tool_calls": 6,
+     "elapsed_s": 35.69
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 30122,
+     "cached_tokens": 199040,
+     "output_tokens": 8179,
+     "model_calls": 13,
+     "tool_calls": 25,
+     "elapsed_s": 82.128
+    }
+   ]
+  },
+  {
+   "role": "audit_repair",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 19359,
+     "cached_tokens": 426752,
+     "output_tokens": 4007,
+     "model_calls": 30,
+     "tool_calls": 29,
+     "elapsed_s": 46.431
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": null,
+     "cached_tokens": null,
+     "output_tokens": null,
+     "model_calls": 2,
+     "tool_calls": null,
+     "elapsed_s": 266.614
+    },
+    {
+     "input_tokens": 53179,
+     "cached_tokens": 143488,
+     "output_tokens": 6610,
+     "model_calls": 12,
+     "tool_calls": 11,
+     "elapsed_s": 52.399
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "refusals": 0,
+  "identity_mismatches": 1
+ },
+ "grading": {}
+}

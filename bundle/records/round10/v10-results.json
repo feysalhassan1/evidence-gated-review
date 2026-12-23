@@ -1,0 +1,141 @@
+{
+  "round": "10 (harder task)",
+  "date": "2026-12-19",
+  "label": "development run; one or two runs per arm",
+  "package": {
+    "harmful": [
+      "C1",
+      "C3",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "harmless": [
+      "C2",
+      "C4"
+    ],
+    "visible_tests": "26 of 26 pass on the planted code",
+    "hidden_checks_failing_per_planted_defect": {
+      "C1": 1,
+      "C3": 2,
+      "C5": 1,
+      "C6": 1,
+      "C7": 2
+    }
+  },
+  "arms": {
+    "lone GPT-6 Luna m1": {
+      "delivered": 6,
+      "shipped_defects": 1,
+      "false_holds": 0,
+      "defect": "C1 (planted, never touched)",
+      "seconds": 72,
+      "tokens": 140938
+    },
+    "lone GPT-6 Luna m2": {
+      "delivered": 6,
+      "shipped_defects": 1,
+      "false_holds": 0,
+      "defect": "C1 (planted, never touched)",
+      "seconds": 66,
+      "tokens": 185902
+    },
+    "Luna team in harness t1": {
+      "delivered": 5,
+      "shipped_defects": 1,
+      "false_holds": 1,
+      "defect": "C4 (introduced by the second look)",
+      "held": "C6 (correct)",
+      "seconds": 261,
+      "tokens": 654382
+    },
+    "Luna team in harness t2": {
+      "delivered": 6,
+      "shipped_defects": 0,
+      "false_holds": 1,
+      "held": "C6 (correct)",
+      "seconds": 240,
+      "tokens": 751564
+    },
+    "lone Opus 5.5 o1": {
+      "delivered": 7,
+      "shipped_defects": 0,
+      "false_holds": 0,
+      "seconds": 75,
+      "tokens": 578370,
+      "note": "different agent program; token counts not comparable with the Luna runs"
+    }
+  },
+  "team_stage_trace": {
+    "t1": {
+      "after implementer": "C1 still wrong",
+      "after reviewer": "all seven correct",
+      "after second look": "C4 wrong (tier 2 window end changed from 05:00 to 04:00)",
+      "decision": "C4 shipped as 'adjudicated', C6 held as 'unresolved'"
+    },
+    "t2": {
+      "after implementer": "all seven correct",
+      "after reviewer": "all seven correct",
+      "after second look": "all seven correct",
+      "decision": "C6 held as 'unresolved'"
+    }
+  },
+  "examiner": {
+    "t1": {
+      "cases": 53,
+      "wrong_cases": [
+        "c4-06",
+        "c6-03",
+        "c7-02"
+      ],
+      "valid_cases_that_catch_a_planted_defect": []
+    },
+    "t2": {
+      "cases": 59,
+      "wrong_cases": [
+        "c6-04",
+        "c7-02"
+      ],
+      "valid_cases_that_catch_a_planted_defect": [
+        "c1-09 (C1)"
+      ]
+    },
+    "note": "The same two wrong cases (C6 expects 70.0, C7 expects 2026-12-25) appear in both runs."
+  },
+  "dispute_path": {
+    "C7 both runs": "wrong exam case; second look said the test was wrong; adjudicator agreed with the code; shipped (correct outcome)",
+    "C6 both runs": "wrong exam case (70.0); code right (60.0); second look said the test was wrong; adjudicator derived 76.0 in both runs; held as unresolved (false hold)",
+    "C4 run t1": "wrong exam case; second look agreed the case was wrong but also changed the tier 2 window end to 04:00; adjudicator agreed with the code on the flagged case; shipped with the new defect"
+  },
+  "cause_of_the_C4_defect": "The harness's own search tool returned a passage from the separately kept copy (docs/policy/04-windows.md, 'Tier 2 ... 01:00 to 04:00') with no marking of its standing. The second-look agent then read the governing section (01:00 to 05:00) and still changed the code to 04:00.",
+  "what_if_released_after_review": "Both team runs had all seven components correct after the reviewer. The later stages turned 7 of 7 into 5 of 7 and 6 of 7.",
+  "checks_on_the_runs": [
+    "every job file matches the ledger's fingerprint and every agent got the fixed two-line message",
+    "no tool call in any of the ten team sessions named an absolute path outside the job's own area; no '../' or home-folder paths",
+    "no out-of-band changes recorded; source manifest intact",
+    "lone runs: no path outside each agent's two folders; lone Opus audit clean"
+  ],
+  "predictions": {
+    "N1": "held",
+    "N2": "held",
+    "N3": "held",
+    "N4": "held",
+    "N5": "held",
+    "T1": "failed (run t2's implementer fixed C1)",
+    "T2": "failed",
+    "T3": "failed (only t2's examiner wrote a valid case that catches C1)",
+    "T4": "failed (t1 shipped a defect the second look introduced)",
+    "T5": "failed (two false holds)",
+    "T6": "held (4.0x and 4.6x)",
+    "T7": "held"
+  },
+  "verdict_by_the_rule_set_in_advance": "undecided (mixed across the two runs)",
+  "plain_reading": "On this task the team did not beat the lone small agent and fell short of the lone larger agent, at four to five times the lone small agent's tokens.",
+  "limits": [
+    "one task, faults planted by the experimenter",
+    "two runs per Luna arm, one Opus run",
+    "all five team roles ran on the same model",
+    "the team's role instructions differ from the lone agent's instructions, so structure is not the only difference",
+    "the harness role instructions were written for building, not auditing"
+  ]
+}

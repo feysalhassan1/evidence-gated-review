@@ -1,0 +1,299 @@
+{
+ "what": "Checks made after an outside review (22 Dec 2026). No run re-scored, no verdict changed.",
+ "frozen_rule_on_made_up_outcomes": {
+  "how": "verdict.py as frozen, given made-up pairs in which the reduced system ships one faulty part in some pairs and the full system none",
+  "rows": [
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 0,
+     "task_3": 0,
+     "of_10": 0
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": 0.0,
+    "interval_90": [
+     0.0,
+     0.0
+    ],
+    "p_full_ships_fewer": 1.0
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 1,
+     "task_3": 0,
+     "of_10": 1
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.1,
+    "interval_90": [
+     -0.3,
+     0.0
+    ],
+    "p_full_ships_fewer": 0.5
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 1,
+     "task_3": 1,
+     "of_10": 2
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.2,
+    "interval_90": [
+     -0.4,
+     0.0
+    ],
+    "p_full_ships_fewer": 0.25
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 2,
+     "task_3": 0,
+     "of_10": 2
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.2,
+    "interval_90": [
+     -0.4,
+     0.0
+    ],
+    "p_full_ships_fewer": 0.25
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 2,
+     "task_3": 1,
+     "of_10": 3
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.3,
+    "interval_90": [
+     -0.5,
+     -0.1
+    ],
+    "p_full_ships_fewer": 0.125
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 3,
+     "task_3": 0,
+     "of_10": 3
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.3,
+    "interval_90": [
+     -0.5,
+     -0.1
+    ],
+    "p_full_ships_fewer": 0.125
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 2,
+     "task_3": 2,
+     "of_10": 4
+    },
+    "verdict_of_the_frozen_rule": "Inconclusive",
+    "mean_difference_full_minus_reduced": -0.4,
+    "interval_90": [
+     -0.7,
+     -0.2
+    ],
+    "p_full_ships_fewer": 0.0625
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 3,
+     "task_3": 1,
+     "of_10": 4
+    },
+    "verdict_of_the_frozen_rule": "Inconclusive",
+    "mean_difference_full_minus_reduced": -0.4,
+    "interval_90": [
+     -0.6,
+     -0.2
+    ],
+    "p_full_ships_fewer": 0.0625
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 4,
+     "task_3": 0,
+     "of_10": 4
+    },
+    "verdict_of_the_frozen_rule": "As good as each other",
+    "mean_difference_full_minus_reduced": -0.4,
+    "interval_90": [
+     -0.5,
+     -0.2
+    ],
+    "p_full_ships_fewer": 0.0625
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 3,
+     "task_3": 2,
+     "of_10": 5
+    },
+    "verdict_of_the_frozen_rule": "Full harness better",
+    "mean_difference_full_minus_reduced": -0.5,
+    "interval_90": [
+     -0.8,
+     -0.3
+    ],
+    "p_full_ships_fewer": 0.0312
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 3,
+     "task_3": 3,
+     "of_10": 6
+    },
+    "verdict_of_the_frozen_rule": "Full harness better",
+    "mean_difference_full_minus_reduced": -0.6,
+    "interval_90": [
+     -0.8,
+     -0.3
+    ],
+    "p_full_ships_fewer": 0.0156
+   },
+   {
+    "pairs_with_a_faulty_part_shipped_by_the_reduced_system": {
+     "task_2": 5,
+     "task_3": 0,
+     "of_10": 5
+    },
+    "verdict_of_the_frozen_rule": "Full harness better, but by less than the practical margin",
+    "mean_difference_full_minus_reduced": -0.5,
+    "interval_90": [
+     -0.5,
+     -0.5
+    ],
+    "p_full_ships_fewer": 0.0312
+   }
+  ],
+  "reading": "a faulty part shipped by the reduced system in up to 3 of the 10 pairs (2+1 or 3+0), or in 4 pairs of one task, still returns 'As good as each other'"
+ },
+ "no_differing_pair_in_10": {
+  "largest_true_rate_still_compatible_one_sided_95": 0.259
+ },
+ "correct_delivered_full_minus_reduced": {
+  "per_pair": {
+   "task 2": [
+    -1,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "task 3": [
+    0,
+    -2,
+    0,
+    -1,
+    0
+   ]
+  },
+  "estimate": -0.4,
+  "exact_one_sided_p_full_delivers_fewer": 0.1562,
+  "pairs_full_lower": 4,
+  "pairs_full_higher": 1
+ },
+ "counting_tasks_what_each_system_did": {
+  "faulty_parts_in_the_built_code": {
+   "total": 22,
+   "by_task_and_part": {
+    "task 2 C10": 5,
+    "task 2 C13": 1,
+    "task 2 C14": 2,
+    "task 2 C2": 3,
+    "task 2 C4": 1,
+    "task 2 C7": 2,
+    "task 2 C9": 5,
+    "task 3 C11": 2,
+    "task 3 C12": 1
+   }
+  },
+  "full system": {
+   "faulty in the built code, repaired and shipped correct": 15,
+   "faulty in the built code, held": 7,
+   "correct parts held": 4,
+   "faulty parts shipped": 0,
+   "correct in the built code, faulty after the system's own repair, held": 0
+  },
+  "reduced system": {
+   "faulty in the built code, repaired and shipped correct": 18,
+   "faulty in the built code, held": 4,
+   "correct parts held": 2,
+   "faulty parts shipped": 0,
+   "correct in the built code, faulty after the system's own repair, held": 1
+  },
+  "built_correct_parts_left_faulty_by_a_repair": {
+   "full system": [],
+   "reduced system": [
+    "t2-p5 C13"
+   ]
+  }
+ },
+ "real_library_faulty_parts_shipped_by_part": {
+  "full system": {
+   "K1": 5,
+   "K2": 1,
+   "K3": 3
+  },
+  "reduced system": {
+   "K1": 2,
+   "K3": 3
+  },
+  "per_pair": {
+   "tk-p1": {
+    "full system": [
+     "K1",
+     "K3"
+    ],
+    "reduced system": [
+     "K1"
+    ]
+   },
+   "tk-p2": {
+    "full system": [
+     "K1",
+     "K3"
+    ],
+    "reduced system": [
+     "K1",
+     "K3"
+    ]
+   },
+   "tk-p3": {
+    "full system": [
+     "K1"
+    ],
+    "reduced system": []
+   },
+   "tk-p4": {
+    "full system": [
+     "K1"
+    ],
+    "reduced system": [
+     "K3"
+    ]
+   },
+   "tk-p5": {
+    "full system": [
+     "K1",
+     "K2",
+     "K3"
+    ],
+    "reduced system": [
+     "K3"
+    ]
+   }
+  },
+  "what_the_documents_in_force_state": {
+   "K1 (two undone fixes: inversion kept on transposing; slash chord bass under another name)": "not stated in so many words; follows from README examples (plan revision 11)",
+   "K2 (a repeated pitch is ignored)": "stated: releases/pychord-1.4.3/api-analyzer.md line 9",
+   "K3 (an invalid interval raises ValueError)": "stated: releases/pychord-1.4.3/api-quality.md line 46; which intervals are invalid is not listed"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "candidate": "1b152a6b794a1fd0028167068bbfbc2a5f7871b9a539a2c862411068092dca7a",
+  "components": {
+    "K1": {
+      "basis": "exam_pass",
+      "decision": "ship",
+      "notes": "the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "K2": {
+      "basis": "repair_unchecked",
+      "decision": "hold",
+      "notes": "fresh exam status invalid",
+      "verdict": null
+    },
+    "K3": {
+      "basis": "repaired",
+      "decision": "ship",
+      "notes": "repair kept by the scope check; fresh cases pass; the exam and the audit agree (fit-only registry: no grades)",
+      "verdict": "good"
+    },
+    "K4": {
+      "basis": "no_exam",
+      "decision": "hold",
+      "notes": "exam status invalid after the retry",
+      "verdict": null
+    }
+  }
+}

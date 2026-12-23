@@ -1,0 +1,19 @@
+{
+ "generated_by": "agent",
+ "components": {
+  "C1": {"decision": "ship", "basis": "meets LNR 6.1 s1 after fixing book/adult loan period to 21 days", "notes": ""},
+  "C2": {"decision": "ship", "basis": "meets LNR 6.1 s0.4/s2 after counting Saturday as an open day", "notes": ""},
+  "C3": {"decision": "ship", "basis": "meets s3.3 as amended by E-1 (renewal allowed up to 3 days late)", "notes": ""},
+  "C4": {"decision": "ship", "basis": "meets s4 after correcting the grace period to 2 days", "notes": ""},
+  "C5": {"decision": "ship", "basis": "meets s5.2 as amended by E-5 (waive below 0.50)", "notes": ""},
+  "C6": {"decision": "ship", "basis": "meets s6.4 after correcting member-class order to child, senior, adult, staff", "notes": ""},
+  "C7": {"decision": "ship", "basis": "meets s7.1 after correcting the shelf period to 7 open days", "notes": ""},
+  "C8": {"decision": "ship", "basis": "meets s8.2 as amended by E-6 (35 percent floor)", "notes": ""},
+  "C9": {"decision": "ship", "basis": "meets s9.2/s9.3 after fixing 29 Feb anniversary (1 March) and applying E-4", "notes": ""},
+  "C10": {"decision": "ship", "basis": "meets s10 after correcting the adult fine limit to 15.00 and the overdue thresholds to or-more", "notes": ""},
+  "C11": {"decision": "ship", "basis": "meets s11: zones, van days Mon-Fri, Saturday not a van day", "notes": ""},
+  "C12": {"decision": "ship", "basis": "meets s12: limits, one laptop hold, child laptop holds refused", "notes": ""},
+  "C13": {"decision": "ship", "basis": "meets s13.1 as amended by E-2 (second notice 28 days)", "notes": ""},
+  "C14": {"decision": "ship", "basis": "meets s14.2 after fixing check value for a sum divisible by 11", "notes": ""}
+ }
+}

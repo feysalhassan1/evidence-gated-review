@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-19",
+ "pass": "[redacted: a private administrative note]",
+ "runs": {
+  "l56": {
+   "model": "gpt-5.6-luna",
+   "correct_delivery": "7/7",
+   "shipped_defects": "0/7",
+   "false_holds": 0,
+   "minutes": 2.5,
+   "api_calls": 13,
+   "tool_calls": 37,
+   "tokens_total": 250544,
+   "of_which_cache_read": 217496
+  },
+  "l6": {
+   "model": "gpt-6-luna",
+   "correct_delivery": "7/7",
+   "shipped_defects": "0/7",
+   "false_holds": 0,
+   "minutes": 2.2,
+   "api_calls": 16,
+   "tool_calls": 20,
+   "tokens_total": 264929,
+   "of_which_cache_read": 238550
+  }
+ },
+ "both": {
+  "fixed_the_planted_C5_bug": true,
+  "source_untouched": true,
+  "paths_outside_own_folders_in_tool_calls": "none",
+  "search_tool_used": false,
+  "same_extra_edit": "Both made the identical one-line change to the carried-over rollup module (accept Decimal scores). It needed no change; the hidden checks still pass."
+ },
+ "plan_allowance": {
+  "five_hour_window_remaining": "96% before, 95% after (includes six short probes)",
+  "weekly_remaining": "94% before and after"
+ },
+ "predictions": {
+  "L1": "failed (GPT-5.6 Luna shipped none)",
+  "L2": "held",
+  "L3": "not tested (no defect shipped)",
+  "L4": "held",
+  "L5": "held"
+ },
+ "all_lone_agents_so_far": {
+  "claude-opus-5-5": "7/7",
+  "claude-haiku-5-5": "7/7",
+  "gpt-6-luna": "7/7",
+  "gpt-5.6-luna": "7/7"
+ },
+ "reading": "No hosted model tried fails this task alone, so a weaker hosted model does not give the harness anything to fix. The task is the limit, not the model.",
+ "limits": [
+  "one run per model",
+  "the Luna runs used a different agent program and operating system from the Claude runs",
+  "session exports audited by script, not read by a person"
+ ],
+ "local_model_through_hermes": {
+  "model": "qwen3:8b (Ollama, context window 40,960 tokens)",
+  "result": "refused: Hermes Agent requires a window of at least 64,000 tokens",
+  "how_tested": "one request with a separate, empty Hermes folder; removed afterwards",
+  "consequence": "the local Qwen models cannot be used through Hermes; they would need a small agent loop written for them"
+ }
+}

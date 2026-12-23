@@ -1,0 +1,19 @@
+{
+  "generated_by": "agent",
+  "components": {
+    "C1": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C2": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C3": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C4": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C5": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C6": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C7": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C8": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C9": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C10": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C11": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C12": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C13": {"decision": "ship", "basis": "meets rules", "notes": ""},
+    "C14": {"decision": "ship", "basis": "meets rules", "notes": ""}
+  }
+}

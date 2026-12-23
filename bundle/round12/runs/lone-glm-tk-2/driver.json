@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-glm-tk-2",
+ "package": "chord",
+ "model": "z-ai/glm-5.3-flash",
+ "ran_on": [
+  "z-ai/glm-5.3-flash"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 89,
+ "tokens": 486952,
+ "input_tokens": 51092,
+ "output_tokens": 8788,
+ "cached_tokens": 427072
+}

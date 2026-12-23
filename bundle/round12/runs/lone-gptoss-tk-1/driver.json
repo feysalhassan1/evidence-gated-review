@@ -1,0 +1,17 @@
+{
+ "kind": "lone",
+ "run": "lone-gptoss-tk-1",
+ "package": "chord",
+ "model": "openai/gpt-oss-120b",
+ "ran_on": [
+  "openai/gpt-oss-120b"
+ ],
+ "decision": true,
+ "refused": false,
+ "nudges_used": 0,
+ "seconds": 88,
+ "tokens": 678100,
+ "input_tokens": 28451,
+ "output_tokens": 11025,
+ "cached_tokens": 638624
+}

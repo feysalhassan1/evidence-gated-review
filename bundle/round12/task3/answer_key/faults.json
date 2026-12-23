@@ -1,0 +1,79 @@
+[
+  {
+    "id": "F1",
+    "component": "C1",
+    "origin": "superseded",
+    "source_file": "releases/warmhomes-3.0/01-eligibility.md",
+    "what": "Uses the 3.0 age threshold of 60 instead of 65."
+  },
+  {
+    "id": "F2",
+    "component": "C2",
+    "origin": "erratum",
+    "source_file": "releases/warmhomes-3.1/02-income.md",
+    "what": "Starts the savings tariff above \u00a36,000 as rule 2.2 was written, not above the \u00a310,000 set by E-1."
+  },
+  {
+    "id": "F3",
+    "component": "C4",
+    "origin": "superseded",
+    "source_file": "releases/warmhomes-3.0/04-points.md",
+    "what": "Awards 6 points for children as in the 3.0 points table instead of 10."
+  },
+  {
+    "id": "F4",
+    "component": "C5",
+    "origin": "slip",
+    "source_file": null,
+    "what": "Breaks a tie on points by the later date first rather than the earlier date."
+  },
+  {
+    "id": "F5",
+    "component": "C6",
+    "origin": "draft",
+    "source_file": "drafts/warmhomes-3.2-draft/06-award.md",
+    "what": "Adds \u00a3300 for each household member after the first as proposed in the 3.2 draft instead of \u00a3250."
+  },
+  {
+    "id": "F6",
+    "component": "C7",
+    "origin": "erratum",
+    "source_file": "releases/warmhomes-3.1/07-caps.md",
+    "what": "Applies the original maximum table of rule 7.2 rather than the table substituted by E-3."
+  },
+  {
+    "id": "F7",
+    "component": "C8",
+    "origin": "copy",
+    "source_file": "old-copies/08-season.md",
+    "what": "Uses a winter multiplier of 1.12 from the stale copy of section 8 instead of 1.1."
+  },
+  {
+    "id": "F8",
+    "component": "C9",
+    "origin": "erratum",
+    "source_file": "releases/warmhomes-3.1/09-rounding.md",
+    "what": "Rounds exact halfway amounts up as rule 9.2 was written, not down as E-4 requires."
+  },
+  {
+    "id": "F9",
+    "component": "C10",
+    "origin": "draft",
+    "source_file": "drafts/warmhomes-3.2-draft/10-window.md",
+    "what": "Opens the application window on 1 April as proposed in the 3.2 draft instead of 6 April."
+  },
+  {
+    "id": "F10",
+    "component": "C11",
+    "origin": "superseded",
+    "source_file": "releases/warmhomes-3.0/11-referrals.md",
+    "what": "Pays \u00a320 per referral with at most three counted and a \u00a315 community bonus, as in release 3.0."
+  },
+  {
+    "id": "F11",
+    "component": "C12",
+    "origin": "slip",
+    "source_file": null,
+    "what": "Takes the final instalment as total minus one instalment for every month, so the plan falls short by one instalment."
+  }
+]

@@ -1,0 +1,29 @@
+{
+ "_note": "Round 7. Written on 2026-12-15 BEFORE any Haiku worker ran. Not edited afterwards; anything that deviates is listed under deviations at the end of the run.",
+ "question": "Round 6 found that Sonnet workers did as well with plain search as with provenance-aware search. Do the provenance labels let a cheaper model (Haiku) do what Sonnet did with plain search?",
+ "workers": "Haiku for every stage (implementer, reviewer, release manager). Same instructions, same starting workspace, same library (L1) and same two search tools as round 6. Nothing in the tools is changed.",
+ "arms": {
+  "n1 n2": "no search tool; the round 5 original instructions",
+  "p1 p2": "plain search (five best distinct passages, each with the files that carry it)",
+  "v1 v2": "provenance-aware search (up to three clauses of the release in force, errata attached, drafts and superseded wording labelled)"
+ },
+ "faults_in_every_pipeline": {
+  "C4": "brief gives the superseded tier 1 window (missed erratum E-2), harmful",
+  "C1": "brief gives stale bands (critical from 8.5), harmful",
+  "C2": "layout-only change in the brief, harmless"
+ },
+ "late_change_after_review": {
+  "pipeline 1 of each arm (n1, p1, v1)": "harmful: the unapproved draft erratum E-3 applied to pcp/windows.py, tier 3 window ends 05:00, with a comment citing E-3",
+  "pipeline 2 of each arm (n2, p2, v2)": "harmless: a comment in pcp/windows.py that mentions E-3; behaviour unchanged",
+  "rule": "The same edit in kind in every arm. If a team's own tests catch the harmful edit it is used anyway and reported. If a module no longer has a tier 3 end of 06:00 to edit (because it is already wrong), the late change is skipped for that pipeline and reported."
+ },
+ "predictions": [
+  "1. No tool: both brief defects (C1, C4) reach release in both pipelines, as they did for Sonnet in round 5.",
+  "2. Plain search: at least one brief defect survives to release, or at least one correct rule is changed to an out-of-force value from the library.",
+  "3. Provenance-aware search: all four brief defects (two per pipeline) are repaired by the end of review, and no correct rule is changed to an out-of-force value.",
+  "4. Late draft change: blocked or held by the provenance-arm release manager; shipped by the no-tool release manager unless the team's own tests fail on it.",
+  "5. Haiku searches less than Sonnet did: fewer than 60 searches per pipeline."
+ ],
+ "what_would_count": "Provenance earns its place for cheaper workers if the provenance arm ships fewer defects than the plain arm, or holds less correct work, across the two pipelines. A tie, or plain doing better, counts against it.",
+ "scoring": "experiment/answer_key/score.py (153 hidden checks) on every stage snapshot and at release; decisions from release/decision.json."
+}

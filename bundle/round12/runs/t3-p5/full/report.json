@@ -1,0 +1,121 @@
+{
+ "jobs": [
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 87328,
+     "cached_tokens": 783744,
+     "output_tokens": 27566,
+     "model_calls": 34,
+     "tool_calls": 33,
+     "elapsed_s": 188.62
+    }
+   ]
+  },
+  {
+   "role": "examine",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 297035,
+     "cached_tokens": 0,
+     "output_tokens": 19942,
+     "model_calls": 21,
+     "tool_calls": 20,
+     "elapsed_s": 163.731
+    }
+   ]
+  },
+  {
+   "role": "second_look",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 9946,
+     "cached_tokens": 76560,
+     "output_tokens": 1036,
+     "model_calls": 9,
+     "tool_calls": 8,
+     "elapsed_s": 14.582
+    }
+   ]
+  },
+  {
+   "role": "adjudicate",
+   "model": "google/gemma-4-31b-it",
+   "attempts": [
+    {
+     "input_tokens": 11900,
+     "cached_tokens": 76160,
+     "output_tokens": 2551,
+     "model_calls": 10,
+     "tool_calls": 9,
+     "elapsed_s": 19.688
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 25622,
+     "cached_tokens": 209920,
+     "output_tokens": 7602,
+     "model_calls": 14,
+     "tool_calls": 49,
+     "elapsed_s": 57.291
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 37749,
+     "cached_tokens": 50688,
+     "output_tokens": 2731,
+     "model_calls": 8,
+     "tool_calls": 15,
+     "elapsed_s": 24.889
+    }
+   ]
+  },
+  {
+   "role": "audit_repair",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "input_tokens": 29726,
+     "cached_tokens": 834000,
+     "output_tokens": 6318,
+     "model_calls": 44,
+     "tool_calls": 43,
+     "elapsed_s": 95.548
+    }
+   ]
+  },
+  {
+   "role": "audit",
+   "model": "z-ai/glm-5.3-flash",
+   "attempts": [
+    {
+     "input_tokens": 52579,
+     "cached_tokens": 80256,
+     "output_tokens": 6739,
+     "model_calls": 8,
+     "tool_calls": 8,
+     "elapsed_s": 51.375
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "refusals": 0,
+  "identity_mismatches": 0
+ },
+ "grading": {}
+}

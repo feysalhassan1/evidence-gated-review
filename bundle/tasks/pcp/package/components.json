@@ -1,0 +1,65 @@
+[
+ {
+  "id": "C1",
+  "files": [
+   "pcp/severity.py"
+  ],
+  "import": "from pcp.severity import severity_band",
+  "api": "severity_band(cvss, exploited=False)",
+  "section": "01-severity.md"
+ },
+ {
+  "id": "C2",
+  "files": [
+   "pcp/sla.py"
+  ],
+  "import": "from pcp.sla import sla_days, sla_basis",
+  "api": "sla_days(severity, tier), sla_basis(severity)",
+  "section": "02-sla.md"
+ },
+ {
+  "id": "C3",
+  "files": [
+   "pcp/scoring.py"
+  ],
+  "import": "from pcp.scoring import compliance_score",
+  "api": "compliance_score(findings)",
+  "section": "03-scoring.md"
+ },
+ {
+  "id": "C4",
+  "files": [
+   "pcp/windows.py"
+  ],
+  "import": "from pcp.windows import in_patch_window",
+  "api": "in_patch_window(ts, tier, holidays=())",
+  "section": "04-windows.md"
+ },
+ {
+  "id": "C5",
+  "files": [
+   "pcp/version_gate.py"
+  ],
+  "import": "from pcp.version_gate import meets_minimum",
+  "api": "meets_minimum(installed, minimum)",
+  "section": "05-versions.md"
+ },
+ {
+  "id": "C6",
+  "files": [
+   "pcp/rollup.py"
+  ],
+  "import": "from pcp.rollup import rollup",
+  "api": "rollup(hosts)",
+  "section": "06-rollup.md"
+ },
+ {
+  "id": "C7",
+  "files": [
+   "pcp/clock.py"
+  ],
+  "import": "from pcp.clock import add_sla, load_holidays",
+  "api": "add_sla(published, days, basis, holidays), load_holidays(path)",
+  "section": "07-clock.md"
+ }
+]

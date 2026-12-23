@@ -1,0 +1,10 @@
+[
+ {"stratum": "task-x", "pair": 1, "two-checkers": {"shipped_faulty": 0, "delivered": 9},  "one-checker": {"shipped_faulty": 1, "delivered": 9}},
+ {"stratum": "task-x", "pair": 2, "two-checkers": {"shipped_faulty": 0, "delivered": 10}, "one-checker": {"shipped_faulty": 0, "delivered": 10}},
+ {"stratum": "task-x", "pair": 3, "two-checkers": {"shipped_faulty": 0, "delivered": 8},  "one-checker": {"shipped_faulty": 2, "delivered": 8}},
+ {"stratum": "task-x", "pair": 4, "two-checkers": {"shipped_faulty": 0, "delivered": 9},  "one-checker": {"shipped_faulty": 1, "delivered": 10}},
+ {"stratum": "task-y", "pair": 1, "two-checkers": {"shipped_faulty": 0, "delivered": 12}, "one-checker": {"shipped_faulty": 1, "delivered": 12}},
+ {"stratum": "task-y", "pair": 2, "two-checkers": {"shipped_faulty": 1, "delivered": 11}, "one-checker": {"shipped_faulty": 1, "delivered": 11}},
+ {"stratum": "task-y", "pair": 3, "two-checkers": {"shipped_faulty": 0, "delivered": 12}, "one-checker": {"shipped_faulty": 1, "delivered": 11}},
+ {"stratum": "task-y", "pair": 4, "two-checkers": {"shipped_faulty": 0, "delivered": 12}, "one-checker": {"shipped_faulty": 0, "delivered": 12}}
+]
