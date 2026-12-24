@@ -47,3 +47,7 @@ From the folder each team or lone run ended with, only the code is kept (the lib
 - **Licences corrected.** `LICENSE` and `README.md` now say that everything taken from the pychord project, its documents as well as its code, stays under pychord's MIT licence. Before, its documents fell under "everything else".
 - **`README.md`:** a short account of the study, the meaning of `full` and `plain` in the records, who has reviewed the evidence, a warning about running stored code, and how to cite the bundle were added. Where it said "the outside review", it now says that the reviewer was an AI model.
 - No field that `replay.py` reads was changed. `redactions.json` (`changed_2026_12_23`) lists each changed file with its fingerprint before and after.
+
+## 6. Changed on 24 December 2026
+
+- `README.md`: the record's permanent identifier was added under "How to cite". Nothing else in the bundle changed. `redactions.json` (`changed_2026_12_24`) gives the fingerprints of `README.md` and of this file before and after.

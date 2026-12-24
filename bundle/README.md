@@ -75,7 +75,7 @@ The system's code and all prompts stay private for now; the method is described 
 
 ## How to cite
 
-Feysal Hassan. *Evidence bundle for "Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions"*. Version 1.0, 2026. Until the bundle has a permanent identifier, give the address you obtained it from.
+Feysal Hassan. *Evidence bundle and scoring kit for "Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions"*. Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25600252
 
 ## Licences
 

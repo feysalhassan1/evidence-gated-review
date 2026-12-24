@@ -5,6 +5,7 @@
 That is one result from twelve rounds of tests of a checking system for code written by AI agents. This repository holds the evidence behind the paper, not the paper itself, and lets you rebuild its tables on your own machine in about two minutes, with no model call and no network.
 
 - **Paper:** *Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions*, by Feysal Hassan. The paper is not public yet. To ask for a copy, open an issue here.
+- **Archived copy:** version 1.0 of these files is archived on Zenodo under a permanent identifier: https://doi.org/10.5281/zenodo.25600252
 
 ## The idea
 
@@ -72,7 +73,7 @@ Open an issue. Criticism is welcome, most of all where a number here does not ma
 ## Cite
 
 ```
-Feysal Hassan. Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions: evidence and replay. 2026. https://github.com/feysalhassan1/evidence-gated-review
+Feysal Hassan. Evidence bundle and scoring kit for "Evidence-Gated Review of AI-Generated Code: A Twelve-Round Study of Independent Checking, Document Controls and Release Decisions". Version 1.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25600252
 ```
 
 ## Licence

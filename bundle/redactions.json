@@ -1,5 +1,5 @@
 {
- "_note": "Run records reduced to the fields scoring reads. original_sha256 is the fingerprint of the file as it stands in the project; the slimmed copy does not match it. 'reworded' lists phrases about how the outside reviewer model was reached and about a file the agent program keeps, cut back to neutral wording. 'reworded_admin_notes' lists private administrative notes replaced with a neutral reason, and field names changed to neutral ones: file, path and the new value only. Fingerprints listed in each section are those of that pass; MANIFEST.sha256 gives the final ones. 'reworded_admin_notes_third_pass' lists further administrative notes, unrelated to the method, cut back to what the method needs: file, path and the new value only, or that a field was removed. 'changed_2026_12_23' lists the files changed on 23 December 2026 after two AI models reviewed the bundle, with fingerprints before and after; redactions.json itself was changed in the same pass (neutral wording and two list names).",
+ "_note": "Run records reduced to the fields scoring reads. original_sha256 is the fingerprint of the file as it stands in the project; the slimmed copy does not match it. 'reworded' lists phrases about how the outside reviewer model was reached and about a file the agent program keeps, cut back to neutral wording. 'reworded_admin_notes' lists private administrative notes replaced with a neutral reason, and field names changed to neutral ones: file, path and the new value only. Fingerprints listed in each section are those of that pass; MANIFEST.sha256 gives the final ones. 'reworded_admin_notes_third_pass' lists further administrative notes, unrelated to the method, cut back to what the method needs: file, path and the new value only, or that a field was removed. 'changed_2026_12_23' lists the files changed on 23 December 2026 after two AI models reviewed the bundle, with fingerprints before and after; redactions.json itself was changed in the same pass (neutral wording and two list names). 'changed_2026_12_24' lists the two files changed on 24 December 2026, when the record's permanent identifier was added to README.md.",
  "slimmed": [
   {
    "file": "round12/runs/t2-p1/build/evidence/built.json",
@@ -1407,6 +1407,20 @@
    "what": "the bracketed note shortened",
    "sha256_before": "fa087946bbdd12723c67f91f2ff773eb57c4f75c24f1c9764ffd9cc85847327f",
    "sha256_after": "72411d3ab54690280dd5d9e20f1efff65fb4c5e4e51c82f167619883844baa39"
+  }
+ ],
+ "changed_2026_12_24": [
+  {
+   "file": "README.md",
+   "what": "the record's permanent identifier added under 'How to cite'",
+   "sha256_before": "29de24549f4cb7dcb073f21fbc9c623b9264e37d709c20fb3c94a4869e2be110",
+   "sha256_after": "b032c56c178e3a0de9f02df93effc93faf245c2ab65768479ceba062cee7d243"
+  },
+  {
+   "file": "REDACTIONS.md",
+   "what": "section 6 added, recording that change",
+   "sha256_before": "9b0bbd2898b0e24dec4029ef9caeb81dd54c1518ca658081555ad4200291e44c",
+   "sha256_after": "3264df3797c96ffb73c58ad633214e4297a27d0d3a2050caad18ac30cdea5fa4"
   }
  ]
 }
